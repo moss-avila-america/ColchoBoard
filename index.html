@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.15.3 | Colchones América</title>
+  <title>ColchoBoard v3.15.4 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./ColchoBoard_icon_app_4.png" />
-  <link rel="apple-touch-icon" href="./ColchoBoard_icon_app_4.png" />
+  <link rel="icon" type="image/png" href="./ColchoBoard_icon_app_5.png" />
+  <link rel="apple-touch-icon" href="./ColchoBoard_icon_app_5.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -69,7 +69,7 @@
     }
     body.snapshot-mode main {
       max-width: 1240px !important;
-      padding: 1rem !important;
+      padding: 0.75rem !important;
     }
     .share-slide-wrapper {
       width: 100%;
@@ -97,11 +97,11 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div class="w-20 h-20 mx-auto mb-3 flex items-center justify-center">
-          <img src="./ColchoBoard_icon_app_4.png" alt="ColchoBoard" class="w-20 h-20 object-contain drop-shadow-lg"
+          <img src="./ColchoBoard_icon_app_5.png" alt="ColchoBoard" class="w-20 h-20 object-contain drop-shadow-lg"
                onload="cleanAppIconCorners(this)"
                onerror="handleAppIconError(this, 0, 'w-20 h-20')" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.15.3</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.15.4</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -137,9 +137,10 @@
   </div>
 
   <!-- Barra de salida en Modo Captura WhatsApp -->
-  <div id="snapshotExitBar" class="hidden sticky top-0 z-50 bg-emerald-600 text-white px-4 py-2.5 items-center justify-between shadow-md">
-    <span class="text-xs font-bold">Vista limpia activa para captura de pantalla (WhatsApp)</span>
-    <div class="flex items-center gap-2">
+  <div id="snapshotExitBar" class="hidden sticky top-0 z-50 bg-emerald-600 text-white px-4 py-2.5 items-center justify-between gap-2 shadow-md">
+    <span class="text-xs font-bold truncate">Vista limpia para captura de pantalla</span>
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="downloadShareSlidePng()" id="snapshotShareImgBtn" class="hidden px-3 py-1.5 rounded-lg bg-navy-900 text-teal-300 text-xs font-extrabold hover:bg-navy-800">Guardar Imagen</button>
       <button onclick="copyWhatsAppExecutiveText()" class="px-3 py-1.5 rounded-lg bg-white text-emerald-800 text-xs font-extrabold hover:bg-emerald-50">Copiar Texto</button>
       <button onclick="toggleSnapshotMode(false)" class="px-3 py-1.5 rounded-lg bg-emerald-900 text-white text-xs font-bold hover:bg-emerald-950">Salir</button>
     </div>
@@ -154,12 +155,12 @@
       <div class="flex flex-col min-h-0">
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
           <div class="w-10 h-10 shrink-0 flex items-center justify-center">
-            <img src="./ColchoBoard_icon_app_4.png" alt="Logo" class="w-10 h-10 object-contain"
+            <img src="./ColchoBoard_icon_app_5.png" alt="Logo" class="w-10 h-10 object-contain"
                  onload="cleanAppIconCorners(this)"
                  onerror="handleAppIconError(this, 0, 'w-10 h-10')" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.15.3</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.15.4</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -1050,7 +1051,7 @@
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-teal-400/40 text-xs font-bold max-w-sm"></div>
 
   <!-- ========================================================= -->
-  <!-- MOTOR JAVASCRIPT COMPLETO (COLCHOBOARD v3.15.3)           -->
+  <!-- MOTOR JAVASCRIPT COMPLETO (COLCHOBOARD v3.15.4)           -->
   <!-- ========================================================= -->
   <script>
     const AUTHORIZED_USERS = [
@@ -1077,6 +1078,7 @@
     const MONTH_SHORT_ES = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
     const APP_ICON_CANDIDATES = [
+      './ColchoBoard_icon_app_5.png',
       './ColchoBoard_icon_app_4.png',
       './ColchoBoard_icon_app_3.png',
       './ColchoBoard_icon_app_2.png',
@@ -1182,21 +1184,27 @@
 
       const isSnap = document.body.classList.contains('snapshot-mode');
       if (isSnap && activeModule === 'share' && window.innerWidth < 1040) {
-        const targetW = 1020;
-        const availW = Math.max(300, window.innerWidth - 24);
+        const targetW = 1000;
+        const availW = Math.max(280, window.innerWidth - 24);
         const scale = Math.min(1, availW / targetW);
         slide.style.width = `${targetW}px`;
         slide.style.minWidth = `${targetW}px`;
+        slide.style.marginLeft = '0';
         slide.style.transformOrigin = 'top left';
         slide.style.transform = `scale(${scale})`;
         wrap.style.overflow = 'hidden';
-        wrap.style.height = `${Math.ceil(slide.offsetHeight * scale) + 8}px`;
+        wrap.style.width = `${Math.ceil(targetW * scale)}px`;
+        wrap.style.margin = '0 auto';
+        wrap.style.height = `${Math.ceil(slide.offsetHeight * scale) + 6}px`;
       } else {
         slide.style.width = '';
         slide.style.minWidth = '';
+        slide.style.marginLeft = '';
         slide.style.transformOrigin = '';
         slide.style.transform = '';
         wrap.style.overflow = '';
+        wrap.style.width = '';
+        wrap.style.margin = '';
         wrap.style.height = '';
       }
     }
@@ -1204,12 +1212,18 @@
     window.addEventListener('resize', fitShareSlideForMobileSnapshot);
 
     function toggleSnapshotMode(enable) {
+      const imgBtn = document.getElementById('snapshotShareImgBtn');
       if (enable) {
         document.body.classList.add('snapshot-mode');
+        if (imgBtn) {
+          if (activeModule === 'share' && currentUser && currentUser.canDownload) imgBtn.classList.remove('hidden');
+          else imgBtn.classList.add('hidden');
+        }
         fitShareSlideForMobileSnapshot();
-        showToast('Vista limpia activa para captura de pantalla');
+        showToast('Vista limpia activa para captura');
       } else {
         document.body.classList.remove('snapshot-mode');
+        if (imgBtn) imgBtn.classList.add('hidden');
         fitShareSlideForMobileSnapshot();
       }
     }
@@ -1889,7 +1903,6 @@
         }
       });
 
-      // Acumulados Anuales YoY
       const years = [...new Set(allRecords.map(r => r.year).filter(y => y >= 2018))].sort((a, b) => a - b);
       const currY = f.year !== 'ALL' ? Number(f.year) : (years[years.length - 1] || new Date().getFullYear());
       const prevY = currY - 1;
@@ -1944,7 +1957,6 @@
       elOutInline.textContent = `${pctStr(currOutM, prevOutM)} MXN · ${pctStr(currOutP, prevOutP)} PCS`;
       elOutInline.className = `text-[11px] font-black tabular-nums ${gOutM >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
 
-      // Desempeño por Zona en DONA (Columna F del Directorio de tiendas)
       const zoneMap = new Map();
       outRows.forEach(r => {
         if (!isValidZoneName(r.zone)) return;
@@ -3048,15 +3060,20 @@
     async function downloadShareSlidePng() {
       if (!currentUser || !currentUser.canDownload) return showToast('Tu perfil es de solo visualización.');
       const el = document.getElementById('shareSlideExportArea');
+      const srcChartCanvas = document.getElementById('chartShareBrandDonut');
       if (!el || typeof html2canvas === 'undefined') {
         return showToast('Librería de exportación no disponible');
       }
       try {
-        showToast('Generando imagen PNG HD completa...');
+        showToast('Generando captura PNG HD...');
+        const chartSnapshotUrl = srcChartCanvas ? srcChartCanvas.toDataURL('image/png') : null;
+
         const canvas = await html2canvas(el, {
           scale: 2,
           backgroundColor: '#FFFFFF',
           useCORS: true,
+          allowTaint: true,
+          logging: false,
           windowWidth: 1200,
           onclone: (clonedDoc) => {
             const clonedWrap = clonedDoc.getElementById('shareSlideWrapper');
@@ -3064,25 +3081,61 @@
             if (clonedWrap) {
               clonedWrap.style.overflow = 'visible';
               clonedWrap.style.height = 'auto';
-              clonedWrap.style.width = '1100px';
+              clonedWrap.style.width = '1060px';
+              clonedWrap.style.margin = '0';
             }
             if (clonedEl) {
               clonedEl.style.transform = 'none';
-              clonedEl.style.width = '1100px';
-              clonedEl.style.minWidth = '1100px';
-              clonedEl.style.maxWidth = '1100px';
+              clonedEl.style.width = '1060px';
+              clonedEl.style.minWidth = '1060px';
+              clonedEl.style.maxWidth = '1060px';
+            }
+            const clonedChartCanvas = clonedDoc.getElementById('chartShareBrandDonut');
+            if (clonedChartCanvas && chartSnapshotUrl) {
+              const imgReplacement = clonedDoc.createElement('img');
+              imgReplacement.src = chartSnapshotUrl;
+              imgReplacement.style.width = '100%';
+              imgReplacement.style.height = '100%';
+              imgReplacement.style.objectFit = 'contain';
+              clonedChartCanvas.parentNode.replaceChild(imgReplacement, clonedChartCanvas);
             }
           }
         });
-        const link = document.createElement('a');
+
         const label = (document.getElementById('sharePeriodLabel').value || 'Corte').replace(/[^a-zA-Z0-9_-]/g, '_');
-        link.download = `Share_x_Marca_${label}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        showToast('Reporte Share descargado en PNG HD');
+        const fileName = `Share_x_Marca_${label}.png`;
+
+        canvas.toBlob(async (blob) => {
+          if (!blob) return showToast('No se pudo generar la imagen');
+          const file = new File([blob], fileName, { type: 'image/png' });
+
+          if (navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: `Share x Marca ${label}`,
+                text: `Participación de mercado Colchones América (${label})`
+              });
+              showToast('Imagen compartida correctamente');
+              return;
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === 'AbortError') return;
+            }
+          }
+
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.download = fileName;
+          link.href = url;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast('Imagen PNG HD descargada');
+        }, 'image/png');
       } catch (err) {
         console.error(err);
-        showToast('No se pudo exportar PNG');
+        showToast('Error al generar captura PNG');
       }
     }
 
