@@ -180,7 +180,7 @@
           </button>
 
           <button onclick="switchModule('scorecard')" data-nav="scorecard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition text-left">
-            <svg class="w-4 h-4 text-lime-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            <svg class="w-4 h-4 text-lime-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
             <span>Scorecard</span>
           </button>
 
@@ -3602,8 +3602,6 @@
           let seq = 1;
 
           // 1) DIRECTORIO DE TIENDAS
-          // Estructura exacta: Col B (1) = STATUS ("CLOSE"), Col C (2) = # Sucursal, Col D (3) = NOMBRE SUCURSAL,
-          // Col E (4) = UEN, Col F (5) = ZONA, Col G (6) = CADENA
           const storeDirById = new Map();
           const storeDirByName = new Map();
           const uenIdToZoneName = new Map();
@@ -3718,7 +3716,7 @@
             return isSellIn ? 'CORPORATIVO' : 'SIN ZONA';
           };
 
-          // 2) BD SELL IN (Col D = Agente, Col F = Tipo, Col O = Piezas, Col T = Neto $, Col V = Categoría)
+          // 2) BD SELL IN
           const sellInModelToType = new Map();
           const inSheets = wb.SheetNames.filter(n => {
             const u = normalizeText(n).replace(/\s+/g, '');
