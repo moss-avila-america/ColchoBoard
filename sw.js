@@ -1,5 +1,5 @@
-const CACHE_NAME = 'colchoboard-v25';
-const ASSETS = ['./', './index.html', './manifest.json', './ColchoBoard_icon_app_3.png', './ColchoBoard_icon_app_2.png', './ColchoBoard_icon_app.png', './icon.png'];
+const CACHE_NAME = 'colchoboard-v27';
+const ASSETS = ['./', './index.html', './manifest.json', './ColchoBoard_icon_app_4.png', './ColchoBoard_icon_app_3.png', './ColchoBoard_icon_app_2.png', './ColchoBoard_icon_app.png', './icon.png'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

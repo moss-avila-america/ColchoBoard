@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.15.2 | Colchones América</title>
+  <title>ColchoBoard v3.15.3 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./ColchoBoard_icon_app_3.png" />
-  <link rel="apple-touch-icon" href="./ColchoBoard_icon_app_3.png" />
+  <link rel="icon" type="image/png" href="./ColchoBoard_icon_app_4.png" />
+  <link rel="apple-touch-icon" href="./ColchoBoard_icon_app_4.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -75,9 +75,10 @@
       width: 100%;
       overflow-x: auto;
       padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
     }
     .share-slide-canvas {
-      min-width: 900px;
+      min-width: 980px;
       background: #FFFFFF;
       display: flex;
       flex-direction: column;
@@ -96,11 +97,11 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div class="w-20 h-20 mx-auto mb-3 flex items-center justify-center">
-          <img src="./ColchoBoard_icon_app_3.png" alt="ColchoBoard" class="w-20 h-20 object-contain drop-shadow-lg"
+          <img src="./ColchoBoard_icon_app_4.png" alt="ColchoBoard" class="w-20 h-20 object-contain drop-shadow-lg"
                onload="cleanAppIconCorners(this)"
                onerror="handleAppIconError(this, 0, 'w-20 h-20')" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.15.2</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.15.3</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -153,12 +154,12 @@
       <div class="flex flex-col min-h-0">
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
           <div class="w-10 h-10 shrink-0 flex items-center justify-center">
-            <img src="./ColchoBoard_icon_app_3.png" alt="Logo" class="w-10 h-10 object-contain"
+            <img src="./ColchoBoard_icon_app_4.png" alt="Logo" class="w-10 h-10 object-contain"
                  onload="cleanAppIconCorners(this)"
                  onerror="handleAppIconError(this, 0, 'w-10 h-10')" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.15.2</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.15.3</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -179,7 +180,7 @@
           </button>
 
           <button onclick="switchModule('scorecard')" data-nav="scorecard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition text-left">
-            <svg class="w-4 h-4 text-lime-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            <svg class="w-4 h-4 text-lime-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
             <span>Scorecard</span>
           </button>
 
@@ -674,7 +675,7 @@
           <div id="shareValidationAlert" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold"></div>
 
           <!-- FILMINA EJECUTIVA SHARE X MARCA -->
-          <div class="share-slide-wrapper">
+          <div id="shareSlideWrapper" class="share-slide-wrapper">
             <div id="shareSlideExportArea" class="share-slide-canvas rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
               <!-- Encabezado Filmina -->
               <div class="bg-[#081226] text-white px-8 py-5 flex items-center justify-between border-b-4 border-teal-400">
@@ -709,7 +710,7 @@
                         <tr class="bg-[#081226] text-white text-[11px] uppercase tracking-wider">
                           <th class="py-3 pl-4 pr-2 font-extrabold">MARCA</th>
                           <th class="py-3 px-3 text-right font-extrabold">VENTAS ($)</th>
-                          <th class="py-3 pl-2 pr-4 text-right font-extrabold">SHARE (%)</th>
+                          <th class="py-3 pl-2 pr-5 text-right font-extrabold whitespace-nowrap">SHARE (%)</th>
                         </tr>
                       </thead>
                       <tbody id="shareRankingTableBody" class="divide-y divide-slate-200/80"></tbody>
@@ -1049,7 +1050,7 @@
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-teal-400/40 text-xs font-bold max-w-sm"></div>
 
   <!-- ========================================================= -->
-  <!-- MOTOR JAVASCRIPT COMPLETO (COLCHOBOARD v3.15.2)           -->
+  <!-- MOTOR JAVASCRIPT COMPLETO (COLCHOBOARD v3.15.3)           -->
   <!-- ========================================================= -->
   <script>
     const AUTHORIZED_USERS = [
@@ -1076,6 +1077,7 @@
     const MONTH_SHORT_ES = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
     const APP_ICON_CANDIDATES = [
+      './ColchoBoard_icon_app_4.png',
       './ColchoBoard_icon_app_3.png',
       './ColchoBoard_icon_app_2.png',
       './ColchoBoard_icon_app.png',
@@ -1173,12 +1175,42 @@
       ov.classList.toggle('hidden');
     }
 
+    function fitShareSlideForMobileSnapshot() {
+      const wrap = document.getElementById('shareSlideWrapper');
+      const slide = document.getElementById('shareSlideExportArea');
+      if (!wrap || !slide) return;
+
+      const isSnap = document.body.classList.contains('snapshot-mode');
+      if (isSnap && activeModule === 'share' && window.innerWidth < 1040) {
+        const targetW = 1020;
+        const availW = Math.max(300, window.innerWidth - 24);
+        const scale = Math.min(1, availW / targetW);
+        slide.style.width = `${targetW}px`;
+        slide.style.minWidth = `${targetW}px`;
+        slide.style.transformOrigin = 'top left';
+        slide.style.transform = `scale(${scale})`;
+        wrap.style.overflow = 'hidden';
+        wrap.style.height = `${Math.ceil(slide.offsetHeight * scale) + 8}px`;
+      } else {
+        slide.style.width = '';
+        slide.style.minWidth = '';
+        slide.style.transformOrigin = '';
+        slide.style.transform = '';
+        wrap.style.overflow = '';
+        wrap.style.height = '';
+      }
+    }
+
+    window.addEventListener('resize', fitShareSlideForMobileSnapshot);
+
     function toggleSnapshotMode(enable) {
       if (enable) {
         document.body.classList.add('snapshot-mode');
+        fitShareSlideForMobileSnapshot();
         showToast('Vista limpia activa para captura de pantalla');
       } else {
         document.body.classList.remove('snapshot-mode');
+        fitShareSlideForMobileSnapshot();
       }
     }
 
@@ -1395,10 +1427,11 @@
       }
 
       renderActiveModule();
+      fitShareSlideForMobileSnapshot();
     }
 
     // ---------------------------------------------------------
-    // 4. FILTROS GLOBALES Y VALIDACIÓN DE ZONAS REALES
+    // 4. FILTRADO GLOBAL Y VALIDACIÓN DE ZONAS REALES
     // ---------------------------------------------------------
     function normalizeText(str) {
       return String(str ?? '')
@@ -1605,13 +1638,13 @@
           const angle = (arc.startAngle + arc.endAngle) / 2;
 
           if (opts.mode === 'share') {
-            const brandMeta = opts.brandMeta ? opts.brandMeta[i] : null;
-            if (pct >= 3.2) {
+            const brandItem = (opts.brandMeta || [])[i];
+            if (pct >= 4) {
               const r = (arc.innerRadius + arc.outerRadius) / 2;
               const x = arc.x + Math.cos(angle) * r;
               const y = arc.y + Math.sin(angle) * r;
-              ctx.font = '800 16px Inter, sans-serif';
-              ctx.fillStyle = brandMeta && brandMeta.darkText ? '#0B1E40' : '#FFFFFF';
+              ctx.font = '800 14px Inter, sans-serif';
+              ctx.fillStyle = brandItem && brandItem.darkText ? '#0F1E3C' : '#FFFFFF';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
               ctx.fillText(`${rounded}%`, x, y);
@@ -1620,7 +1653,7 @@
               const x = arc.x + Math.cos(angle) * rOut;
               const y = arc.y + Math.sin(angle) * rOut;
               ctx.font = '800 14px Inter, sans-serif';
-              ctx.fillStyle = brandMeta ? brandMeta.color : '#0B1E40';
+              ctx.fillStyle = brandItem ? brandItem.color : '#0B1E40';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
               ctx.fillText(`${rounded}%`, x, y);
@@ -1645,17 +1678,20 @@
         ctx.textBaseline = 'middle';
 
         if (opts.mode === 'share') {
-          ctx.font = '800 13px Inter, sans-serif';
+          const totalStr = fmtMXN.format(total);
+          const amtFontSize = totalStr.length >= 11 ? 18 : (totalStr.length >= 9 ? 20 : 22);
+
+          ctx.font = '800 12px Inter, sans-serif';
           ctx.fillStyle = '#0F1E3C';
-          ctx.fillText('TOTAL MERCADO', cx, cy - 28);
+          ctx.fillText('TOTAL MERCADO', cx, cy - 26);
 
-          ctx.font = '900 22px Inter, sans-serif';
+          ctx.font = `900 ${amtFontSize}px Inter, sans-serif`;
           ctx.fillStyle = '#0866CC';
-          ctx.fillText(fmtMXN.format(total), cx, cy + 2);
+          ctx.fillText(totalStr, cx, cy + 2);
 
-          ctx.font = '800 16px Inter, sans-serif';
+          ctx.font = '800 15px Inter, sans-serif';
           ctx.fillStyle = '#64748B';
-          ctx.fillText('100%', cx, cy + 32);
+          ctx.fillText('100%', cx, cy + 29);
         } else {
           ctx.font = '700 10px Inter, sans-serif';
           ctx.fillStyle = opts.dark ? '#94A3B8' : '#64748B';
@@ -2735,7 +2771,7 @@
           responsive: true,
           maintainAspectRatio: true,
           aspectRatio: 1,
-          cutout: '50%',
+          cutout: '55%',
           layout: { padding: 24 },
           plugins: {
             legend: { display: false },
@@ -2762,9 +2798,11 @@
             </div>
           </td>
           <td class="py-2 px-3 text-right text-xs sm:text-sm font-extrabold text-[#0F1E3C] whitespace-nowrap">${fmtMXN.format(item.sales)}</td>
-          <td class="py-2 pl-2 pr-4 text-right text-base sm:text-lg font-black whitespace-nowrap" style="color:${item.textColorOnWhite}" title="Exacto: ${item.exactPct.toFixed(2)}%">${item.visualPct}%</td>
+          <td class="py-2 pl-2 pr-5 text-right text-base sm:text-lg font-black whitespace-nowrap" style="color:${item.textColorOnWhite}" title="Exacto: ${item.exactPct.toFixed(2)}%">${item.visualPct}%</td>
         </tr>
       `).join('');
+
+      fitShareSlideForMobileSnapshot();
 
       const leader = computed[0];
       document.getElementById('slideLeaderHeadline').textContent = `${leader.name} LIDERA EL MERCADO`;
@@ -3014,8 +3052,28 @@
         return showToast('Librería de exportación no disponible');
       }
       try {
-        showToast('Generando imagen PNG HD...');
-        const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#FFFFFF', useCORS: true });
+        showToast('Generando imagen PNG HD completa...');
+        const canvas = await html2canvas(el, {
+          scale: 2,
+          backgroundColor: '#FFFFFF',
+          useCORS: true,
+          windowWidth: 1200,
+          onclone: (clonedDoc) => {
+            const clonedWrap = clonedDoc.getElementById('shareSlideWrapper');
+            const clonedEl = clonedDoc.getElementById('shareSlideExportArea');
+            if (clonedWrap) {
+              clonedWrap.style.overflow = 'visible';
+              clonedWrap.style.height = 'auto';
+              clonedWrap.style.width = '1100px';
+            }
+            if (clonedEl) {
+              clonedEl.style.transform = 'none';
+              clonedEl.style.width = '1100px';
+              clonedEl.style.minWidth = '1100px';
+              clonedEl.style.maxWidth = '1100px';
+            }
+          }
+        });
         const link = document.createElement('a');
         const label = (document.getElementById('sharePeriodLabel').value || 'Corte').replace(/[^a-zA-Z0-9_-]/g, '_');
         link.download = `Share_x_Marca_${label}.png`;
@@ -3599,27 +3657,22 @@
               const rawArr = aoaDir[rIdx];
               if (!rawArr || !rawArr.some(c => String(c ?? '').trim() !== '')) continue;
 
-              // Col C (índice 2) = # Sucursal
               const usedIdCol = idColHdr >= 0 ? idColHdr : 2;
               let sId = normalizeStoreKey(rawArr[usedIdCol]);
               if (!sId && usedIdCol !== 2) sId = normalizeStoreKey(rawArr[2]);
               if (!sId) continue;
 
-              // Col D (índice 3) = NOMBRE SUCURSAL
               const usedNameCol = nameColHdr >= 0 ? nameColHdr : 3;
               const rawStoreText = String(rawArr[usedNameCol] ?? '').trim();
 
-              // Col E (índice 4) = UEN
               const usedUenCol = uenColHdr >= 0 ? uenColHdr : 4;
               const rawUenVal = String(rawArr[usedUenCol] ?? '').trim();
               const uenNum = isPureNumber(rawUenVal) ? String(Number(rawUenVal)) : '';
 
-              // Col F (índice 5) = ZONA (limpia el ícono de mapa inicial)
               const usedZoneCol = zoneColHdr >= 0 ? zoneColHdr : 5;
               const rawZoneColF = cleanZoneText(rawArr[usedZoneCol]);
               const zoneName = isValidZoneName(rawZoneColF) ? rawZoneColF : '';
 
-              // Col G (índice 6) = CADENA
               const usedChainCol = chainColHdr >= 0 ? chainColHdr : 6;
               const rawChain = String(rawArr[usedChainCol] ?? '').trim();
 
