@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.17 | Colchones América</title>
+  <title>ColchoBoard v3.18 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link id="dynamicFavicon" rel="icon" href="./ColchoBoard_icon_app_5.png" />
@@ -93,7 +93,7 @@
                onload="cleanAppIconCorners(this)"
                onerror="handleAppIconError(this, 0, 'w-20 h-20')" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.17</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.18</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -145,7 +145,7 @@
   <div id="appShell" class="hidden min-h-screen flex-col lg:flex-row">
     <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
 
-    <!-- Sidebar Izquierdo -->
+    <!-- Sidebar Izquierdo (Todos los títulos alineados a la izquierda) -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-[#0B1117] text-slate-300 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 border-r border-slate-800/80">
       <div>
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
@@ -155,7 +155,7 @@
                  onerror="handleAppIconError(this, 0, 'w-10 h-10')" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.17</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.18</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -170,52 +170,48 @@
         </div>
 
         <nav class="p-3 space-y-1">
-          <button onclick="switchModule('resumen')" data-nav="resumen" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600/15 text-white border border-blue-500/30 transition text-left">
+          <button onclick="switchModule('resumen')" data-nav="resumen" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600/15 text-white border border-blue-500/30 transition text-left">
             <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
-            <span>Dashboard Ejecutivo</span>
+            <span class="truncate">Dashboard Ejecutivo</span>
           </button>
 
-          <button onclick="switchModule('scorecard')" data-nav="scorecard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+          <button onclick="switchModule('scorecard')" data-nav="scorecard" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
             <svg class="w-4 h-4 text-lime-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-            <span>Scorecard</span>
+            <span class="truncate">Scorecard</span>
           </button>
 
-          <button onclick="switchModule('share')" data-nav="share" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+          <button onclick="switchModule('share')" data-nav="share" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
             <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" /></svg>
-            <span>Share</span>
+            <span class="truncate">Share</span>
           </button>
 
-          <button onclick="switchModule('matriz')" data-nav="matriz" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
-            <span class="flex items-center gap-3">
-              <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M9 4v16M15 4v16M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z" /></svg>
-              <span>Matriz Dinámica</span>
-            </span>
-            <span class="px-1.5 py-0.5 text-[9px] font-extrabold rounded bg-teal-500/20 text-teal-300 border border-teal-500/30">BI</span>
+          <button onclick="switchModule('matriz')" data-nav="matriz" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+            <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M9 4v16M15 4v16M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z" /></svg>
+            <span class="truncate">Matriz Dinámica</span>
+            <span class="ml-auto px-1.5 py-0.5 text-[9px] font-extrabold rounded bg-teal-500/20 text-teal-300 border border-teal-500/30 shrink-0">BI</span>
           </button>
 
-          <button onclick="switchModule('clientes')" data-nav="clientes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+          <button onclick="switchModule('clientes')" data-nav="clientes" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
             <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
-            <span>Clientes & Tiendas</span>
+            <span class="truncate">Clientes & Tiendas</span>
           </button>
 
-          <button onclick="switchModule('modelos')" data-nav="modelos" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+          <button onclick="switchModule('modelos')" data-nav="modelos" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
             <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
-            <span>Modelos & Zonas</span>
+            <span class="truncate">Modelos & Zonas</span>
           </button>
 
-          <button onclick="switchModule('fecha')" data-nav="fecha" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+          <button onclick="switchModule('fecha')" data-nav="fecha" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
             <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            <span>Consulta por Fecha</span>
+            <span class="truncate">Consulta por Fecha</span>
           </button>
 
           <div id="sidebarAdminBlock" class="pt-3 mt-2 border-t border-slate-800/80 space-y-1">
-            <p class="px-3.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Administración</p>
-            <button onclick="switchModule('excel')" data-nav="excel" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
-              <span class="flex items-center gap-3">
-                <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
-                <span>Cargar Excel</span>
-              </span>
-              <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">.XLSX</span>
+            <p class="px-3.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 text-left">Administración</p>
+            <button onclick="switchModule('excel')" data-nav="excel" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+              <span class="truncate">Cargar Excel</span>
+              <span class="ml-auto px-1.5 py-0.5 text-[9px] font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">.XLSX</span>
             </button>
           </div>
         </nav>
@@ -492,7 +488,7 @@
             </div>
           </div>
 
-          <!-- Comparativo Dinámico Sell Out Mismo Día Año Anterior por Modelo (Conectado a Filtros Globales) -->
+          <!-- Comparativo Dinámico Sell Out Mismo Día Año Anterior por Modelo -->
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
             <div class="px-5 py-4 bg-[#0B1933] text-white flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -531,14 +527,19 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- MÓDULO 2: SCORECARD COMERCIAL (ÚLTIMOS 5 AÑOS)            -->
+        <!-- MÓDULO 2: SCORECARD COMERCIAL (CON ENCABEZADO DE CONTEXTO)-->
         <!-- ======================================================= -->
         <section id="module-scorecard" class="module-section hidden space-y-5">
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div class="px-5 py-3.5 bg-[#0B1933] text-white flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <h2 class="text-sm sm:text-base font-black tracking-tight uppercase">Scorecard Comercial</h2>
-                <span id="scorecardYearsSpanBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-lime-400/20 text-lime-300 border border-lime-400/30">Últimos 5 años</span>
+            <div class="px-5 py-4 bg-[#0B1933] text-white flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h2 id="scorecardMainHeading" class="text-sm sm:text-base font-black tracking-tight uppercase">SCORECARD COMERCIAL</h2>
+                  <span id="scorecardYearsSpanBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-lime-400/20 text-lime-300 border border-lime-400/30">Últimos 5 años</span>
+                </div>
+                <p id="scorecardScopeBanner" class="text-xs text-teal-300 font-bold">
+                  Agente / Vendedor: Todos • Cliente(s): Todos • Zona: Todas • Categoría: Todas
+                </p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <label class="text-[11px] font-bold text-slate-300">Meta Crec.:</label>
@@ -554,10 +555,12 @@
               <div class="p-3 bg-[#A3E635] text-navy-950 border-r border-lime-500/30">
                 <span id="scGoalMxnLabel" class="block text-[10px] font-extrabold uppercase">Objetivo 2026 MXN (+25%)</span>
                 <p id="scGoalMxnVal" class="text-base sm:text-lg font-black mt-0.5">$0</p>
+                <span id="scGoalMxnBaseNote" class="block text-[9.5px] font-bold text-navy-900/75 mt-0.5">Base 2025: $0</span>
               </div>
               <div class="p-3 bg-lime-50 text-navy-900 border-r border-slate-200">
                 <span class="block text-[10px] font-bold uppercase text-slate-500">Avance MXN</span>
                 <p id="scAvanceMxnPct" class="text-base sm:text-lg font-black text-navy-900 mt-0.5">0%</p>
+                <span id="scCurrMxnNote" class="block text-[9.5px] font-semibold text-slate-500 mt-0.5">Real 2026: $0</span>
               </div>
               <div class="p-3 bg-amber-50/70 text-navy-900 border-r border-slate-200">
                 <span class="block text-[10px] font-bold uppercase text-slate-500">Dif vs Meta ($)</span>
@@ -566,10 +569,12 @@
               <div class="p-3 bg-[#10B981] text-white border-r border-emerald-600/30">
                 <span id="scGoalPcsLabel" class="block text-[10px] font-extrabold uppercase">Objetivo 2026 PCS (+25%)</span>
                 <p id="scGoalPcsVal" class="text-base sm:text-lg font-black mt-0.5">0</p>
+                <span id="scGoalPcsBaseNote" class="block text-[9.5px] font-bold text-emerald-100 mt-0.5">Base 2025: 0 pzas</span>
               </div>
               <div class="p-3 bg-emerald-50 text-navy-900 border-r border-slate-200">
                 <span class="block text-[10px] font-bold uppercase text-slate-500">Avance PCS</span>
                 <p id="scAvancePcsPct" class="text-base sm:text-lg font-black text-navy-900 mt-0.5">0%</p>
+                <span id="scCurrPcsNote" class="block text-[9.5px] font-semibold text-slate-500 mt-0.5">Real 2026: 0 pzas</span>
               </div>
               <div class="p-3 bg-slate-50 text-navy-900">
                 <span class="block text-[10px] font-bold uppercase text-slate-500">Dif vs Meta (PCS)</span>
@@ -953,24 +958,33 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- MÓDULO 7: CONSULTA POR FECHA                            -->
+        <!-- MÓDULO 7: CONSULTA POR FECHA (EXACTA O POR RANGO/PERIODO)-->
         <!-- ======================================================= -->
         <section id="module-fecha" class="module-section hidden space-y-4">
           <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 class="text-base font-black text-navy-900">Búsqueda Puntual por Fecha, Sucursal, Tipo o Modelo</h2>
-                <p class="text-xs text-slate-500">Filtra por fecha exacta, tipo de artículo o palabra clave para consultar operaciones específicas</p>
+                <h2 class="text-base font-black text-navy-900">Búsqueda Puntual por Fecha o Periodo, Sucursal, Tipo o Modelo</h2>
+                <p class="text-xs text-slate-500">Consulta un día exacto (poniendo solo Fecha Inicial) o un rango de fechas (Desde — Hasta), más tipo o palabra clave</p>
               </div>
-              <button id="dateExportBtn" onclick="exportDateQueryCSV()" class="export-action-btn px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
-                Exportar CSV
-              </button>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="clearDateRangeInputs()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                  Limpiar Fechas
+                </button>
+                <button id="dateExportBtn" onclick="exportDateQueryCSV()" class="export-action-btn px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+                  Exportar CSV
+                </button>
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t border-slate-100">
               <div>
-                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Fecha Específica</label>
-                <input type="date" id="exactDateInput" onchange="renderDateQueryModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900" />
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Fecha Exacta / Desde</label>
+                <input type="date" id="exactDateStart" onchange="renderDateQueryModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Hasta (Opcional Periodo)</label>
+                <input type="date" id="exactDateEnd" onchange="renderDateQueryModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900" />
               </div>
               <div>
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Flujo</label>
@@ -1081,7 +1095,7 @@
   <div id="toastNotice" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border border-slate-700"></div>
 
   <!-- ========================================================= -->
-  <!-- MOTOR JAVASCRIPT COMPLETO (v3.17)                         -->
+  <!-- MOTOR JAVASCRIPT COMPLETO (v3.18)                         -->
   <!-- ========================================================= -->
   <script>
     const AUTHORIZED_USERS = [
@@ -1093,7 +1107,7 @@
       { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v317';
+    const SESSION_KEY = 'colchoboard_session_v318';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
     let currentUser = null;
     let activeModule = 'resumen';
@@ -1796,7 +1810,7 @@
       matriz:    { title: 'Matriz Dinámica BI',   sub: 'Cruces dinámicos estilo tabla dinámica Excel' },
       clientes:  { title: 'Clientes & Tiendas',   sub: 'Desempeño por cliente, ejecutivo asignado y ranking por No. de Sucursal' },
       modelos:   { title: 'Modelos & Zonas',      sub: 'Rentabilidad y desplazamiento por modelo y región' },
-      fecha:     { title: 'Consulta por Fecha',   sub: 'Búsqueda puntual por día exacto, # sucursal, tienda, tipo o modelo' },
+      fecha:     { title: 'Consulta por Fecha',   sub: 'Búsqueda puntual por día exacto o periodo, # sucursal, tienda, tipo o modelo' },
       excel:     { title: 'Cargar Excel (.xlsx)', sub: 'Importa tu template maestro ColchoBoard para actualizar el sistema' }
     };
 
@@ -1815,9 +1829,9 @@
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         if (btn.dataset.nav === modId) {
-          btn.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600/15 text-white border border-blue-500/30 transition text-left';
+          btn.className = 'nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600/15 text-white border border-blue-500/30 transition text-left';
         } else {
-          btn.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left';
+          btn.className = 'nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left';
         }
       });
 
@@ -2504,7 +2518,7 @@
     }
 
     // ---------------------------------------------------------
-    // 7. MÓDULO 2: SCORECARD COMERCIAL (ÚLTIMOS 5 AÑOS)
+    // 7. MÓDULO 2: SCORECARD COMERCIAL (ENCABEZADO + META DINÁMICA)
     // ---------------------------------------------------------
     function renderScorecardModule() {
       const f = getGlobalFilters();
@@ -2513,6 +2527,19 @@
       const goalPct = parseNum(document.getElementById('scorecardGoalPct')?.value || 25);
 
       const baseRows = getFilteredRecords({ year: 'ALL', month: 'ALL' });
+      const activeClientsInScope = [...new Set(baseRows.filter(r => r.channel === 'SELL_IN').map(r => r.client).filter(Boolean))];
+      const agentLabel = f.agent === 'ALL' ? 'Todos los Ejecutivos' : f.agent;
+      const clientLabel = f.client !== 'ALL'
+        ? f.client
+        : (activeClientsInScope.length === 1
+            ? activeClientsInScope[0]
+            : (activeClientsInScope.length > 1 ? `${activeClientsInScope.length} clientes asignados` : 'Todos'));
+
+      document.getElementById('scorecardMainHeading').textContent =
+        f.agent !== 'ALL' ? `SCORECARD COMERCIAL • ${f.agent}` : (f.client !== 'ALL' ? `SCORECARD COMERCIAL • ${f.client}` : 'SCORECARD COMERCIAL');
+      document.getElementById('scorecardScopeBanner').textContent =
+        `Agente: ${agentLabel}  •  Cliente(s): ${clientLabel}  •  Zona: ${f.zone === 'ALL' ? 'Todas' : f.zone}  •  Categoría: ${f.category === 'ALL' ? 'Todas' : f.category}`;
+
       const allYears = [...new Set(baseRows.map(r => r.year).filter(y => y >= 2018 && y <= 2100))].sort((a, b) => a - b);
       const years = allYears.length ? allYears.slice(-5) : [targetYr - 4, targetYr - 3, targetYr - 2, targetYr - 1, targetYr];
       const highlightM = f.month === 'ALL' ? 11 : Number(f.month);
@@ -2523,23 +2550,34 @@
       const sumMetric = (ch, yr, mList, field) =>
         baseRows.filter(r => r.channel === ch && r.year === yr && mList.includes(r.month)).reduce((s, r) => s + r[field], 0);
 
-      const inPrevTotalA = sumMetric('SELL_IN', prevYr, [1,2,3,4,5,6,7,8,9,10,11,12], 'amount');
-      const inPrevTotalU = sumMetric('SELL_IN', prevYr, [1,2,3,4,5,6,7,8,9,10,11,12], 'units');
-      const inCurrTotalA = sumMetric('SELL_IN', targetYr, [1,2,3,4,5,6,7,8,9,10,11,12], 'amount');
-      const inCurrTotalU = sumMetric('SELL_IN', targetYr, [1,2,3,4,5,6,7,8,9,10,11,12], 'units');
+      // Si el filtro está en un mes específico, calcula la meta sobre ese mes; si está en "Todos", calcula la meta anual completa
+      const goalMonths = f.month === 'ALL' ? [1,2,3,4,5,6,7,8,9,10,11,12] : [Number(f.month)];
+      const inPrevTotalA = sumMetric('SELL_IN', prevYr, goalMonths, 'amount');
+      const inPrevTotalU = sumMetric('SELL_IN', prevYr, goalMonths, 'units');
+      const inCurrTotalA = sumMetric('SELL_IN', targetYr, goalMonths, 'amount');
+      const inCurrTotalU = sumMetric('SELL_IN', targetYr, goalMonths, 'units');
 
       const goalA = inPrevTotalA * (1 + goalPct / 100);
       const goalU = Math.round(inPrevTotalU * (1 + goalPct / 100));
+      const mSuffix = f.month === 'ALL' ? '' : ` (${MONTH_SHORT_ES[Number(f.month)].toUpperCase()})`;
 
-      document.getElementById('scGoalMxnLabel').textContent = `Objetivo ${targetYr} MXN (+${goalPct}%)`;
+      document.getElementById('scGoalMxnLabel').textContent = `Objetivo ${targetYr}${mSuffix} MXN (+${goalPct}%)`;
       document.getElementById('scGoalMxnVal').textContent = fmtMXN.format(goalA);
-      document.getElementById('scAvanceMxnPct').textContent = goalA > 0 ? `${Math.round((inCurrTotalA / goalA) * 100)}%` : '0%';
-      document.getElementById('scDiffMxnVal').textContent = fmtMXN.format(Math.max(0, goalA - inCurrTotalA));
+      document.getElementById('scGoalMxnBaseNote').textContent = inPrevTotalA > 0
+        ? `Base ${prevYr}: ${fmtMXN.format(inPrevTotalA)}`
+        : `Sin venta ${prevYr} cargada`;
+      document.getElementById('scAvanceMxnPct').textContent = goalA > 0 ? `${Math.round((inCurrTotalA / goalA) * 100)}%` : '—';
+      document.getElementById('scCurrMxnNote').textContent = `Real ${targetYr}: ${fmtMXN.format(inCurrTotalA)}`;
+      document.getElementById('scDiffMxnVal').textContent = goalA > 0 ? fmtMXN.format(Math.max(0, goalA - inCurrTotalA)) : '—';
 
-      document.getElementById('scGoalPcsLabel').textContent = `Objetivo ${targetYr} PCS (+${goalPct}%)`;
+      document.getElementById('scGoalPcsLabel').textContent = `Objetivo ${targetYr}${mSuffix} PCS (+${goalPct}%)`;
       document.getElementById('scGoalPcsVal').textContent = fmtInt.format(goalU);
-      document.getElementById('scAvancePcsPct').textContent = goalU > 0 ? `${Math.round((inCurrTotalU / goalU) * 100)}%` : '0%';
-      document.getElementById('scDiffPcsVal').textContent = fmtInt.format(Math.max(0, goalU - inCurrTotalU));
+      document.getElementById('scGoalPcsBaseNote').textContent = inPrevTotalU > 0
+        ? `Base ${prevYr}: ${fmtInt.format(inPrevTotalU)} pzas`
+        : `Sin piezas ${prevYr} cargadas`;
+      document.getElementById('scAvancePcsPct').textContent = goalU > 0 ? `${Math.round((inCurrTotalU / goalU) * 100)}%` : '—';
+      document.getElementById('scCurrPcsNote').textContent = `Real ${targetYr}: ${fmtInt.format(inCurrTotalU)} pzas`;
+      document.getElementById('scDiffPcsVal').textContent = goalU > 0 ? fmtInt.format(Math.max(0, goalU - inCurrTotalU)) : '—';
 
       const sections = [
         { title: 'SELL IN PIEZAS',    ch: 'SELL_IN',  field: 'units',  isMoney: false, showTicket: false },
@@ -3171,7 +3209,6 @@
       const norm = normalizeText(cleanLabel);
       if (!norm) return null;
 
-      // Bloquear explícitamente columnas de Total / Suma / Encabezados de estructura
       if (isExcludedShareTotalBrand(norm) || ['cliente', 'cadena', 'mes', 'ano', 'año', 'year', 'fecha', 'porcentaje', 'share'].some(k => norm === k || norm.startsWith('col_'))) {
         return null;
       }
@@ -3229,7 +3266,6 @@
         return reportsByKey.get(key);
       };
 
-      // Soporta múltiples bloques apilados por cliente (ej. CLIENTE: 314116 GRUPO NACIONAL COLCHONERO, luego fila Año | Mes | Marcas... | Total registrado mes)
       let currentBlockClient = OFFICIAL_GNC_CLIENT;
       let activeHeaderCols = null;
 
@@ -3684,16 +3720,38 @@
         `).join('') || `<tr><td colspan="4" class="py-6 text-center text-slate-400">Sin zonas</td></tr>`;
     }
 
+    function clearDateRangeInputs() {
+      const sEl = document.getElementById('exactDateStart');
+      const eEl = document.getElementById('exactDateEnd');
+      if (sEl) sEl.value = '';
+      if (eEl) eEl.value = '';
+      renderDateQueryModule();
+    }
+
     function getDateFilteredRows() {
-      const exactDate = document.getElementById('exactDateInput').value;
+      const startDate = document.getElementById('exactDateStart')?.value || '';
+      const endDate = document.getElementById('exactDateEnd')?.value || '';
+      const hasDateFilter = Boolean(startDate || endDate);
       const flow = document.getElementById('dateFlowSelect').value;
       const pType = document.getElementById('dateTypeSelect')?.value || 'ALL';
       const q = normalizeText(document.getElementById('dateSearchText').value);
       const catalogAgents = masterCatalog.agentByClient || {};
 
-      return getFilteredRecords(exactDate ? { year: 'ALL', month: 'ALL' } : {})
+      let dMin = startDate;
+      let dMax = endDate;
+      if (dMin && dMax && dMin > dMax) {
+        const tmp = dMin; dMin = dMax; dMax = tmp;
+      }
+
+      return getFilteredRecords(hasDateFilter ? { year: 'ALL', month: 'ALL' } : {})
         .filter(r => {
-          if (exactDate && r.date !== exactDate) return false;
+          if (dMin && dMax) {
+            if (!r.date || r.date < dMin || r.date > dMax) return false;
+          } else if (dMin) {
+            if (r.date !== dMin) return false;
+          } else if (dMax) {
+            if (!r.date || r.date > dMax) return false;
+          }
           if (flow !== 'ALL' && r.channel !== flow) return false;
           if (pType !== 'ALL' && (r.productType || 'COLCHÓN') !== pType) return false;
           if (q) {
@@ -3709,7 +3767,14 @@
     function renderDateQueryModule() {
       const rows = getDateFilteredRows();
       const catalogAgents = masterCatalog.agentByClient || {};
-      document.getElementById('dateQueryCountLabel').textContent = `${fmtInt.format(rows.length)} registros encontrados`;
+      const startDate = document.getElementById('exactDateStart')?.value || '';
+      const endDate = document.getElementById('exactDateEnd')?.value || '';
+      let rangeNote = '';
+      if (startDate && endDate) rangeNote = ` (${startDate} al ${endDate})`;
+      else if (startDate) rangeNote = ` (Día ${startDate})`;
+      else if (endDate) rangeNote = ` (Hasta ${endDate})`;
+
+      document.getElementById('dateQueryCountLabel').textContent = `${fmtInt.format(rows.length)} registros encontrados${rangeNote}`;
 
       document.getElementById('dateQueryTableBody').innerHTML = rows.slice(0, 500).map(r => {
         const effAgent = r.agent || catalogAgents[r.client] || '—';
@@ -3993,7 +4058,7 @@
             return isSellIn ? 'CORPORATIVO' : 'SIN ZONA';
           };
 
-          // 2) BD SELL IN (Lectura completa de todos los clientes, vendedores y meses)
+          // 2) BD SELL IN
           const sellInModelToType = new Map();
           const inSheets = wb.SheetNames.filter(n => {
             const u = normalizeText(n).replace(/\s+/g, '');
