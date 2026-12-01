@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.16.1 | Colchones América</title>
+  <title>ColchoBoard v3.17 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link id="dynamicFavicon" rel="icon" href="./ColchoBoard_icon_app_5.png" />
@@ -39,6 +39,18 @@
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Barra deslizante horizontal visible para Matriz Dinámica */
+    .pivot-scroll-area {
+      overflow-x: auto;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #0D9488 #E2E8F0;
+    }
+    .pivot-scroll-area::-webkit-scrollbar { height: 10px; width: 10px; }
+    .pivot-scroll-area::-webkit-scrollbar-track { background: #E2E8F0; border-radius: 6px; }
+    .pivot-scroll-area::-webkit-scrollbar-thumb { background: #0D9488; border-radius: 6px; }
+    .pivot-scroll-area::-webkit-scrollbar-thumb:hover { background: #0F766E; }
 
     .share-slide-wrapper { width: 100%; overflow-x: auto; }
     .share-slide-canvas { width: 100%; min-width: 960px; background: #FFFFFF; }
@@ -81,7 +93,7 @@
                onload="cleanAppIconCorners(this)"
                onerror="handleAppIconError(this, 0, 'w-20 h-20')" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.16.1</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.17</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -143,7 +155,7 @@
                  onerror="handleAppIconError(this, 0, 'w-10 h-10')" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.16.1</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.17</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -257,7 +269,7 @@
             </div>
           </div>
 
-          <!-- Barra de Filtros Globales (con Categoría y Agente de BD Sell In) -->
+          <!-- Barra de Filtros Globales con Búsqueda Rápida en Cliente y Agente -->
           <div id="globalFilterBar" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-2 border-t border-slate-100">
             <select id="filterYear" onchange="applyGlobalFilters()" class="bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="2026">Año: 2026</option>
@@ -283,9 +295,17 @@
               <option value="ALL">Segmento: Todos</option>
             </select>
 
-            <select id="filterClient" onchange="applyGlobalFilters()" class="bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="ALL">Cliente: Todos</option>
-            </select>
+            <!-- Buscador + Desplegable de Cliente -->
+            <div class="relative" id="clientComboWrapper">
+              <input type="hidden" id="filterClient" value="ALL" />
+              <div class="relative flex items-center">
+                <input type="text" id="filterClientSearch" autocomplete="off" placeholder="Cliente: Todos"
+                       onfocus="openSearchCombo('client')" oninput="filterSearchCombo('client')"
+                       class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full pl-3 pr-7 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder:text-navy-900" />
+                <button type="button" onclick="toggleSearchCombo('client')" class="absolute right-2 text-slate-400 hover:text-navy-900 text-[10px]">▼</button>
+              </div>
+              <div id="filterClientDropdown" class="hidden absolute left-0 mt-1 w-72 max-h-72 overflow-y-auto bg-white rounded-2xl shadow-xl border border-slate-200 z-50 py-1 text-xs"></div>
+            </div>
 
             <select id="filterZone" onchange="applyGlobalFilters()" class="bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="ALL">Zona: Todas</option>
@@ -295,9 +315,17 @@
               <option value="ALL">Categoría: Todas</option>
             </select>
 
-            <select id="filterAgent" onchange="applyGlobalFilters()" class="bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="ALL">Agente: Todos</option>
-            </select>
+            <!-- Buscador + Desplegable de Agente -->
+            <div class="relative" id="agentComboWrapper">
+              <input type="hidden" id="filterAgent" value="ALL" />
+              <div class="relative flex items-center">
+                <input type="text" id="filterAgentSearch" autocomplete="off" placeholder="Agente: Todos"
+                       onfocus="openSearchCombo('agent')" oninput="filterSearchCombo('agent')"
+                       class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full pl-3 pr-7 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder:text-navy-900" />
+                <button type="button" onclick="toggleSearchCombo('agent')" class="absolute right-2 text-slate-400 hover:text-navy-900 text-[10px]">▼</button>
+              </div>
+              <div id="filterAgentDropdown" class="hidden absolute right-0 sm:left-0 mt-1 w-64 max-h-72 overflow-y-auto bg-white rounded-2xl shadow-xl border border-slate-200 z-50 py-1 text-xs"></div>
+            </div>
 
             <button onclick="resetGlobalFilters()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-full px-3 py-1.5 border border-slate-200 transition">
               Limpiar Filtros
@@ -464,21 +492,21 @@
             </div>
           </div>
 
-          <!-- Comparativo Dinámico Sell Out Mismo Día Año Anterior por Modelo -->
+          <!-- Comparativo Dinámico Sell Out Mismo Día Año Anterior por Modelo (Conectado a Filtros Globales) -->
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
             <div class="px-5 py-4 bg-[#0B1933] text-white flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="text-sm font-black tracking-tight">Comparativo Sell Out Mismo Día Año Anterior por Modelo</h3>
-                <p id="lyCompareSubtitle" class="text-[11px] text-teal-300 font-medium">Selecciona fecha exacta o rango de temporada (ej. Hot Sale / Buen Fin) para comparar vs año anterior</p>
+                <p id="lyCompareSubtitle" class="text-[11px] text-teal-300 font-medium">Responde dinámicamente a los filtros superiores y al corte de fecha seleccionado</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <select id="lyCompareMode" onchange="onLyCompareControlChange()" class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold focus:outline-none">
+                <select id="lyCompareMode" onchange="onLyCompareControlChange(true)" class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold focus:outline-none">
                   <option value="mtd" class="text-navy-900">Acumulado 1 al día</option>
                   <option value="exact" class="text-navy-900">Día Exacto</option>
                   <option value="range" class="text-navy-900">Rango Hot Sale / Temporada</option>
                 </select>
-                <input type="date" id="lyStartDate" onchange="renderDashboardExecutive()" class="hidden px-2.5 py-1 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold" />
-                <input type="date" id="lyEndDate" onchange="renderDashboardExecutive()" class="px-2.5 py-1 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold" />
+                <input type="date" id="lyStartDate" onchange="onLyCompareControlChange(true)" class="hidden px-2.5 py-1 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold" />
+                <input type="date" id="lyEndDate" onchange="onLyCompareControlChange(true)" class="px-2.5 py-1 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold" />
                 <button onclick="resetLyCompareToLatest()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-bold transition">Último corte</button>
                 <span id="lyCompareBadge" class="px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-navy-950">SIN CORTE</span>
               </div>
@@ -549,7 +577,7 @@
               </div>
             </div>
 
-            <div id="scorecardTablesContainer" class="p-4 space-y-6 overflow-x-auto"></div>
+            <div id="scorecardTablesContainer" class="p-4 space-y-6 pivot-scroll-area"></div>
           </div>
         </section>
 
@@ -633,13 +661,13 @@
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Fecha Final (Corte)</label>
-                  <input type="date" id="shareEndDate" value="2026-11-17" onchange="syncSharePeriodLabels()"
+                  <input type="date" id="shareEndDate" value="2026-11-30" onchange="syncSharePeriodLabels()"
                          class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-navy-900" />
                 </div>
               </div>
               <div>
                 <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Etiqueta de Periodo</label>
-                <input type="text" id="sharePeriodLabel" value="1-17 NOV 2026" oninput="renderShareSlide()"
+                <input type="text" id="sharePeriodLabel" value="NOV 2026" oninput="renderShareSlide()"
                        class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-teal-700 uppercase" />
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-500">
@@ -668,7 +696,7 @@
                 <div class="min-w-0">
                   <span class="block text-[10px] font-extrabold uppercase tracking-widest text-teal-400">COLCHONES AMÉRICA • INTELIGENCIA DE MERCADO</span>
                   <h2 id="slideMainTitle" class="text-xl sm:text-2xl font-black tracking-tight mt-0.5 truncate">SHARE X MARCA • 314116 GRUPO NACIONAL COLCHONERO</h2>
-                  <p id="slidePeriodSubtitle" class="text-sm font-extrabold text-sky-400 mt-0.5 uppercase">1-17 NOV 2026</p>
+                  <p id="slidePeriodSubtitle" class="text-sm font-extrabold text-sky-400 mt-0.5 uppercase">NOV 2026</p>
                 </div>
                 <div class="flex items-center gap-3.5 bg-white/5 border border-white/15 rounded-2xl px-4 py-2.5 shrink-0">
                   <svg class="w-8 h-8 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -676,7 +704,7 @@
                   </svg>
                   <div class="text-right">
                     <span class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-400">CORTE</span>
-                    <span id="slideCutDateText" class="block text-base sm:text-lg font-black text-white">17 NOV 2026</span>
+                    <span id="slideCutDateText" class="block text-base sm:text-lg font-black text-white">30 NOV 2026</span>
                   </div>
                 </div>
               </div>
@@ -714,7 +742,7 @@
                     </div>
                     <div>
                       <p id="slideLeaderHeadline" class="text-xs sm:text-sm font-black text-navy-900 uppercase">SPRING AIR LIDERA EL MERCADO</p>
-                      <p id="slideLeaderSubtext" class="text-xs text-slate-600 font-medium">con el 51% de participación en ventas al 17 de noviembre de 2026.</p>
+                      <p id="slideLeaderSubtext" class="text-xs text-slate-600 font-medium">con el 52% de participación en ventas al 30 de noviembre de 2026.</p>
                     </div>
                   </div>
                   <span class="text-[11px] font-semibold text-slate-500 shrink-0">Sell out en precios público sin IVA</span>
@@ -739,18 +767,26 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- MÓDULO 4: MATRIZ DINÁMICA BI                            -->
+        <!-- MÓDULO 4: MATRIZ DINÁMICA BI (CON SCROLL Y ZOOM)        -->
         <!-- ======================================================= -->
         <section id="module-matriz" class="module-section hidden space-y-4">
           <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-base font-black text-navy-900">Tabla Dinámica Interactiva (Estilo Excel Pivot)</h2>
-                <p class="text-xs text-slate-500">Combina filas, columnas y métricas en tiempo real con totales automáticos</p>
+                <p class="text-xs text-slate-500">Combina filas, columnas y métricas en tiempo real con desplazamiento horizontal y control de zoom</p>
               </div>
-              <button id="pivotExportBtn" onclick="exportPivotToCSV()" class="export-action-btn px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
-                Exportar Matriz CSV
-              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-1 bg-slate-100 rounded-xl p-1 border border-slate-200">
+                  <span class="text-[10px] font-bold text-slate-500 px-1.5">Zoom:</span>
+                  <button type="button" onclick="setPivotZoom(0.8)" class="pivot-zoom-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white" data-zoom="0.8">80%</button>
+                  <button type="button" onclick="setPivotZoom(1)" class="pivot-zoom-btn px-2 py-1 rounded-lg text-[11px] font-extrabold bg-white text-navy-900 shadow-2xs" data-zoom="1">100%</button>
+                  <button type="button" onclick="setPivotZoom(1.15)" class="pivot-zoom-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white" data-zoom="1.15">115%</button>
+                </div>
+                <button id="pivotExportBtn" onclick="exportPivotToCSV()" class="export-action-btn px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+                  Exportar Matriz CSV
+                </button>
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
@@ -758,12 +794,12 @@
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Filas (Agrupar por)</label>
                 <select id="pivotRowDim" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900">
                   <option value="model" selected>Modelo</option>
-                  <option value="zone">Zona</option>
+                  <option value="agent">Agente / Vendedor</option>
                   <option value="client">Cliente / Cadena</option>
+                  <option value="zone">Zona</option>
                   <option value="storeLabel">Sucursal / Tienda</option>
                   <option value="category">Categoría</option>
                   <option value="productType">Tipo de Producto</option>
-                  <option value="agent">Agente / Vendedor</option>
                   <option value="monthName">Mes</option>
                   <option value="size">Medida</option>
                 </select>
@@ -773,9 +809,9 @@
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Columnas (Cruzar contra)</label>
                 <select id="pivotColDim" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900">
                   <option value="monthName" selected>Mes (Ene - Dic)</option>
+                  <option value="client">Cliente / Cadena</option>
                   <option value="zone">Zona</option>
                   <option value="year">Año</option>
-                  <option value="client">Cliente / Cadena</option>
                   <option value="category">Categoría</option>
                   <option value="size">Medida</option>
                   <option value="NONE">Sin columnas (Solo Total)</option>
@@ -801,7 +837,11 @@
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div id="pivotTableContainer" class="overflow-x-auto max-h-[600px]"></div>
+            <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+              <span id="pivotDimensionsBadge" class="font-bold text-navy-900">0 filas × 0 columnas</span>
+              <span>Desliza horizontalmente para ver todas las columnas →</span>
+            </div>
+            <div id="pivotTableContainer" class="pivot-scroll-area max-h-[600px] w-full"></div>
           </div>
         </section>
 
@@ -962,6 +1002,7 @@
                     <th class="py-2.5 px-3">Fecha</th>
                     <th class="py-2.5 px-3">Flujo</th>
                     <th class="py-2.5 px-3">Cliente</th>
+                    <th class="py-2.5 px-3">Agente</th>
                     <th class="py-2.5 px-3"># Sucursal</th>
                     <th class="py-2.5 px-3">Nombre de Tienda</th>
                     <th class="py-2.5 px-3">Zona</th>
@@ -976,7 +1017,7 @@
             </div>
             <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
               <span id="dateQueryCountLabel">0 registros encontrados</span>
-              <span>Máximo 300 filas en vista previa (usa Exportar CSV para el total)</span>
+              <span>Mostrando registros más recientes (máx. 500 en vista previa; usa Exportar CSV para el total)</span>
             </div>
           </div>
         </section>
@@ -1040,7 +1081,7 @@
   <div id="toastNotice" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border border-slate-700"></div>
 
   <!-- ========================================================= -->
-  <!-- MOTOR JAVASCRIPT COMPLETO (v3.16.1)                       -->
+  <!-- MOTOR JAVASCRIPT COMPLETO (v3.17)                         -->
   <!-- ========================================================= -->
   <script>
     const AUTHORIZED_USERS = [
@@ -1052,7 +1093,7 @@
       { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v316';
+    const SESSION_KEY = 'colchoboard_session_v317';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
     let currentUser = null;
     let activeModule = 'resumen';
@@ -1063,11 +1104,14 @@
       agents: [],
       storesById: {}
     };
+    let comboOptions = { client: [], agent: [] };
     let stagedRecords = [];
     let stagedShareReports = [];
     let stagedCatalog = null;
     let chartInstances = {};
     let deferredInstallPrompt = null;
+    let pivotZoomLevel = 1;
+    let lyDateManuallySet = false;
 
     const APP_ICON_CANDIDATES = [
       './ColchoBoard_icon_app_5.png',
@@ -1213,7 +1257,7 @@
       },
       {
         id: 'restonic', name: 'RESTONIC', color: '#00A86B', textColorOnWhite: '#047857', darkText: false, defaultVal: 2639752,
-        aliases: ['restonic'],
+        aliases: ['restonic', 'regiomontana', 'restonic / regiomontana'],
         logoFiles: ['./LOGO_RESTONIC_3.png', './LOGO_RESTONIC.png', './logos/LOGO_RESTONIC.png'],
         fallbackSvg: `<svg viewBox="0 0 210 66" class="w-20 h-9" xmlns="http://www.w3.org/2000/svg">
           <text x="105" y="34" font-family="Georgia,serif" font-weight="700" font-size="33" fill="#0D3B66" text-anchor="middle" letter-spacing="0.5">resTonic</text>
@@ -1339,7 +1383,7 @@
     }
 
     // ---------------------------------------------------------
-    // 2. ALMACENAMIENTO LOCAL INDEXEDDB (SIN LÍMITE DE 5MB)
+    // 2. ALMACENAMIENTO LOCAL INDEXEDDB
     // ---------------------------------------------------------
     const IDB_NAME = 'ColchoBoardDB_v3';
     const IDB_STORE = 'datasets';
@@ -1549,7 +1593,7 @@
     function isLikelySku(val) {
       const s = String(val ?? '').trim();
       if (!s) return false;
-      return /^\d{5,}$/.test(s) || /^[A-Z0-9-]{6,}$/i.test(s) && /\d/.test(s) && !/\s/.test(s);
+      return /^\d{5,}$/.test(s) || (/^[A-Z0-9-]{6,}$/i.test(s) && /\d/.test(s) && !/\s/.test(s));
     }
 
     function parseMonthNum(raw) {
@@ -1622,7 +1666,7 @@
       const s = normalizeText(clean);
       if (!s) return '';
       if (s.includes('lexus') && s.includes('plus')) return 'LEXUS PLUS';
-      const baseModels = ['DERBY', 'ROYAL', 'GRAVITY', 'FORUM', 'CLOUD', 'SIDNEY', 'LANDER', 'STYLE', 'BRADLEY', 'LEXUS', 'DREAMER', 'MIDLAND', 'SKY', 'SHERWOOD', 'RELAX', 'DELTA', 'JORDAN', 'AMBAR', 'ABSOLUT'];
+      const baseModels = ['DERBY', 'ROYAL', 'GRAVITY', 'FORUM', 'CLOUD', 'SIDNEY', 'LANDER', 'STYLE', 'BRADLEY', 'LEXUS', 'DREAMER', 'MIDLAND', 'SKY', 'SHERWOOD', 'RELAX', 'DELTA', 'JORDAN', 'AMBAR', 'ABSOLUT', 'HARMONY', 'OASIS'];
       for (const bm of baseModels) {
         if (s.includes(bm.toLowerCase())) return bm;
       }
@@ -1652,7 +1696,7 @@
     }
 
     function normalizeClientInfo(rawClient, rawSeg) {
-      const cRaw = String(rawClient ?? '').trim();
+      const cRaw = String(rawClient ?? '').trim().toUpperCase();
       const cNorm = normalizeText(cRaw);
       let client = cRaw || OFFICIAL_GNC_CLIENT;
       if (!cRaw || cNorm.includes('314116') || cNorm.includes('gnc') || cNorm.includes('super colchones') || cNorm.includes('grupo nacional colchonero')) {
@@ -1689,7 +1733,7 @@
           const norm = normalizeText(cell);
           if (keywords.some(kw => norm === kw || norm.includes(kw))) kwHits++;
         });
-        const score = kwHits * 10 + nonEmpty;
+        const score = kwHits * 25 + nonEmpty;
         if (score > bestScore) {
           bestScore = score;
           bestRowIdx = i;
@@ -1743,7 +1787,7 @@
     }
 
     // ---------------------------------------------------------
-    // 4. NAVEGACIÓN Y FILTROS GLOBALES
+    // 4. NAVEGACIÓN, COMBOS CON BÚSQUEDA Y FILTROS GLOBALES
     // ---------------------------------------------------------
     const MODULE_HEADERS = {
       resumen:   { title: 'Dashboard Ejecutivo',  sub: 'Consulta Real Sell In y Sell Out • MXN' },
@@ -1785,6 +1829,70 @@
       renderActiveModule();
     }
 
+    function openSearchCombo(type) {
+      const other = type === 'client' ? 'agent' : 'client';
+      document.getElementById(`filter${other.charAt(0).toUpperCase() + other.slice(1)}Dropdown`)?.classList.add('hidden');
+      const dd = document.getElementById(`filter${type.charAt(0).toUpperCase() + type.slice(1)}Dropdown`);
+      if (!dd) return;
+      renderSearchComboList(type, '');
+      dd.classList.remove('hidden');
+    }
+
+    function toggleSearchCombo(type) {
+      const dd = document.getElementById(`filter${type.charAt(0).toUpperCase() + type.slice(1)}Dropdown`);
+      if (!dd) return;
+      if (dd.classList.contains('hidden')) openSearchCombo(type);
+      else dd.classList.add('hidden');
+    }
+
+    function filterSearchCombo(type) {
+      const cap = type.charAt(0).toUpperCase() + type.slice(1);
+      const q = document.getElementById(`filter${cap}Search`)?.value || '';
+      const dd = document.getElementById(`filter${cap}Dropdown`);
+      if (dd) dd.classList.remove('hidden');
+      renderSearchComboList(type, q);
+    }
+
+    function renderSearchComboList(type, query) {
+      const cap = type.charAt(0).toUpperCase() + type.slice(1);
+      const dd = document.getElementById(`filter${cap}Dropdown`);
+      const currentVal = document.getElementById(`filter${cap}`).value;
+      if (!dd) return;
+
+      const allLabel = type === 'client' ? 'Cliente: Todos' : 'Agente: Todos';
+      const qNorm = normalizeText(query);
+      const items = comboOptions[type] || [];
+      const filtered = qNorm ? items.filter(it => normalizeText(it.label).includes(qNorm) || normalizeText(it.val).includes(qNorm)) : items;
+
+      const rowHtml = (val, label) => {
+        const active = val === currentVal;
+        return `<button type="button" onmousedown="selectSearchCombo('${type}', '${val.replace(/'/g, "\\'")}', '${label.replace(/'/g, "\\'")}')"
+                  class="w-full text-left px-3 py-1.5 hover:bg-teal-50 flex items-center justify-between gap-2 ${active ? 'bg-teal-50/80 font-extrabold text-teal-800' : 'text-slate-700 font-semibold'}">
+                  <span class="truncate">${label}</span>
+                  ${active ? '<span class="text-teal-600 font-black">✓</span>' : ''}
+                </button>`;
+      };
+
+      dd.innerHTML = rowHtml('ALL', allLabel) +
+        (filtered.length
+          ? filtered.map(it => rowHtml(it.val, it.label)).join('')
+          : `<div class="px-3 py-2 text-slate-400 italic">Sin coincidencias</div>`);
+    }
+
+    function selectSearchCombo(type, val, label) {
+      const cap = type.charAt(0).toUpperCase() + type.slice(1);
+      document.getElementById(`filter${cap}`).value = val;
+      const inp = document.getElementById(`filter${cap}Search`);
+      if (inp) inp.value = val === 'ALL' ? '' : label;
+      document.getElementById(`filter${cap}Dropdown`)?.classList.add('hidden');
+      applyGlobalFilters();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#clientComboWrapper')) document.getElementById('filterClientDropdown')?.classList.add('hidden');
+      if (!e.target.closest('#agentComboWrapper')) document.getElementById('filterAgentDropdown')?.classList.add('hidden');
+    });
+
     function populateFilterDropdowns() {
       document.getElementById('sidebarRecordCount').textContent = fmtInt.format(allRecords.length);
 
@@ -1819,10 +1927,15 @@
       selS.innerHTML = `<option value="ALL">Segmento: Todos</option>` + segments.map(s => `<option value="${s}">${s}</option>`).join('');
       if (segments.includes(prevS)) selS.value = prevS;
 
-      const selC = document.getElementById('filterClient');
-      const prevC = selC.value;
-      selC.innerHTML = `<option value="ALL">Cliente: Todos</option>` + clients.map(c => `<option value="${c}">${c === OFFICIAL_GNC_CLIENT ? '314116 GNC (Super Colchones)' : c}</option>`).join('');
-      if (clients.includes(prevC)) selC.value = prevC;
+      comboOptions.client = clients.map(c => ({
+        val: c,
+        label: c === OFFICIAL_GNC_CLIENT ? '314116 GNC (Super Colchones)' : c
+      }));
+      const curC = document.getElementById('filterClient').value;
+      if (curC !== 'ALL' && !clients.includes(curC)) {
+        document.getElementById('filterClient').value = 'ALL';
+        document.getElementById('filterClientSearch').value = '';
+      }
 
       const selZ = document.getElementById('filterZone');
       const prevZ = selZ.value;
@@ -1834,10 +1947,12 @@
       selCat.innerHTML = `<option value="ALL">Categoría: Todas</option>` + categories.map(c => `<option value="${c}">${c}</option>`).join('');
       if (categories.includes(prevCat)) selCat.value = prevCat;
 
-      const selAg = document.getElementById('filterAgent');
-      const prevAg = selAg.value;
-      selAg.innerHTML = `<option value="ALL">Agente: Todos</option>` + agents.map(a => `<option value="${a}">${a}</option>`).join('');
-      if (agents.includes(prevAg)) selAg.value = prevAg;
+      comboOptions.agent = agents.map(a => ({ val: a, label: a }));
+      const curA = document.getElementById('filterAgent').value;
+      if (curA !== 'ALL' && !agents.includes(curA)) {
+        document.getElementById('filterAgent').value = 'ALL';
+        document.getElementById('filterAgentSearch').value = '';
+      }
 
       const selDt = document.getElementById('dateTypeSelect');
       if (selDt) {
@@ -1870,7 +1985,7 @@
         if (f.zone !== 'ALL' && r.zone !== f.zone) return false;
         if (f.category !== 'ALL' && (r.category || 'COLCHONES') !== f.category) return false;
         if (f.agent !== 'ALL') {
-          const effAgent = catalogAgents[r.client] || r.agent || '';
+          const effAgent = r.agent || catalogAgents[r.client] || '';
           if (effAgent !== f.agent) return false;
         }
         return true;
@@ -1881,6 +1996,7 @@
       const f = getGlobalFilters();
       const mLabel = f.month === 'ALL' ? `Todo el año ${f.year}` : `${MONTH_NAMES_ES[Number(f.month)]} ${f.year}`;
       document.getElementById('headerPeriodBadge').textContent = mLabel;
+      lyDateManuallySet = false;
       renderActiveModule();
     }
 
@@ -1888,9 +2004,12 @@
       document.getElementById('filterMonth').value = 'ALL';
       document.getElementById('filterSegment').value = 'ALL';
       document.getElementById('filterClient').value = 'ALL';
+      document.getElementById('filterClientSearch').value = '';
       document.getElementById('filterZone').value = 'ALL';
       document.getElementById('filterCategory').value = 'ALL';
       document.getElementById('filterAgent').value = 'ALL';
+      document.getElementById('filterAgentSearch').value = '';
+      lyDateManuallySet = false;
       applyGlobalFilters();
       showToast('Filtros restablecidos');
     }
@@ -1982,9 +2101,10 @@
     }
 
     // ---------------------------------------------------------
-    // 6. MÓDULO 1: DASHBOARD EJECUTIVO (CON BARRAS YoY Y COMPARATIVO DINÁMICO)
+    // 6. MÓDULO 1: DASHBOARD EJECUTIVO
     // ---------------------------------------------------------
-    function onLyCompareControlChange() {
+    function onLyCompareControlChange(manual = false) {
+      if (manual) lyDateManuallySet = true;
       const mode = document.getElementById('lyCompareMode').value;
       const startEl = document.getElementById('lyStartDate');
       if (mode === 'range') startEl.classList.remove('hidden');
@@ -1993,6 +2113,7 @@
     }
 
     function resetLyCompareToLatest() {
+      lyDateManuallySet = false;
       document.getElementById('lyCompareMode').value = 'mtd';
       document.getElementById('lyStartDate').classList.add('hidden');
       document.getElementById('lyEndDate').value = '';
@@ -2253,25 +2374,32 @@
     }
 
     function renderLySameDayTable(currYr, prevYr) {
+      const f = getGlobalFilters();
       const mode = document.getElementById('lyCompareMode')?.value || 'mtd';
       const endInput = document.getElementById('lyEndDate');
       const startInput = document.getElementById('lyStartDate');
 
       const allOutCurr = getFilteredRecords({ year: String(currYr), month: 'ALL' }).filter(r => r.channel === 'SELL_OUT');
-      const allOutPrev = getFilteredRecords({ year: String(prevYr), month: 'ALL' }).filter(r => r.channel === 'SELL_OUT');
+      let refEnd = lyDateManuallySet ? parseFlexibleDate(endInput?.value) : null;
 
-      let refEnd = parseFlexibleDate(endInput?.value);
       if (!refEnd) {
-        const latestRec = [...allOutCurr].sort((a, b) => b.date.localeCompare(a.date))[0];
+        const monthPool = f.month !== 'ALL'
+          ? allOutCurr.filter(r => r.month === Number(f.month))
+          : allOutCurr;
+        const latestRec = [...monthPool].sort((a, b) => b.date.localeCompare(a.date))[0];
         if (latestRec) {
           refEnd = { year: latestRec.year, month: latestRec.month, day: latestRec.day, dateISO: latestRec.date };
           if (endInput) endInput.value = latestRec.date;
+        } else if (f.month !== 'ALL') {
+          const lastD = new Date(currYr, Number(f.month), 0).getDate();
+          refEnd = { year: currYr, month: Number(f.month), day: lastD, dateISO: `${currYr}-${String(f.month).padStart(2, '0')}-${String(lastD).padStart(2, '0')}` };
+          if (endInput) endInput.value = refEnd.dateISO;
         }
       }
 
       if (!refEnd) {
         document.getElementById('lyCompareBadge').textContent = 'SIN DATOS SELL OUT';
-        document.getElementById('lyCompareTableBody').innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin ventas Sell Out registradas en ${currYr}</td></tr>`;
+        document.getElementById('lyCompareTableBody').innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin ventas Sell Out para los filtros seleccionados en ${currYr}</td></tr>`;
         return;
       }
 
@@ -2335,6 +2463,11 @@
       });
 
       const rows = [...mMap.entries()].sort((a, b) => b[1].cAmt - a[1].cAmt || b[1].pAmt - a[1].pAmt);
+      if (!rows.length) {
+        document.getElementById('lyCompareTableBody').innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin operaciones Sell Out en este corte para los filtros activos</td></tr>`;
+        return;
+      }
+
       let totPP = 0, totCP = 0, totPA = 0, totCA = 0;
 
       const htmlRows = rows.map(([mod, v]) => {
@@ -2415,7 +2548,7 @@
         { title: 'SELL OUT IMPORTES', ch: 'SELL_OUT', field: 'amount', isMoney: true,  showTicket: true  }
       ];
 
-      const activeMonthsCurr = [1,2,3,4,5,6,7,8,9,10,11,12].filter(m => sumMetric('SELL_IN', targetYr, [m], 'units') > 0 || sumMetric('SELL_OUT', targetYr, [m], 'units') > 0);
+      const activeMonthsCurr = [1,2,3,4,5,6,7,8,9,10,11,12].filter(m => sumMetric('SELL_IN', targetYr, [m], 'units') !== 0 || sumMetric('SELL_IN', targetYr, [m], 'amount') !== 0 || sumMetric('SELL_OUT', targetYr, [m], 'units') !== 0);
       const maxActiveM = activeMonthsCurr.length ? Math.max(...activeMonthsCurr) : 12;
       const ytdMonths = [1,2,3,4,5,6,7,8,9,10,11,12].filter(m => m <= maxActiveM);
 
@@ -2526,7 +2659,7 @@
     }
 
     // ---------------------------------------------------------
-    // 8. MÓDULO 3: SHARE X MARCA (MULTI-CLIENTE Y MULTI-MARCA DINÁMICA)
+    // 8. MÓDULO 3: SHARE X MARCA (MULTI-CLIENTE Y SIN TOTAL COMO MARCA)
     // ---------------------------------------------------------
     let shareExcelReports = [];
     let shareUiInitialized = false;
@@ -2534,13 +2667,19 @@
     const processedLogoDataCache = new Map();
     const EXTRA_BRAND_PALETTE = ['#2563EB', '#EC4899', '#8B5CF6', '#F97316', '#14B8A6', '#6366F1', '#84CC16', '#E11D48'];
 
+    function isExcludedShareTotalBrand(idOrLabel) {
+      const n = normalizeText(idOrLabel);
+      return n.includes('total') || n.includes('registrado') || n === 'suma';
+    }
+
     function getAllKnownShareBrands() {
       const map = new Map();
       OFFICIAL_SHARE_BRANDS.forEach(b => map.set(b.id, b));
       shareExcelReports.forEach(rep => {
         Object.keys(rep.brands || {}).forEach((bId, idx) => {
+          const label = (rep.brandLabels && rep.brandLabels[bId]) || bId.replace(/_/g, ' ').toUpperCase();
+          if (isExcludedShareTotalBrand(bId) || isExcludedShareTotalBrand(label)) return;
           if (!map.has(bId)) {
-            const label = (rep.brandLabels && rep.brandLabels[bId]) || bId.replace(/_/g, ' ').toUpperCase();
             const color = EXTRA_BRAND_PALETTE[idx % EXTRA_BRAND_PALETTE.length];
             map.set(bId, {
               id: bId,
@@ -2584,7 +2723,7 @@
       refreshShareSelectors();
 
       if (shareExcelReports.length > 0) {
-        const withData = shareExcelReports.find(r => Object.values(r.brands || {}).some(v => Number(v) > 0)) || shareExcelReports[0];
+        const withData = shareExcelReports.find(r => Object.entries(r.brands || {}).some(([k, v]) => !isExcludedShareTotalBrand(k) && Number(v) > 0)) || shareExcelReports[0];
         const selC = document.getElementById('shareFilterClient');
         const selY = document.getElementById('shareFilterYear');
         const selM = document.getElementById('shareFilterMonth');
@@ -2719,7 +2858,7 @@
     }
 
     function formatSpanishDateParts(isoStr) {
-      const p = parseFlexibleDate(isoStr) || { year: 2026, month: 11, day: 17 };
+      const p = parseFlexibleDate(isoStr) || { year: 2026, month: 11, day: 30 };
       return {
         day: p.day,
         monthShort: MONTH_SHORT_ES[p.month].toUpperCase(),
@@ -2891,7 +3030,9 @@
       if (slideTitle) slideTitle.textContent = `SHARE X MARCA • ${clientSel}`;
 
       const rawEntries = getCurrentShareEntries();
-      const activeEntries = rawEntries.filter(e => e.sales > 0).sort((a, b) => b.sales - a.sales);
+      const activeEntries = rawEntries
+        .filter(e => !isExcludedShareTotalBrand(e.id) && !isExcludedShareTotalBrand(e.name) && e.sales > 0)
+        .sort((a, b) => b.sales - a.sales);
       const totalMarket = activeEntries.reduce((s, e) => s + e.sales, 0);
 
       const periodLabel = (document.getElementById('sharePeriodLabel').value || 'PERIODO').trim().toUpperCase();
@@ -3012,7 +3153,7 @@
         box.textContent = `Carga 2 o más meses de Share para "${clientSel}" para ver la variación en puntos porcentuales (pp).`;
         return;
       }
-      const prevTotal = Object.values(prev.brands).reduce((s, v) => s + Number(v || 0), 0);
+      const prevTotal = Object.entries(prev.brands).filter(([k]) => !isExcludedShareTotalBrand(k)).reduce((s, [, v]) => s + Number(v || 0), 0);
       if (prevTotal <= 0) return;
 
       const lines = currentComputed.slice(0, 4).map(c => {
@@ -3029,12 +3170,15 @@
       const cleanLabel = String(rawName ?? '').trim().toUpperCase();
       const norm = normalizeText(cleanLabel);
       if (!norm) return null;
+
+      // Bloquear explícitamente columnas de Total / Suma / Encabezados de estructura
+      if (isExcludedShareTotalBrand(norm) || ['cliente', 'cadena', 'mes', 'ano', 'año', 'year', 'fecha', 'porcentaje', 'share'].some(k => norm === k || norm.startsWith('col_'))) {
+        return null;
+      }
+
       const official = OFFICIAL_SHARE_BRANDS.find(b => b.aliases.some(al => norm === al || norm.includes(al)));
       if (official) return official;
 
-      if (['cliente', 'cadena', 'mes', 'ano', 'año', 'fecha', 'total', 'suma', 'porcentaje', 'share'].some(k => norm === k || norm.startsWith('col_'))) {
-        return null;
-      }
       const customId = 'brand_' + norm.replace(/[^a-z0-9]+/g, '_');
       const color = EXTRA_BRAND_PALETTE[extraIdx % EXTRA_BRAND_PALETTE.length];
       return {
@@ -3085,99 +3229,70 @@
         return reportsByKey.get(key);
       };
 
-      for (let i = 0; i < Math.min(12, aoa.length); i++) {
-        const row = aoa[i] || [];
+      // Soporta múltiples bloques apilados por cliente (ej. CLIENTE: 314116 GRUPO NACIONAL COLCHONERO, luego fila Año | Mes | Marcas... | Total registrado mes)
+      let currentBlockClient = OFFICIAL_GNC_CLIENT;
+      let activeHeaderCols = null;
+
+      for (let r = 0; r < aoa.length; r++) {
+        const row = aoa[r] || [];
+        if (!row.some(c => String(c ?? '').trim() !== '')) continue;
+
         const normRow = row.map(c => normalizeText(c));
-        const clientColIdx = normRow.findIndex(h => h.includes('cliente') || h.includes('cadena'));
-        const monthColIdx = normRow.findIndex(h => h === 'mes' || h.includes('mes') || h.includes('periodo'));
+        const firstLabelIdx = normRow.findIndex(h => h === 'cliente' || h === 'cadena');
+        if (firstLabelIdx >= 0) {
+          const valCell = row.slice(firstLabelIdx + 1).find(c => String(c ?? '').trim() !== '');
+          if (valCell) {
+            currentBlockClient = normalizeClientInfo(String(valCell).trim(), '').client;
+          }
+        }
+
+        const monthColIdx = normRow.findIndex(h => h === 'mes' || h === 'periodo');
         const yearColIdx = normRow.findIndex(h => h === 'ano' || h === 'año' || h === 'year');
+        const inlineClientColIdx = (monthColIdx >= 0 && firstLabelIdx >= 0 && firstLabelIdx !== monthColIdx) ? firstLabelIdx : -1;
 
         const bCols = [];
         let extraCounter = 0;
         row.forEach((cell, cIdx) => {
-          if (cIdx === clientColIdx || cIdx === monthColIdx || cIdx === yearColIdx) return;
+          if (cIdx === inlineClientColIdx || cIdx === monthColIdx || cIdx === yearColIdx) return;
           const bObj = matchOrCreateBrandMeta(cell, extraCounter++);
           if (bObj) bCols.push({ cIdx, bObj });
         });
 
-        if (bCols.length >= 2 && (monthColIdx >= 0 || clientColIdx >= 0)) {
-          let lastClient = OFFICIAL_GNC_CLIENT;
-          for (let r = i + 1; r < aoa.length; r++) {
-            const dataRow = aoa[r] || [];
-            if (!dataRow.some(c => String(c ?? '').trim() !== '')) continue;
+        if (bCols.length >= 2 && monthColIdx >= 0) {
+          activeHeaderCols = { monthColIdx, yearColIdx, inlineClientColIdx, bCols };
+          continue;
+        }
 
-            if (clientColIdx >= 0 && String(dataRow[clientColIdx] ?? '').trim()) {
-              lastClient = String(dataRow[clientColIdx]).trim();
-            }
-
-            let m = 0, yr = detectedYear, exactDay = null;
-            if (yearColIdx >= 0) {
-              const py = parseInt(String(dataRow[yearColIdx] ?? '').match(/\d{4}/)?.[0] || '', 10);
-              if (py >= 2018 && py <= 2100) yr = py;
-            }
-
-            const monthCell = monthColIdx >= 0 ? dataRow[monthColIdx] : dataRow[0];
-            const pd = parseFlexibleDate(monthCell);
-            if (pd) { m = pd.month; yr = pd.year; exactDay = pd.day; }
-            else {
-              const pm = parseMonthNum(monthCell);
-              if (pm >= 1 && pm <= 12) m = pm;
-            }
-
-            if (m >= 1 && m <= 12) {
-              const isPartial = Boolean(exactDay && exactDay < 28);
-              const lbl = isPartial
-                ? `1-${exactDay} ${MONTH_SHORT_ES[m].toUpperCase()} ${yr}`
-                : `${MONTH_SHORT_ES[m].toUpperCase()} ${yr}`;
-              const rep = ensureReport(lastClient, yr, m, lbl, isPartial, exactDay);
-              bCols.forEach(bc => {
-                const val = parseNum(dataRow[bc.cIdx]);
-                rep.brands[bc.bObj.id] = (rep.brands[bc.bObj.id] || 0) + val;
-                rep.brandLabels[bc.bObj.id] = bc.bObj.name;
-              });
-            }
+        if (activeHeaderCols) {
+          const { monthColIdx: mIdx, yearColIdx: yIdx, inlineClientColIdx: cIdxInline, bCols: cols } = activeHeaderCols;
+          if (cIdxInline >= 0 && String(row[cIdxInline] ?? '').trim()) {
+            currentBlockClient = normalizeClientInfo(String(row[cIdxInline]).trim(), '').client;
           }
-          break;
-        }
-      }
 
-      if (reportsByKey.size === 0) {
-        let headerRowIdx = -1;
-        let monthCols = [];
-        for (let i = 0; i < Math.min(12, aoa.length); i++) {
-          const row = aoa[i] || [];
-          const foundCols = [];
-          row.forEach((cell, cIdx) => {
-            const cellStr = String(cell ?? '').trim();
-            const pDate = parseFlexibleDate(cell);
-            const m = pDate ? pDate.month : parseMonthNum(cellStr);
-            if (m >= 1 && m <= 12) {
-              const yrMatch = cellStr.match(/\b(202[0-9])\b/);
-              const yr = pDate ? pDate.year : (yrMatch ? Number(yrMatch[1]) : detectedYear);
-              foundCols.push({ cIdx, month: m, year: yr, exactDay: pDate ? pDate.day : null });
-            }
-          });
-          if (foundCols.length >= 2) { headerRowIdx = i; monthCols = foundCols; break; }
-        }
+          let m = 0, yr = detectedYear, exactDay = null;
+          if (yIdx >= 0) {
+            const py = parseInt(String(row[yIdx] ?? '').match(/\d{4}/)?.[0] || '', 10);
+            if (py >= 2018 && py <= 2100) yr = py;
+          }
 
-        if (headerRowIdx >= 0 && monthCols.length >= 2) {
-          for (let r = headerRowIdx + 1; r < aoa.length; r++) {
-            const row = aoa[r] || [];
-            let brandObj = null;
-            for (let c = 0; c < Math.min(4, row.length); c++) {
-              brandObj = matchOrCreateBrandMeta(row[c], r);
-              if (brandObj) break;
-            }
-            if (!brandObj) continue;
+          const monthCell = row[mIdx];
+          const pd = parseFlexibleDate(monthCell);
+          if (pd) { m = pd.month; yr = pd.year; exactDay = pd.day; }
+          else {
+            const pm = parseMonthNum(monthCell);
+            if (pm >= 1 && pm <= 12) m = pm;
+          }
 
-            monthCols.forEach(mc => {
-              const val = parseNum(row[mc.cIdx]);
-              if (val > 0) {
-                const lbl = `${MONTH_SHORT_ES[mc.month].toUpperCase()} ${mc.year}`;
-                const rep = ensureReport(OFFICIAL_GNC_CLIENT, mc.year, mc.month, lbl, false, mc.exactDay);
-                rep.brands[brandObj.id] = (rep.brands[brandObj.id] || 0) + val;
-                rep.brandLabels[brandObj.id] = brandObj.name;
-              }
+          if (m >= 1 && m <= 12) {
+            const isPartial = Boolean(exactDay && exactDay < 28);
+            const lbl = isPartial
+              ? `1-${exactDay} ${MONTH_SHORT_ES[m].toUpperCase()} ${yr}`
+              : `${MONTH_SHORT_ES[m].toUpperCase()} ${yr}`;
+            const rep = ensureReport(currentBlockClient, yr, m, lbl, isPartial, exactDay);
+            cols.forEach(bc => {
+              const val = parseNum(row[bc.cIdx]);
+              rep.brands[bc.bObj.id] = (rep.brands[bc.bObj.id] || 0) + val;
+              rep.brandLabels[bc.bObj.id] = bc.bObj.name;
             });
           }
         }
@@ -3196,7 +3311,7 @@
       renderShareInputsGrid();
       refreshShareSelectors();
       if (shareExcelReports.length) {
-        const withData = shareExcelReports.find(r => Object.values(r.brands || {}).some(v => Number(v) > 0)) || shareExcelReports[0];
+        const withData = shareExcelReports.find(r => Object.entries(r.brands || {}).some(([k, v]) => !isExcludedShareTotalBrand(k) && Number(v) > 0)) || shareExcelReports[0];
         const selC = document.getElementById('shareFilterClient');
         const selY = document.getElementById('shareFilterYear');
         const selM = document.getElementById('shareFilterMonth');
@@ -3306,7 +3421,9 @@
 
     function copyShareWhatsAppSummary() {
       const clientSel = document.getElementById('shareFilterClient')?.value || OFFICIAL_GNC_CLIENT;
-      const entries = getCurrentShareEntries().filter(e => e.sales > 0).sort((a, b) => b.sales - a.sales);
+      const entries = getCurrentShareEntries()
+        .filter(e => !isExcludedShareTotalBrand(e.id) && !isExcludedShareTotalBrand(e.name) && e.sales > 0)
+        .sort((a, b) => b.sales - a.sales);
       const total = entries.reduce((s, e) => s + e.sales, 0);
       if (!total) return showToast('Sin datos para copiar');
       const period = document.getElementById('sharePeriodLabel').value;
@@ -3324,9 +3441,22 @@
     }
 
     // ---------------------------------------------------------
-    // 9. MÓDULO 4: MATRIZ DINÁMICA BI
+    // 9. MÓDULO 4: MATRIZ DINÁMICA BI (CON ZOOM Y DESPLAZAMIENTO)
     // ---------------------------------------------------------
     let lastPivotExportMatrix = [];
+
+    function setPivotZoom(z) {
+      pivotZoomLevel = z;
+      document.querySelectorAll('.pivot-zoom-btn').forEach(btn => {
+        if (Number(btn.dataset.zoom) === z) {
+          btn.className = 'pivot-zoom-btn px-2 py-1 rounded-lg text-[11px] font-extrabold bg-white text-navy-900 shadow-2xs';
+        } else {
+          btn.className = 'pivot-zoom-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white';
+        }
+      });
+      const tbl = document.getElementById('pivotInnerTable');
+      if (tbl) tbl.style.zoom = String(z);
+    }
 
     function renderPivotModule() {
       const rowDim = document.getElementById('pivotRowDim').value;
@@ -3337,11 +3467,12 @@
 
       const records = getFilteredRecords().filter(r => r.channel === flow).map(r => ({
         ...r,
-        agent: catalogAgents[r.client] || r.agent || 'SIN AGENTE',
+        agent: r.agent || catalogAgents[r.client] || 'SIN AGENTE',
         storeLabel: r.storeId ? `${r.storeId} · ${r.storeName || 'Sucursal ' + r.storeId}` : (r.zone || 'Corporativo')
       }));
 
       if (records.length === 0) {
+        document.getElementById('pivotDimensionsBadge').textContent = '0 filas × 0 columnas';
         document.getElementById('pivotTableContainer').innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Sin datos para los filtros seleccionados</div>`;
         lastPivotExportMatrix = [];
         return;
@@ -3379,6 +3510,8 @@
       rowKeys.sort((a, b) => matrix[b]._total - matrix[a]._total);
       const fmtVal = (v) => v === 0 ? '—' : (metric === 'amount' ? fmtMXN.format(v) : fmtInt.format(v));
 
+      document.getElementById('pivotDimensionsBadge').textContent = `${rowKeys.length} fila(s) × ${colDim === 'NONE' ? 1 : colKeys.length} columna(s)`;
+
       lastPivotExportMatrix = [
         [rowDim.toUpperCase(), ...(colDim === 'NONE' ? [] : colKeys), 'TOTAL GENERAL'],
         ...rowKeys.map(rk => [rk, ...(colDim === 'NONE' ? [] : colKeys.map(ck => Math.round(matrix[rk][ck]))), Math.round(matrix[rk]._total)]),
@@ -3386,26 +3519,26 @@
       ];
 
       document.getElementById('pivotTableContainer').innerHTML = `
-        <table class="w-full text-xs border-collapse tabular-nums whitespace-nowrap">
+        <table id="pivotInnerTable" style="zoom:${pivotZoomLevel}" class="min-w-full w-max text-xs border-collapse tabular-nums whitespace-nowrap">
           <thead>
             <tr class="bg-[#0B1933] text-white font-extrabold uppercase text-[10px]">
-              <th class="py-3 px-4 text-left sticky left-0 bg-[#0B1933] z-10">${rowDim.toUpperCase()}</th>
+              <th class="py-3 px-4 text-left sticky left-0 bg-[#0B1933] z-10 border-r border-slate-700">${rowDim.toUpperCase()}</th>
               ${colDim === 'NONE' ? '' : colKeys.map(ck => `<th class="py-3 px-3 text-right">${ck}</th>`).join('')}
-              <th class="py-3 px-4 text-right bg-[#007D84]">Total General</th>
+              <th class="py-3 px-4 text-right bg-[#007D84] sticky right-0 z-10">Total General</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
             ${rowKeys.map(rk => `
               <tr class="hover:bg-slate-50">
-                <td class="py-2.5 px-4 font-extrabold text-navy-900 sticky left-0 bg-white">${rk}</td>
+                <td class="py-2.5 px-4 font-extrabold text-navy-900 sticky left-0 bg-white border-r border-slate-100">${rk}</td>
                 ${colDim === 'NONE' ? '' : colKeys.map(ck => `<td class="py-2.5 px-3 text-right text-slate-600">${fmtVal(matrix[rk][ck])}</td>`).join('')}
-                <td class="py-2.5 px-4 text-right font-black text-navy-900 bg-slate-50">${fmtVal(matrix[rk]._total)}</td>
+                <td class="py-2.5 px-4 text-right font-black text-navy-900 bg-slate-50 sticky right-0 border-l border-slate-200">${fmtVal(matrix[rk]._total)}</td>
               </tr>
             `).join('')}
             <tr class="bg-slate-900 text-white font-black">
-              <td class="py-3 px-4 sticky left-0 bg-slate-900">TOTAL GENERAL</td>
+              <td class="py-3 px-4 sticky left-0 bg-slate-900 border-r border-slate-700">TOTAL GENERAL</td>
               ${colDim === 'NONE' ? '' : colKeys.map(ck => `<td class="py-3 px-3 text-right">${fmtVal(colTotals[ck])}</td>`).join('')}
-              <td class="py-3 px-4 text-right text-teal-300">${fmtVal(grandTotal)}</td>
+              <td class="py-3 px-4 text-right text-teal-300 bg-slate-900 sticky right-0 border-l border-slate-700">${fmtVal(grandTotal)}</td>
             </tr>
           </tbody>
         </table>
@@ -3445,7 +3578,7 @@
       });
 
       filteredRows.forEach(r => {
-        const assignedAg = catalogAgents[r.client] || r.agent || '';
+        const assignedAg = r.agent || catalogAgents[r.client] || '';
         const c = cMap.get(r.client) || { segment: r.segment, agent: assignedAg, inA: 0, inU: 0, outA: 0, outU: 0 };
         if (r.channel === 'SELL_IN') {
           c.inA += r.amount;
@@ -3556,49 +3689,59 @@
       const flow = document.getElementById('dateFlowSelect').value;
       const pType = document.getElementById('dateTypeSelect')?.value || 'ALL';
       const q = normalizeText(document.getElementById('dateSearchText').value);
+      const catalogAgents = masterCatalog.agentByClient || {};
 
-      return getFilteredRecords(exactDate ? { year: 'ALL', month: 'ALL' } : {}).filter(r => {
-        if (exactDate && r.date !== exactDate) return false;
-        if (flow !== 'ALL' && r.channel !== flow) return false;
-        if (pType !== 'ALL' && (r.productType || 'COLCHÓN') !== pType) return false;
-        if (q) {
-          const hay = normalizeText(`${r.client} ${r.storeId || ''} ${r.storeName || ''} ${r.zone} ${r.productType || ''} ${r.model} ${r.size} ${r.date}`);
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+      return getFilteredRecords(exactDate ? { year: 'ALL', month: 'ALL' } : {})
+        .filter(r => {
+          if (exactDate && r.date !== exactDate) return false;
+          if (flow !== 'ALL' && r.channel !== flow) return false;
+          if (pType !== 'ALL' && (r.productType || 'COLCHÓN') !== pType) return false;
+          if (q) {
+            const effAgent = r.agent || catalogAgents[r.client] || '';
+            const hay = normalizeText(`${r.client} ${effAgent} ${r.storeId || ''} ${r.storeName || ''} ${r.zone} ${r.productType || ''} ${r.model} ${r.size} ${r.date}`);
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     }
 
     function renderDateQueryModule() {
       const rows = getDateFilteredRows();
+      const catalogAgents = masterCatalog.agentByClient || {};
       document.getElementById('dateQueryCountLabel').textContent = `${fmtInt.format(rows.length)} registros encontrados`;
 
-      document.getElementById('dateQueryTableBody').innerHTML = rows.slice(0, 300).map(r => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-2 px-3 font-mono text-slate-600">${r.date}</td>
-          <td class="py-2 px-3">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.channel === 'SELL_IN' ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
-              ${r.channel === 'SELL_IN' ? 'Sell In' : 'Sell Out'}
-            </span>
-          </td>
-          <td class="py-2 px-3 font-bold text-navy-900">${r.client}</td>
-          <td class="py-2 px-3 font-mono font-extrabold text-teal-700">${r.storeId || '—'}</td>
-          <td class="py-2 px-3 font-bold text-slate-800">${r.storeName || '—'}</td>
-          <td class="py-2 px-3 text-slate-600">${r.zone || '—'}</td>
-          <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${r.productType || 'COLCHÓN'}</span></td>
-          <td class="py-2 px-3"><strong>${r.model}</strong> <span class="text-slate-400">${r.size}</span></td>
-          <td class="py-2 px-3 text-right font-bold">${fmtInt.format(r.units)}</td>
-          <td class="py-2 px-3 text-right font-extrabold text-navy-900">${fmtMXN.format(r.amount)}</td>
-        </tr>
-      `).join('') || `<tr><td colspan="10" class="py-6 text-center text-slate-400">Sin coincidencias</td></tr>`;
+      document.getElementById('dateQueryTableBody').innerHTML = rows.slice(0, 500).map(r => {
+        const effAgent = r.agent || catalogAgents[r.client] || '—';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-3 font-mono text-slate-600">${r.date}</td>
+            <td class="py-2 px-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.channel === 'SELL_IN' ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
+                ${r.channel === 'SELL_IN' ? 'Sell In' : 'Sell Out'}
+              </span>
+            </td>
+            <td class="py-2 px-3 font-bold text-navy-900">${r.client}</td>
+            <td class="py-2 px-3 text-[11px] font-semibold text-slate-600">${effAgent}</td>
+            <td class="py-2 px-3 font-mono font-extrabold text-teal-700">${r.storeId || '—'}</td>
+            <td class="py-2 px-3 font-bold text-slate-800">${r.storeName || '—'}</td>
+            <td class="py-2 px-3 text-slate-600">${r.zone || '—'}</td>
+            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${r.productType || 'COLCHÓN'}</span></td>
+            <td class="py-2 px-3"><strong>${r.model}</strong> <span class="text-slate-400">${r.size}</span></td>
+            <td class="py-2 px-3 text-right font-bold">${fmtInt.format(r.units)}</td>
+            <td class="py-2 px-3 text-right font-extrabold text-navy-900">${fmtMXN.format(r.amount)}</td>
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="11" class="py-6 text-center text-slate-400">Sin coincidencias</td></tr>`;
     }
 
     function exportDateQueryCSV() {
       if (!currentUser || !currentUser.canDownload) return showToast('Tu perfil no tiene permiso de descarga.');
       const rows = getDateFilteredRows();
+      const catalogAgents = masterCatalog.agentByClient || {};
       if (!rows.length) return showToast('Sin registros para exportar');
-      const header = ['Fecha', 'Flujo', 'Cliente', 'No. Sucursal', 'Nombre de Tienda', 'Zona', 'Tipo', 'Modelo', 'Medida', 'Piezas', 'Importe'];
-      const csv = [header, ...rows.map(r => [r.date, r.channel, r.client, r.storeId || '', r.storeName || '', r.zone || '', r.productType || 'COLCHÓN', r.model, r.size, r.units, r.amount])]
+      const header = ['Fecha', 'Flujo', 'Cliente', 'Agente', 'No. Sucursal', 'Nombre de Tienda', 'Zona', 'Tipo', 'Modelo', 'Medida', 'Piezas', 'Importe'];
+      const csv = [header, ...rows.map(r => [r.date, r.channel, r.client, r.agent || catalogAgents[r.client] || '', r.storeId || '', r.storeName || '', r.zone || '', r.productType || 'COLCHÓN', r.model, r.size, r.units, r.amount])]
         .map(line => line.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
       downloadBlob(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }), 'Consulta_Fecha_ColchoBoard.csv');
     }
@@ -3850,7 +3993,7 @@
             return isSellIn ? 'CORPORATIVO' : 'SIN ZONA';
           };
 
-          // 2) BD SELL IN
+          // 2) BD SELL IN (Lectura completa de todos los clientes, vendedores y meses)
           const sellInModelToType = new Map();
           const inSheets = wb.SheetNames.filter(n => {
             const u = normalizeText(n).replace(/\s+/g, '');
@@ -3873,29 +4016,36 @@
               return -1;
             };
 
-            const fallbackUnitsIdx = findColByHeader(
-              ['Unidades Netas', 'Suma de Unidades Netas', 'Uds Netas', 'PCS', 'Suma de PCS', 'Suma de Piezas', 'Piezas', 'Unidades', 'Cantidad', 'Pzas'],
-              ['unidades netas', 'uds netas', 'pieza', 'pcs', 'pza', 'unid', 'cant']
+            const clientColIdx = findColByHeader(['cliente', 'nombre cliente', 'razon social'], ['cliente', 'razon social']);
+            const agentColIdx = findColByHeader(['vendedor', 'agente', 'ejecutivo'], ['vendedor', 'agente', 'ejecutivo']);
+            const modelColIdx = findColByHeader(['modelo', 'producto', 'articulo', 'descripcion'], ['modelo', 'articulo', 'producto']);
+            const typeColIdx = findColByHeader(['tipo', 'tipo producto', 'subcategoria'], ['tipo', 'subcateg']);
+            const catColIdx = findColByHeader(['categoria', 'categoría', 'division'], ['categor', 'division']);
+            const unitsColIdx = findColByHeader(
+              ['unidades netas', 'suma de unidades netas', 'uds netas', 'pcs', 'piezas', 'unidades', 'cantidad'],
+              ['unidades netas', 'uds netas', 'pieza', 'pcs', 'unid', 'cant']
             );
-            const fallbackAmountIdx = findColByHeader(
-              ['Neto', 'Suma de Neto', 'Importe Neto', 'Venta Neta', 'Suma de Total', 'Importe', 'Total', 'Monto', 'Venta'],
-              ['neto', 'importe', 'venta', 'monto', 'total']
+            const amountColIdx = findColByHeader(
+              ['neto', 'suma de neto', 'importe neto', 'venta neta', 'importe', 'total', 'monto'],
+              ['neto', 'importe', 'venta', 'monto']
             );
 
             let cnt = 0, totPcs = 0, totAmt = 0;
-            let lastClient = OFFICIAL_GNC_CLIENT, lastSeg = '', lastYear = new Date().getFullYear(), lastMonth = 1;
+            const uniqueClientsIn = new Set();
+            const uniqueAgentsIn = new Set();
+            let lastYear = new Date().getFullYear(), lastMonth = 1;
 
             rows.forEach((r, idx) => {
               const rawArr = rawRows[idx] || [];
-              const vals = Object.values(r).map(v => normalizeText(v));
-              if (vals.some(v => v.startsWith('total ') || v === 'total' || v.includes('total general') || v.startsWith('subtotal'))) return;
+              const firstCellsNorm = rawArr.slice(0, 6).map(v => normalizeText(v));
+              if (firstCellsNorm.some(v => v.startsWith('total ') || v === 'total' || v.includes('total general') || v.startsWith('subtotal'))) return;
 
-              const rawC = String(getSmartCell(r, ['Cliente', 'Nombre Cliente', 'Nombre del Cliente', 'Razon Social', 'Razón Social', 'Cadena', 'Nombre de Cadena', 'Grupo'], ['cliente', 'razon social', 'cadena'])).trim();
-              if (rawC) lastClient = rawC;
+              const rawC = clientColIdx >= 0 && String(rawArr[clientColIdx] ?? '').trim()
+                ? String(rawArr[clientColIdx]).trim()
+                : String(getSmartCell(r, ['Cliente', 'Nombre Cliente', 'Razón Social', 'Razon Social', 'Cadena'], ['cliente', 'razon social'])).trim();
+              if (!rawC) return;
 
-              const rawSeg = String(getSmartCell(r, ['Segmento', 'Tipo de Cliente', 'Tipo Cliente', 'Clasificacion', 'Canal Cliente', 'Canal'], ['segmento', 'tipo de cliente', 'tipo cliente'])).trim();
-              if (rawSeg) lastSeg = rawSeg;
-
+              const rawSeg = String(getSmartCell(r, ['Segmento', 'Tipo de Cliente', 'Canal Cliente', 'Canal'], ['segmento', 'tipo de cliente'])).trim();
               const pDate = parseFlexibleDate(getSmartCell(r, ['Fecha', 'Fecha Factura', 'Date'], ['fecha']));
               const rawY = getSmartCell(r, ['Año', 'Ano', 'Year'], ['ano', 'year']);
               const pY = parseInt(String(rawY).match(/\d{4}/)?.[0] || '', 10);
@@ -3907,23 +4057,27 @@
               else if (pDate) lastMonth = pDate.month;
 
               const dayVal = pDate ? pDate.day : (parseInt(getSmartCell(r, ['Dia', 'Día', 'Day'], ['dia']), 10) || 15);
-              const rawModel = String(getSmartCell(r, ['Modelo', 'Producto', 'Articulo', 'Descripcion', 'Linea'], ['modelo', 'articulo', 'producto'])).trim();
+              const rawModel = modelColIdx >= 0 && String(rawArr[modelColIdx] ?? '').trim()
+                ? String(rawArr[modelColIdx]).trim()
+                : String(getSmartCell(r, ['Modelo', 'Producto', 'Articulo', 'Descripcion'], ['modelo', 'articulo', 'producto'])).trim();
               if (!rawModel) return;
               const model = normalizeModelLabel(rawModel);
 
               const size = String(getSmartCell(r, ['Medida', 'Tamaño', 'Size'], ['medida', 'tamano']) || 'MAT').trim().split(' ').pop();
 
-              const cInfo = normalizeClientInfo(rawC || lastClient, rawSeg || lastSeg);
-              const colDVal = rawArr.length > 3 ? String(rawArr[3] ?? '').trim().toUpperCase() : '';
-              const rawAgent = agentByClient[cInfo.client] || (isValidAgentName(colDVal) ? colDVal : '');
+              const cInfo = normalizeClientInfo(rawC, rawSeg);
+              const rowAgCell = agentColIdx >= 0 && String(rawArr[agentColIdx] ?? '').trim()
+                ? String(rawArr[agentColIdx]).trim().toUpperCase()
+                : (rawArr.length > 3 ? String(rawArr[3] ?? '').trim().toUpperCase() : '');
+              const rawAgent = isValidAgentName(rowAgCell) ? rowAgCell : (agentByClient[cInfo.client] || '');
 
-              const rawType = rawArr.length > 5 && String(rawArr[5] ?? '').trim()
-                ? String(rawArr[5]).trim()
-                : getSmartCell(r, ['Tipo', 'Tipo Producto', 'Tipo de Producto', 'Subcategoria', 'Subcategoría', 'Familia'], ['tipo', 'subcateg']);
+              const rawType = typeColIdx >= 0 && String(rawArr[typeColIdx] ?? '').trim()
+                ? String(rawArr[typeColIdx]).trim()
+                : (rawArr.length > 5 ? String(rawArr[5] ?? '').trim() : getSmartCell(r, ['Tipo', 'Tipo Producto', 'Subcategoria'], ['tipo', 'subcateg']));
 
-              const rawCat = rawArr.length > 21 && String(rawArr[21] ?? '').trim()
-                ? String(rawArr[21]).trim()
-                : getSmartCell(r, ['Categoría', 'Categoria', 'Division', 'División'], ['categor', 'division']);
+              const rawCat = catColIdx >= 0 && String(rawArr[catColIdx] ?? '').trim()
+                ? String(rawArr[catColIdx]).trim()
+                : (rawArr.length > 21 ? String(rawArr[21] ?? '').trim() : getSmartCell(r, ['Categoría', 'Categoria', 'Division'], ['categor', 'division']));
 
               const category = normalizeCategoryLabel(rawCat, rawType, model);
               const productType = normalizeProductTypeLabel(rawType, model, rawCat);
@@ -3931,19 +4085,19 @@
                 sellInModelToType.set(normalizeText(model), productType);
               }
 
-              const units = rawArr.length > 14
-                ? Math.round(parseNum(rawArr[14]))
-                : (fallbackUnitsIdx >= 0 ? Math.round(parseNum(rawArr[fallbackUnitsIdx])) : 0);
+              const units = unitsColIdx >= 0
+                ? Math.round(parseNum(rawArr[unitsColIdx]))
+                : (rawArr.length > 14 ? Math.round(parseNum(rawArr[14])) : 0);
 
-              const amount = rawArr.length > 19
-                ? parseNum(rawArr[19])
-                : (fallbackAmountIdx >= 0 ? parseNum(rawArr[fallbackAmountIdx]) : 0);
+              const amount = amountColIdx >= 0
+                ? parseNum(rawArr[amountColIdx])
+                : (rawArr.length > 19 ? parseNum(rawArr[19]) : 0);
 
-              if (units === 0 && amount === 0) return;
-
-              const rawUen = getSmartCell(r, ['Nombre UEN', 'Zona', 'Plaza', 'UEN', 'U.E.N.'], ['zona', 'plaza']);
+              const rawUen = getSmartCell(r, ['Nombre UEN', 'Zona', 'Plaza', 'UEN'], ['zona', 'plaza']);
               const resolvedZ = resolveZone(rawUen, null, true);
 
+              uniqueClientsIn.add(cInfo.client);
+              if (rawAgent) uniqueAgentsIn.add(rawAgent);
               totPcs += units;
               totAmt += amount;
               parsed.push({
@@ -3959,7 +4113,7 @@
               });
               cnt++;
             });
-            diagLines.push(`• SELL IN [${sn}] [Col D Agente | Col F Tipo | Col O Pzas | Col T Neto | Col V Cat]: ${cnt} filas | ${fmtInt.format(totPcs)} pzas | ${fmtMXN.format(totAmt)}`);
+            diagLines.push(`• SELL IN [${sn}]: ${cnt} filas | ${uniqueClientsIn.size} clientes | ${uniqueAgentsIn.size} agentes | ${fmtInt.format(totPcs)} pzas | ${fmtMXN.format(totAmt)}`);
           });
 
           // 3) BD SELL OUT
@@ -3982,8 +4136,8 @@
 
             rows.forEach((r, idx) => {
               const rawArr = rawRows[idx] || [];
-              const vals = Object.values(r).map(v => normalizeText(v));
-              if (vals.some(v => v.startsWith('total ') || v === 'total' || v.includes('total general'))) return;
+              const firstCellsNorm = rawArr.slice(0, 4).map(v => normalizeText(v));
+              if (firstCellsNorm.some(v => v.startsWith('total ') || v === 'total' || v.includes('total general'))) return;
 
               const rawModel = String(getSmartCell(r, ['Modelo', 'Producto', 'Articulo', 'Descripcion'], ['modelo', 'articulo', 'producto'])).trim();
               if (!rawModel) return;
@@ -4087,14 +4241,17 @@
             }
           });
 
+          const allInClients = parsed.filter(r => r.channel === 'SELL_IN').map(r => r.client);
+          const allInAgents = parsed.filter(r => r.channel === 'SELL_IN').map(r => r.agent).filter(isValidAgentName);
+
           stagedRecords = parsed;
           stagedShareReports = shareParsed;
           const storesObj = {};
           storeDirById.forEach((v, k) => { storesObj[k] = v; });
           stagedCatalog = {
             agentByClient,
-            clients: [...catData.clientsSet],
-            agents: [...catData.agentsSet],
+            clients: [...new Set([...catData.clientsSet, ...allInClients])],
+            agents: [...new Set([...catData.agentsSet, ...allInAgents])],
             storesById: storesObj
           };
 
@@ -4155,6 +4312,7 @@
       populateFilterDropdowns();
       refreshShareSelectors();
       document.getElementById('filterMonth').value = 'ALL';
+      lyDateManuallySet = false;
       switchModule('resumen');
       showToast(`Dashboard actualizado (${fmtInt.format(allRecords.length)} reg.${shareCount ? ` + ${shareCount} cortes Share` : ''})`);
     }
@@ -4171,10 +4329,6 @@
     window.addEventListener('resize', () => {
       if (document.body.classList.contains('whatsapp-snapshot-mode')) updateMobileSlideScale();
     });
-
-    function toggleWhatsAppSnapshotModeCompat(enable) {
-      toggleWhatsappSnapshotMode(enable);
-    }
 
     function toggleWhatsappSnapshotMode(enable) {
       const saveBtn = document.getElementById('snapSavePngBtn');
