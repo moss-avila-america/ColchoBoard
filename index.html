@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.20.2 | Colchones América</title>
+  <title>ColchoBoard v3.20.3 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png" />
@@ -88,10 +88,10 @@
   <div id="loginScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-navy-950 via-navy-900 to-[#0E2439] flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
-        <div id="loginAppLogoContainer" class="w-24 h-24 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-2xl">
-          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-24 h-24 object-contain drop-shadow-xl" />
+        <div id="loginAppLogoContainer" class="w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10">
+          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.20.2</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.20.3</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -146,11 +146,11 @@
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-[#0B1117] text-slate-300 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 border-r border-slate-800/80">
       <div>
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
-          <div id="sidebarAppLogoContainer" class="w-11 h-11 shrink-0 flex items-center justify-center overflow-hidden rounded-xl">
-            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-11 h-11 object-contain" />
+          <div id="sidebarAppLogoContainer" class="w-10 h-10 shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-[#0B1117] ring-1 ring-white/10">
+            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.20.2</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.20.3</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -578,7 +578,7 @@
               </div>
             </div>
 
-            <div id="scorecardTablesContainer" class="p-4 space-y-6 pivot-scroll-area"></div>
+            <div id="scorecardTablesContainer" class="p-3 sm:p-4 space-y-5 pivot-scroll-area"></div>
           </div>
         </section>
 
@@ -1099,7 +1099,7 @@
       { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v3202';
+    const SESSION_KEY = 'colchoboard_session_v3203';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
     const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png';
     const APP_ICON_FALLBACKS = [
@@ -1175,12 +1175,12 @@
       const finalSrc = dataUrl || DEFAULT_APP_ICON_FILE;
 
       if (loginCont) {
-        loginCont.className = 'w-24 h-24 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-2xl';
-        loginCont.innerHTML = `<img id="loginAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-24 h-24 object-contain drop-shadow-xl" />`;
+        loginCont.className = 'w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10';
+        loginCont.innerHTML = `<img id="loginAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />`;
       }
       if (sideCont) {
-        sideCont.className = 'w-11 h-11 shrink-0 flex items-center justify-center overflow-hidden rounded-xl';
-        sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-11 h-11 object-contain" />`;
+        sideCont.className = 'w-10 h-10 shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-[#0B1117] ring-1 ring-white/10';
+        sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />`;
       }
     }
 
@@ -2412,7 +2412,7 @@
     }
 
     // ---------------------------------------------------------
-    // 7. MÓDULO 2: SCORECARD COMERCIAL
+    // 7. MÓDULO 2: SCORECARD COMERCIAL (SIMÉTRICO Y COMPLETO)
     // ---------------------------------------------------------
     function renderScorecardModule() {
       const f = getGlobalFilters();
@@ -2488,6 +2488,7 @@
 
         const yearRowsHtml = years.map(yr => {
           const isCurr = yr === targetYr;
+          const rowBg = isCurr ? 'bg-slate-50' : 'bg-white';
           const mVals = [1,2,3,4,5,6,7,8,9,10,11,12].map(m => sumMetric(sec.ch, yr, [m], sec.field));
           const h1 = mVals.slice(0, 6).reduce((a, b) => a + b, 0);
           const h2 = mVals.slice(6, 12).reduce((a, b) => a + b, 0);
@@ -2496,17 +2497,17 @@
 
           const cells = mVals.map((v, idx) => {
             const isDarkCell = isCurr && (idx + 1) === highlightM;
-            return `<td class="py-1.5 px-2 text-right ${isDarkCell ? 'bg-[#0B1933] text-amber-300 font-black' : (isCurr ? 'font-extrabold text-navy-900' : 'text-slate-600')}">${fmt(v)}</td>`;
+            return `<td class="py-1.5 px-1.5 text-right ${isDarkCell ? 'bg-[#0B1933] text-amber-300 font-black' : (isCurr ? 'font-extrabold text-navy-900' : 'text-slate-600')}">${fmt(v)}</td>`;
           }).join('');
 
           return `
-            <tr class="border-b border-slate-100 ${isCurr ? 'bg-slate-50/70' : ''}">
-              <td class="py-1.5 px-3 font-extrabold text-navy-900">${yr}</td>
+            <tr class="border-b border-slate-100 ${rowBg}">
+              <td class="py-1.5 px-2.5 font-extrabold text-navy-900 sticky left-0 z-10 ${rowBg} border-r border-slate-200/80">${yr}</td>
               ${cells}
-              <td class="py-1.5 px-2.5 text-right font-bold bg-slate-100 text-navy-900">${fmt(h1)}</td>
-              <td class="py-1.5 px-2.5 text-right font-bold bg-slate-100 text-navy-900">${fmt(h2)}</td>
-              <td class="py-1.5 px-2.5 text-right font-black bg-sky-100 text-navy-950">${fmt(tot)}</td>
-              <td class="py-1.5 px-2.5 text-right font-black bg-lime-200/80 text-navy-950">${fmt(acum)}</td>
+              <td class="py-1.5 px-2 text-right font-bold bg-slate-100 text-navy-900 border-l border-slate-200">${fmt(h1)}</td>
+              <td class="py-1.5 px-2 text-right font-bold bg-slate-100 text-navy-900">${fmt(h2)}</td>
+              <td class="py-1.5 px-2 text-right font-black bg-sky-100 text-navy-950">${fmt(tot)}</td>
+              <td class="py-1.5 px-2.5 text-right font-black bg-lime-200/90 text-navy-950">${fmt(acum)}</td>
             </tr>
           `;
         }).join('');
@@ -2514,9 +2515,9 @@
         const difCells = [1,2,3,4,5,6,7,8,9,10,11,12].map(m => {
           const cV = sumMetric(sec.ch, targetYr, [m], sec.field);
           const pV = sumMetric(sec.ch, prevYr, [m], sec.field);
-          if (pV === 0 && cV === 0) return `<td class="py-1.5 px-2 text-right text-slate-400">—</td>`;
+          if (pV === 0 && cV === 0) return `<td class="py-1.5 px-1.5 text-right text-slate-400">—</td>`;
           const pct = pV > 0 ? Math.round(((cV - pV) / pV) * 100) : 100;
-          return `<td class="py-1.5 px-2 text-right font-extrabold ${pct >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${pct >= 0 ? '+' : ''}${pct}%</td>`;
+          return `<td class="py-1.5 px-1.5 text-right font-extrabold ${pct >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${pct >= 0 ? '+' : ''}${pct}%</td>`;
         }).join('');
 
         const c1H = sumMetric(sec.ch, targetYr, [1,2,3,4,5,6], sec.field), p1H = sumMetric(sec.ch, prevYr, [1,2,3,4,5,6], sec.field);
@@ -2524,51 +2525,52 @@
         const cTot = c1H + c2H, pTot = p1H + p2H;
         const cAc = sumMetric(sec.ch, targetYr, ytdMonths, sec.field), pAc = sumMetric(sec.ch, prevYr, ytdMonths, sec.field);
         const fmtPct = (c, p) => p > 0 ? `${Math.round(((c - p) / p) * 100)}%` : '—';
+        const pctColor = (c, p) => p > 0 && c >= p ? 'text-emerald-300' : 'text-rose-300';
 
         let ticketRowHtml = '';
         if (sec.showTicket) {
           const tCells = [1,2,3,4,5,6,7,8,9,10,11,12].map(m => {
             const a = sumMetric(sec.ch, targetYr, [m], 'amount');
             const u = sumMetric(sec.ch, targetYr, [m], 'units');
-            return `<td class="py-1.5 px-2 text-right font-bold text-slate-700">${u > 0 ? fmtMXN.format(a / u) : '—'}</td>`;
+            return `<td class="py-1.5 px-1.5 text-right font-bold text-slate-700">${u > 0 ? fmtMXN.format(a / u) : '—'}</td>`;
           }).join('');
           const u1H = sumMetric(sec.ch, targetYr, [1,2,3,4,5,6], 'units');
           const u2H = sumMetric(sec.ch, targetYr, [7,8,9,10,11,12], 'units');
           const uTot = u1H + u2H;
           ticketRowHtml = `
-            <tr class="bg-slate-100/90 border-t border-slate-200">
-              <td class="py-1.5 px-3 font-bold text-slate-600">Ticket Promedio</td>
+            <tr class="bg-slate-100 border-t border-slate-200">
+              <td class="py-1.5 px-2.5 font-bold text-slate-600 sticky left-0 z-10 bg-slate-100 border-r border-slate-200">Ticket Prom.</td>
               ${tCells}
-              <td class="py-1.5 px-2.5 text-right font-bold">${u1H > 0 ? fmtMXN.format(c1H / u1H) : '—'}</td>
-              <td class="py-1.5 px-2.5 text-right font-bold">${u2H > 0 ? fmtMXN.format(c2H / u2H) : '—'}</td>
-              <td class="py-1.5 px-2.5 text-right font-black bg-sky-200">${uTot > 0 ? fmtMXN.format(cTot / uTot) : '—'}</td>
-              <td class="py-1.5 px-2.5 text-right font-black">${uTot > 0 ? fmtMXN.format(cTot / uTot) : '—'}</td>
+              <td class="py-1.5 px-2 text-right font-bold border-l border-slate-200">${u1H > 0 ? fmtMXN.format(c1H / u1H) : '—'}</td>
+              <td class="py-1.5 px-2 text-right font-bold">${u2H > 0 ? fmtMXN.format(c2H / u2H) : '—'}</td>
+              <td class="py-1.5 px-2 text-right font-black bg-sky-200">${uTot > 0 ? fmtMXN.format(cTot / uTot) : '—'}</td>
+              <td class="py-1.5 px-2.5 text-right font-black bg-lime-100">${uTot > 0 ? fmtMXN.format(cTot / uTot) : '—'}</td>
             </tr>
           `;
         }
 
         return `
-          <div class="rounded-2xl border border-slate-200 overflow-hidden">
-            <table class="w-full text-[11px] border-collapse tabular-nums whitespace-nowrap">
+          <div class="rounded-2xl border border-slate-200 overflow-x-auto shadow-2xs">
+            <table class="w-full text-[10.5px] xl:text-[11px] border-collapse tabular-nums whitespace-nowrap">
               <thead>
-                <tr class="bg-[#006B68] text-white font-extrabold uppercase">
-                  <th class="py-2 px-3 text-left min-w-[135px]">${sec.title}</th>
-                  ${MONTH_SHORT_ES.slice(1).map(m => `<th class="py-2 px-2 text-right">${m.toUpperCase()}</th>`).join('')}
-                  <th class="py-2 px-2.5 text-right bg-slate-700">1H</th>
-                  <th class="py-2 px-2.5 text-right bg-slate-700">2H</th>
-                  <th class="py-2 px-2.5 text-right bg-[#0284C7]">TOTAL</th>
+                <tr class="bg-[#006B68] text-white font-extrabold uppercase tracking-tight">
+                  <th class="py-2 px-2.5 text-left sticky left-0 z-10 bg-[#006B68] border-r border-teal-700 min-w-[118px]">${sec.title}</th>
+                  ${MONTH_SHORT_ES.slice(1).map(m => `<th class="py-2 px-1.5 text-right">${m.toUpperCase()}</th>`).join('')}
+                  <th class="py-2 px-2 text-right bg-slate-700 border-l border-slate-600">1H</th>
+                  <th class="py-2 px-2 text-right bg-slate-700">2H</th>
+                  <th class="py-2 px-2 text-right bg-[#0284C7]">TOTAL</th>
                   <th class="py-2 px-2.5 text-right bg-[#0B1933]">ACUMULADO</th>
                 </tr>
               </thead>
               <tbody>
                 ${yearRowsHtml}
                 <tr class="bg-white font-extrabold border-b border-slate-200">
-                  <td class="py-1.5 px-3 text-slate-600">DIF</td>
+                  <td class="py-1.5 px-2.5 text-slate-600 sticky left-0 z-10 bg-white border-r border-slate-200/80">DIF</td>
                   ${difCells}
-                  <td class="py-1.5 px-2.5 text-right bg-[#0B1933] text-rose-300">${fmtPct(c1H, p1H)}</td>
-                  <td class="py-1.5 px-2.5 text-right bg-[#0B1933] text-emerald-300">${fmtPct(c2H, p2H)}</td>
-                  <td class="py-1.5 px-2.5 text-right bg-[#0B1933] text-rose-300">${fmtPct(cTot, pTot)}</td>
-                  <td class="py-1.5 px-2.5 text-right bg-sky-200 text-rose-700">${fmtPct(cAc, pAc)}</td>
+                  <td class="py-1.5 px-2 text-right bg-[#0B1933] ${pctColor(c1H, p1H)} border-l border-slate-700">${fmtPct(c1H, p1H)}</td>
+                  <td class="py-1.5 px-2 text-right bg-[#0B1933] ${pctColor(c2H, p2H)}">${fmtPct(c2H, p2H)}</td>
+                  <td class="py-1.5 px-2 text-right bg-[#0B1933] ${pctColor(cTot, pTot)}">${fmtPct(cTot, pTot)}</td>
+                  <td class="py-1.5 px-2.5 text-right bg-sky-200 font-black ${pAc > 0 && cAc >= pAc ? 'text-emerald-800' : 'text-rose-700'}">${fmtPct(cAc, pAc)}</td>
                 </tr>
                 ${ticketRowHtml}
               </tbody>
@@ -2832,8 +2834,8 @@
         const isBgPixel = (idx) => {
           const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
           if (a < 25) return true;
-          const isWhite = r > 240 && g > 240 && b > 240;
-          const isCheckerGrey = Math.abs(r - g) < 10 && Math.abs(g - b) < 10 && r >= 188 && r <= 232;
+          const isWhite = r > 228 && g > 228 && b > 228;
+          const isCheckerGrey = Math.abs(r - g) < 12 && Math.abs(g - b) < 12 && r >= 175 && r <= 235;
           return isWhite || isCheckerGrey;
         };
 
@@ -2880,7 +2882,7 @@
         ctx.putImageData(imgData, 0, 0);
 
         if (maxX > minX && maxY > minY) {
-          const pad = 2;
+          const pad = isAppIcon ? 0 : 2;
           const cw = Math.min(w, (maxX - minX + 1) + pad * 2);
           const ch = Math.min(h, (maxY - minY + 1) + pad * 2);
           const outCanvas = document.createElement('canvas');
