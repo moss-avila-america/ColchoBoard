@@ -1,4 +1,4 @@
-const CACHE_NAME = 'colchoboard-v45';
+const CACHE_NAME = 'colchoboard-v46';
 const ASSETS = [
   './',
   './index.html',

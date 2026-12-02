@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.20.4 | Colchones América</title>
+  <title>ColchoBoard v3.21.0 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png" />
@@ -91,7 +91,7 @@
         <div id="loginAppLogoContainer" class="w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10">
           <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.20.4</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.21.0</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -150,7 +150,7 @@
             <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.20.4</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.21.0</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -775,17 +775,26 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-base font-black text-navy-900">Tabla Dinámica Interactiva (Estilo Excel Pivot)</h2>
-                <p class="text-xs text-slate-500">Cruza libremente filas y columnas con las mismas dimensiones, filtra por Año, Mes y Tipo (Colchón, Box, etc.)</p>
+                <p class="text-xs text-slate-500">Ajuste automático según volumen de columnas, zoom escalable y cruce simétrico de dimensiones</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="swapPivotAxes()" title="Intercambiar Filas y Columnas" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-extrabold transition">
                   ⇄ Invertir Ejes
                 </button>
-                <div class="flex items-center gap-1 bg-slate-100 rounded-xl p-1 border border-slate-200">
-                  <span class="text-[10px] font-bold text-slate-500 px-1.5">Zoom:</span>
-                  <button type="button" onclick="setPivotZoom(0.8)" class="pivot-zoom-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white" data-zoom="0.8">80%</button>
-                  <button type="button" onclick="setPivotZoom(1)" class="pivot-zoom-btn px-2 py-1 rounded-lg text-[11px] font-extrabold bg-white text-navy-900 shadow-2xs" data-zoom="1">100%</button>
-                  <button type="button" onclick="setPivotZoom(1.15)" class="pivot-zoom-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white" data-zoom="1.15">115%</button>
+                <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl px-2.5 py-1 border border-slate-200">
+                  <label for="pivotZoomSelect" class="text-[11px] font-bold text-slate-500">Zoom:</label>
+                  <select id="pivotZoomSelect" onchange="setPivotZoom(this.value)" class="bg-white border border-slate-200 rounded-lg px-2 py-0.5 text-xs font-extrabold text-navy-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="0.6">60%</option>
+                    <option value="0.65">65%</option>
+                    <option value="0.7">70%</option>
+                    <option value="0.75">75%</option>
+                    <option value="0.8">80%</option>
+                    <option value="0.9">90%</option>
+                    <option value="1" selected>100%</option>
+                    <option value="1.15">115%</option>
+                    <option value="1.2">120%</option>
+                    <option value="1.25">125%</option>
+                  </select>
                 </div>
                 <button id="pivotExportBtn" onclick="exportPivotToCSV()" class="export-action-btn px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
                   Exportar Matriz CSV
@@ -807,7 +816,7 @@
                 <label class="block text-[10px] font-bold uppercase text-teal-700 mb-1">Mes en Matriz</label>
                 <select id="pivotMonthFilter" onchange="renderPivotModule()" class="w-full bg-teal-50/50 border border-teal-200/80 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900">
                   <option value="GLOBAL">Seguir filtro superior</option>
-                  <option value="ALL">Todos los meses (Ene - Dic)</option>
+                  <option value="ALL">Todos los meses</option>
                   <option value="1">Enero</option>
                   <option value="2">Febrero</option>
                   <option value="3">Marzo</option>
@@ -844,7 +853,7 @@
                   <option value="category">Categoría</option>
                   <option value="productType">Tipo de Producto (Colchón, Box...)</option>
                   <option value="size">Tamaño / Medida (IND - KS)</option>
-                  <option value="monthName">Mes (Ene - Dic)</option>
+                  <option value="monthName">Mes</option>
                   <option value="year">Año</option>
                 </select>
               </div>
@@ -852,7 +861,7 @@
               <div>
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Columnas (Cruzar contra)</label>
                 <select id="pivotColDim" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900">
-                  <option value="monthName" selected>Mes (Ene - Dic)</option>
+                  <option value="monthName" selected>Mes</option>
                   <option value="model">Modelo</option>
                   <option value="agent">Agente / Vendedor</option>
                   <option value="client">Cliente / Cadena</option>
@@ -889,7 +898,7 @@
               <span id="pivotDimensionsBadge" class="font-bold text-navy-900">0 filas × 0 columnas</span>
               <span>Desliza horizontalmente para ver todas las columnas →</span>
             </div>
-            <div id="pivotTableContainer" class="pivot-scroll-area max-h-[600px] w-full"></div>
+            <div id="pivotTableContainer" class="pivot-scroll-area max-h-[620px] w-full"></div>
           </div>
         </section>
 
@@ -3690,16 +3699,20 @@
     }
 
     function setPivotZoom(z) {
-      pivotZoomLevel = z;
-      document.querySelectorAll('.pivot-zoom-btn').forEach(btn => {
-        if (Number(btn.dataset.zoom) === z) {
-          btn.className = 'pivot-zoom-btn px-2 py-1 rounded-lg text-[11px] font-extrabold bg-white text-navy-900 shadow-2xs';
-        } else {
-          btn.className = 'pivot-zoom-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white';
-        }
-      });
+      const val = Number(z) || 1;
+      pivotZoomLevel = val;
+      const sel = document.getElementById('pivotZoomSelect');
+      if (sel && Number(sel.value) !== val) sel.value = String(val);
       const tbl = document.getElementById('pivotInnerTable');
-      if (tbl) tbl.style.zoom = String(z);
+      if (tbl) tbl.style.zoom = String(val);
+    }
+
+    function formatPivotColHeader(ck, colDim) {
+      if (colDim === 'monthName') {
+        const mIdx = MONTH_NAMES_ES.indexOf(ck);
+        return mIdx > 0 ? MONTH_SHORT_ES[mIdx].toUpperCase() : ck;
+      }
+      return ck;
     }
 
     function renderPivotModule() {
@@ -3766,8 +3779,20 @@
 
       const fmtVal = (v) => v === 0 ? '—' : (metric === 'amount' ? fmtMXN.format(v) : fmtInt.format(v));
       const rowHeaderTitle = PIVOT_DIM_LABELS[rowDim] || rowDim.toUpperCase();
+      const activeColCount = colDim === 'NONE' ? 1 : colKeys.length;
 
-      document.getElementById('pivotDimensionsBadge').textContent = `${rowKeys.length} fila(s) × ${colDim === 'NONE' ? 1 : colKeys.length} columna(s)`;
+      // Densidad y márgenes dinámicos según cantidad de columnas y longitud de textos
+      const maxRowLen = rowKeys.reduce((m, k) => Math.max(m, k.length), rowHeaderTitle.length);
+      const maxColLen = colDim === 'NONE' ? 8 : colKeys.reduce((m, k) => Math.max(m, formatPivotColHeader(k, colDim).length), 4);
+      const isDenseCols = activeColCount >= 9;
+      const isMediumCols = activeColCount >= 5 && activeColCount < 9;
+
+      const fontSizeCls = isDenseCols ? 'text-[11px]' : 'text-xs';
+      const cellPadCls = isDenseCols ? 'py-2 px-2' : (isMediumCols ? 'py-2 px-2.5' : 'py-2.5 px-3.5');
+      const rowColWidthCls = maxRowLen > 28 ? 'min-w-[190px] max-w-[260px]' : (maxRowLen > 16 ? 'min-w-[145px] max-w-[210px]' : 'min-w-[115px] max-w-[165px]');
+      const dataColWidthCls = maxColLen > 20 ? 'min-w-[125px] max-w-[175px]' : (maxColLen > 10 ? 'min-w-[96px] max-w-[140px]' : 'min-w-[78px]');
+
+      document.getElementById('pivotDimensionsBadge').textContent = `${rowKeys.length} fila(s) × ${activeColCount} columna(s)`;
 
       lastPivotExportMatrix = [
         [rowHeaderTitle, ...(colDim === 'NONE' ? [] : colKeys), 'TOTAL GENERAL'],
@@ -3776,29 +3801,32 @@
       ];
 
       document.getElementById('pivotTableContainer').innerHTML = `
-        <table id="pivotInnerTable" style="zoom:${pivotZoomLevel}" class="min-w-full w-max text-xs border-collapse tabular-nums whitespace-nowrap">
+        <table id="pivotInnerTable" style="zoom:${pivotZoomLevel}" class="min-w-full w-max ${fontSizeCls} border-collapse tabular-nums">
           <thead>
-            <tr class="bg-[#0B1933] text-white font-extrabold uppercase text-[10px]">
-              <th class="py-3 px-4 text-left sticky left-0 bg-[#0B1933] z-10 border-r border-slate-700">${rowHeaderTitle}</th>
-              ${colDim === 'NONE' ? '' : colKeys.map(ck => `<th class="py-3 px-3 text-right">${ck}</th>`).join('')}
-              <th class="py-3 px-4 text-right bg-[#007D84] sticky right-0 z-10">Total General</th>
+            <tr class="bg-[#0B1933] text-white font-extrabold uppercase text-[10px] leading-tight">
+              <th class="${cellPadCls} ${rowColWidthCls} text-left sticky left-0 top-0 bg-[#0B1933] z-20 border-r border-slate-700">${rowHeaderTitle}</th>
+              ${colDim === 'NONE' ? '' : colKeys.map(ck => {
+                const disp = formatPivotColHeader(ck, colDim);
+                return `<th title="${ck}" class="${cellPadCls} ${dataColWidthCls} text-right sticky top-0 bg-[#0B1933] z-10 whitespace-normal break-words">${disp}</th>`;
+              }).join('')}
+              <th class="${cellPadCls} min-w-[96px] text-right bg-[#007D84] sticky right-0 top-0 z-20 whitespace-nowrap">Total General</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
             ${rowKeys.map(rk => `
               <tr class="hover:bg-slate-50">
-                <td class="py-2.5 px-4 font-extrabold text-navy-900 sticky left-0 bg-white border-r border-slate-100">${rk}</td>
+                <td title="${rk}" class="${cellPadCls} ${rowColWidthCls} font-extrabold text-navy-900 sticky left-0 bg-white z-10 border-r border-slate-100 leading-snug">${rk}</td>
                 ${colDim === 'NONE' ? '' : colKeys.map(ck => {
                   const cellVal = matrix[rk][ck];
-                  return `<td class="py-2.5 px-3 text-right ${cellVal < 0 ? 'text-rose-600 font-bold' : 'text-slate-600'}">${fmtVal(cellVal)}</td>`;
+                  return `<td class="${cellPadCls} ${dataColWidthCls} text-right whitespace-nowrap ${cellVal < 0 ? 'text-rose-600 font-bold' : 'text-slate-600'}">${fmtVal(cellVal)}</td>`;
                 }).join('')}
-                <td class="py-2.5 px-4 text-right font-black ${matrix[rk]._total < 0 ? 'text-rose-600' : 'text-navy-900'} bg-slate-50 sticky right-0 border-l border-slate-200">${fmtVal(matrix[rk]._total)}</td>
+                <td class="${cellPadCls} min-w-[96px] text-right font-black whitespace-nowrap ${matrix[rk]._total < 0 ? 'text-rose-600' : 'text-navy-900'} bg-slate-50 sticky right-0 z-10 border-l border-slate-200">${fmtVal(matrix[rk]._total)}</td>
               </tr>
             `).join('')}
             <tr class="bg-slate-900 text-white font-black">
-              <td class="py-3 px-4 sticky left-0 bg-slate-900 border-r border-slate-700">TOTAL GENERAL</td>
-              ${colDim === 'NONE' ? '' : colKeys.map(ck => `<td class="py-3 px-3 text-right ${colTotals[ck] < 0 ? 'text-rose-400' : ''}">${fmtVal(colTotals[ck])}</td>`).join('')}
-              <td class="py-3 px-4 text-right ${grandTotal < 0 ? 'text-rose-400' : 'text-teal-300'} bg-slate-900 sticky right-0 border-l border-slate-700">${fmtVal(grandTotal)}</td>
+              <td class="${cellPadCls} ${rowColWidthCls} sticky left-0 bottom-0 bg-slate-900 z-20 border-r border-slate-700">TOTAL GENERAL</td>
+              ${colDim === 'NONE' ? '' : colKeys.map(ck => `<td class="${cellPadCls} ${dataColWidthCls} text-right whitespace-nowrap sticky bottom-0 bg-slate-900 z-10 ${colTotals[ck] < 0 ? 'text-rose-400' : ''}">${fmtVal(colTotals[ck])}</td>`).join('')}
+              <td class="${cellPadCls} min-w-[96px] text-right whitespace-nowrap ${grandTotal < 0 ? 'text-rose-400' : 'text-teal-300'} bg-slate-900 sticky right-0 bottom-0 z-20 border-l border-slate-700">${fmtVal(grandTotal)}</td>
             </tr>
           </tbody>
         </table>
