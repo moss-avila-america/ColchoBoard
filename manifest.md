@@ -8,13 +8,13 @@
   "theme_color": "#0B1117",
   "icons": [
     {
-      "src": "./ColchoBoard_icon_app_5.png",
+      "src": "./ColchoBoard_icon_app_6.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./ColchoBoard_icon_app_4.png",
+      "src": "./ColchoBoard_icon_app_5.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

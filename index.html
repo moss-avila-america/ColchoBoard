@@ -7,15 +7,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.18 | Colchones América</title>
+  <title>ColchoBoard v3.18.2 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
-  <link id="dynamicFavicon" rel="icon" href="./ColchoBoard_icon_app_5.png" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="./ColchoBoard_icon_app_5.png" />
+  <link id="dynamicFavicon" rel="icon" href="./ColchoBoard_icon_app_6.png" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="./ColchoBoard_icon_app_6.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,7 +41,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Barra deslizante horizontal visible para Matriz Dinámica */
     .pivot-scroll-area {
       overflow-x: auto;
       overflow-y: auto;
@@ -88,19 +88,19 @@
   <div id="loginScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-navy-950 via-navy-900 to-[#0E2439] flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
-        <div class="w-20 h-20 mx-auto mb-3 flex items-center justify-center">
-          <img src="./ColchoBoard_icon_app_5.png" alt="ColchoBoard" class="w-20 h-20 object-contain drop-shadow-lg"
+        <div id="loginAppLogoContainer" class="w-24 h-24 mx-auto mb-3 flex items-center justify-center">
+          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_6.png" alt="ColchoBoard" class="w-24 h-24 object-contain drop-shadow-xl"
                onload="cleanAppIconCorners(this)"
-               onerror="handleAppIconError(this, 0, 'w-20 h-20')" />
+               onerror="handleAppIconError(this, 0, 'w-24 h-24')" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.18</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.18.2</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
       <form onsubmit="handleLoginSubmit(event)" class="p-7 space-y-4">
         <div>
           <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Usuario Corporativo</label>
-          <input type="text" id="loginUsername" autocomplete="username" placeholder="Ej. VENTAS1.MOSS" required
+          <input type="text" id="loginUsername" autocomplete="username" placeholder="Ej. GERENTE1.DANY" required
                  class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-navy-900 uppercase focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
 
@@ -131,10 +131,9 @@
 
   <!-- Barra salida Modo Captura WhatsApp -->
   <div id="whatsappExitBar" class="hidden sticky top-0 z-50 bg-emerald-600 text-white px-4 py-2.5 items-center justify-between shadow-md">
-    <span class="text-xs font-extrabold">Vista limpia activa para captura de pantalla (WhatsApp)</span>
+    <span class="text-xs font-extrabold">Vista limpia activa para captura de pantalla</span>
     <div class="flex items-center gap-2">
-      <button id="snapSavePngBtn" onclick="downloadShareSlidePng()" class="hidden px-3 py-1 rounded-lg bg-navy-900 text-white text-xs font-extrabold">Guardar Imagen</button>
-      <button onclick="copyWhatsAppExecutiveText()" class="px-3 py-1 rounded-lg bg-white text-emerald-900 text-xs font-extrabold">Copiar Texto</button>
+      <button onclick="shareCurrentViewToWhatsApp()" class="px-3 py-1 rounded-lg bg-navy-900 text-white text-xs font-extrabold">Enviar a WhatsApp</button>
       <button onclick="toggleWhatsappSnapshotMode(false)" class="px-3 py-1 rounded-lg bg-emerald-800 text-white text-xs font-bold">Salir</button>
     </div>
   </div>
@@ -145,17 +144,17 @@
   <div id="appShell" class="hidden min-h-screen flex-col lg:flex-row">
     <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
 
-    <!-- Sidebar Izquierdo (Todos los títulos alineados a la izquierda) -->
+    <!-- Sidebar Izquierdo -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-[#0B1117] text-slate-300 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 border-r border-slate-800/80">
       <div>
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
-          <div class="w-10 h-10 shrink-0 flex items-center justify-center">
-            <img src="./ColchoBoard_icon_app_5.png" alt="Logo" class="w-10 h-10 object-contain"
+          <div id="sidebarAppLogoContainer" class="w-11 h-11 shrink-0 flex items-center justify-center">
+            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_6.png" alt="Logo" class="w-11 h-11 object-contain"
                  onload="cleanAppIconCorners(this)"
-                 onerror="handleAppIconError(this, 0, 'w-10 h-10')" />
+                 onerror="handleAppIconError(this, 0, 'w-11 h-11')" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.18</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.18.2</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -259,8 +258,9 @@
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                 <span>Modo Captura</span>
               </button>
-              <button onclick="copyWhatsAppExecutiveText()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition">
-                <span>Compartir WhatsApp</span>
+              <button onclick="shareCurrentViewToWhatsApp()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span>WhatsApp</span>
               </button>
             </div>
           </div>
@@ -330,7 +330,7 @@
         </div>
       </header>
 
-      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto space-y-6">
+      <main id="captureTargetMain" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto space-y-6">
 
         <!-- Banner sin datos -->
         <div id="emptyDataBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
@@ -338,7 +338,7 @@
             <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black text-sm">!</span>
             <div>
               <p class="text-xs font-extrabold text-amber-950">Base de datos vacía — No se muestran cifras inventadas</p>
-              <p class="text-[11px] text-amber-800">Carga tu archivo Excel (.xlsx) para poblar automáticamente Sell In, Sell Out, Scorecard y Share.</p>
+              <p class="text-[11px] text-amber-800">Carga tu archivo Excel (.xlsx) para poblar automáticamente Sell In, Sell Out, Scorecard, Share y Logos.</p>
             </div>
           </div>
           <button id="emptyBannerExcelBtn" onclick="switchModule('excel')" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition">
@@ -527,7 +527,7 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- MÓDULO 2: SCORECARD COMERCIAL (CON ENCABEZADO DE CONTEXTO)-->
+        <!-- MÓDULO 2: SCORECARD COMERCIAL                           -->
         <!-- ======================================================= -->
         <section id="module-scorecard" class="module-section hidden space-y-5">
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
@@ -587,7 +587,7 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- MÓDULO 3: SHARE X MARCA (MULTI-CLIENTE, MES Y ACUMULADO)-->
+        <!-- MÓDULO 3: SHARE X MARCA                                 -->
         <!-- ======================================================= -->
         <section id="module-share" class="module-section hidden space-y-4">
           <div class="no-snapshot bg-[#081226] text-white rounded-2xl px-5 py-4 space-y-3 shadow-sm">
@@ -607,8 +607,8 @@
                 <button id="shareDownloadPngBtn" onclick="downloadShareSlidePng()" class="export-action-btn px-3.5 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-navy-950 text-xs font-black shadow-xs transition">
                   Descargar PNG HD
                 </button>
-                <button onclick="copyShareWhatsAppSummary()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
-                  Copiar WhatsApp
+                <button onclick="shareCurrentViewToWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                  Enviar WhatsApp
                 </button>
               </div>
             </div>
@@ -676,7 +676,7 @@
                        class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-teal-700 uppercase" />
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-500">
-                Captura temporal para generar avance rápido y compartir. Para guardar histórico permanente usa el archivo Excel.
+                Al subir el archivo maestro <strong>ColchoBoard</strong> con la pestaña <strong>LOGOS</strong>, los logotipos oficiales se actualizan automáticamente.
               </div>
             </div>
 
@@ -772,7 +772,7 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- MÓDULO 4: MATRIZ DINÁMICA BI (CON SCROLL Y ZOOM)        -->
+        <!-- MÓDULO 4: MATRIZ DINÁMICA BI                            -->
         <!-- ======================================================= -->
         <section id="module-matriz" class="module-section hidden space-y-4">
           <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs space-y-4">
@@ -958,7 +958,7 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- MÓDULO 7: CONSULTA POR FECHA (EXACTA O POR RANGO/PERIODO)-->
+        <!-- MÓDULO 7: CONSULTA POR FECHA                            -->
         <!-- ======================================================= -->
         <section id="module-fecha" class="module-section hidden space-y-4">
           <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs space-y-4">
@@ -1044,7 +1044,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-base font-black text-navy-900">Cargar Template Maestro ColchoBoard (.xlsx)</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Procesa las 5 pestañas oficiales: <strong>DIRECTORIO DE TIENDAS</strong>, <strong>BD SELL IN</strong>, <strong>BD SELL OUT</strong>, <strong>SHARE</strong> (por cliente y marca) y <strong>BASE AGENTES & CLIENTES</strong>.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Procesa las pestañas oficiales: <strong>DIRECTORIO DE TIENDAS</strong>, <strong>BD SELL IN</strong>, <strong>BD SELL OUT</strong>, <strong>SHARE</strong>, <strong>BASE AGENTES & CLIENTES</strong> y extrae automáticamente las imágenes de <strong>LOGOS</strong>.</p>
               </div>
               <button onclick="clearSavedDatabase()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
                 Limpiar Base Guardada
@@ -1069,7 +1069,7 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
               </div>
               <p class="text-sm font-extrabold text-navy-900">Haz clic aquí para seleccionar tu archivo Excel (.xlsx)</p>
-              <p class="text-xs text-slate-500 mt-1">Se leerán las 5 pestañas oficiales de ColchoBoard y se guardarán en tu navegador</p>
+              <p class="text-xs text-slate-500 mt-1">Actualiza ventas, catálogos, Share y logotipos oficiales de la pestaña LOGOS</p>
             </label>
 
             <div id="excelStatusPanel" class="hidden space-y-3">
@@ -1095,19 +1095,19 @@
   <div id="toastNotice" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border border-slate-700"></div>
 
   <!-- ========================================================= -->
-  <!-- MOTOR JAVASCRIPT COMPLETO (v3.18)                         -->
+  <!-- MOTOR JAVASCRIPT COMPLETO (v3.18.2)                       -->
   <!-- ========================================================= -->
   <script>
     const AUTHORIZED_USERS = [
       { user: 'VENTAS1.MOSS',  pass: 'America.24$',   role: 'Ejecutivo',     cred: '3001', name: 'MOSSES AVILA',     canEdit: true,  canDownload: true },
       { user: 'ADMIN1.MOSS',   pass: 'America.24$',   role: 'Administrador', cred: '9999', name: 'ADMINISTRADOR',    canEdit: true,  canDownload: true },
-      { user: 'GERENTE1.DANY', pass: 'America.2026$', role: 'Gerente',       cred: '3001', name: 'DANIEL OCHOA',     canEdit: false, canDownload: true },
+      { user: 'GERENTE1.DANY', pass: 'America.2026$', role: 'Gerente',       cred: '3001', name: 'DANIEL OCHOA',     canEdit: true,  canDownload: true },
       { user: 'DIREC1.TEMOC',  pass: 'America.2026$', role: 'Dirección',     cred: '3001', name: 'CUAUTEMOC GARCÍA', canEdit: false, canDownload: true },
       { user: 'SUPER1.ISRAEL', pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'ISRAEL SOLANO',    canEdit: false, canDownload: false },
       { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v318';
+    const SESSION_KEY = 'colchoboard_session_v3182';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
     let currentUser = null;
     let activeModule = 'resumen';
@@ -1122,12 +1122,14 @@
     let stagedRecords = [];
     let stagedShareReports = [];
     let stagedCatalog = null;
+    let stagedExtractedLogos = null;
     let chartInstances = {};
     let deferredInstallPrompt = null;
     let pivotZoomLevel = 1;
     let lyDateManuallySet = false;
 
     const APP_ICON_CANDIDATES = [
+      './ColchoBoard_icon_app_6.png',
       './ColchoBoard_icon_app_5.png',
       './ColchoBoard_icon_app_4.png',
       './ColchoBoard_icon_app_3.png',
@@ -1138,21 +1140,21 @@
 
     const APP_ICON_FALLBACK_SVG = `<svg viewBox="0 0 512 512" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="cbBg5" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="cbBg6" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#1E293B"/>
           <stop offset="100%" stop-color="#090D13"/>
         </linearGradient>
-        <linearGradient id="cbBar5" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="cbBar6" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#FFFFFF"/>
           <stop offset="100%" stop-color="#94A3B8"/>
         </linearGradient>
       </defs>
-      <rect width="512" height="512" rx="112" fill="url(#cbBg5)"/>
+      <rect width="512" height="512" rx="112" fill="url(#cbBg6)"/>
       <rect x="118" y="96" width="276" height="220" rx="46" fill="none" stroke="#E2E8F0" stroke-width="14"/>
-      <rect x="158" y="224" width="36" height="74" rx="6" fill="url(#cbBar5)"/>
-      <rect x="212" y="198" width="36" height="100" rx="6" fill="url(#cbBar5)"/>
-      <rect x="266" y="172" width="36" height="126" rx="6" fill="url(#cbBar5)"/>
-      <rect x="320" y="142" width="36" height="156" rx="6" fill="url(#cbBar5)"/>
+      <rect x="158" y="224" width="36" height="74" rx="6" fill="url(#cbBar6)"/>
+      <rect x="212" y="198" width="36" height="100" rx="6" fill="url(#cbBar6)"/>
+      <rect x="266" y="172" width="36" height="126" rx="6" fill="url(#cbBar6)"/>
+      <rect x="320" y="142" width="36" height="156" rx="6" fill="url(#cbBar6)"/>
       <path d="M158 212 L228 172 L286 182 L348 126" fill="none" stroke="#14E8D8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
       <polygon points="362,114 328,118 352,146" fill="#14E8D8"/>
       <circle cx="228" cy="172" r="13" fill="#FFFFFF"/>
@@ -1162,7 +1164,38 @@
       <rect x="82" y="364" width="348" height="14" fill="#14E8D8"/>
     </svg>`;
 
+    function applyCustomAppIcon(dataUrl) {
+      if (!dataUrl) return;
+      const loginImg = document.getElementById('loginAppLogoImg');
+      const sideImg = document.getElementById('sidebarAppLogoImg');
+      const loginCont = document.getElementById('loginAppLogoContainer');
+      const sideCont = document.getElementById('sidebarAppLogoContainer');
+
+      if (loginImg) {
+        loginImg.dataset.cleaned = '1';
+        loginImg.src = dataUrl;
+      } else if (loginCont) {
+        loginCont.innerHTML = `<img id="loginAppLogoImg" src="${dataUrl}" alt="ColchoBoard" class="w-24 h-24 object-contain drop-shadow-xl" />`;
+      }
+
+      if (sideImg) {
+        sideImg.dataset.cleaned = '1';
+        sideImg.src = dataUrl;
+      } else if (sideCont) {
+        sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${dataUrl}" alt="Logo" class="w-11 h-11 object-contain" />`;
+      }
+
+      const fav = document.getElementById('dynamicFavicon');
+      const apl = document.getElementById('dynamicAppleIcon');
+      if (fav) fav.href = dataUrl;
+      if (apl) apl.href = dataUrl;
+    }
+
     function handleAppIconError(imgEl, idx, sizeClass) {
+      if (customBrandLogosMap && customBrandLogosMap['__app_icon__']) {
+        applyCustomAppIcon(customBrandLogosMap['__app_icon__']);
+        return;
+      }
       const next = idx + 1;
       if (next < APP_ICON_CANDIDATES.length) {
         imgEl.onerror = () => handleAppIconError(imgEl, next, sizeClass);
@@ -1353,6 +1386,8 @@
       document.getElementById('sidebarUserName').textContent = userObj.name;
       document.getElementById('sidebarUserCode').textContent = userObj.user;
 
+      const canLoadExcel = Boolean(userObj.canEdit || String(userObj.cred) === '3001' || normalizeText(userObj.role).includes('gerente'));
+
       const adminBlock = document.getElementById('sidebarAdminBlock');
       const hdrExcel = document.getElementById('headerExcelBtn');
       const emptyExcel = document.getElementById('emptyBannerExcelBtn');
@@ -1360,7 +1395,7 @@
       const shareExcelLbl = document.getElementById('shareImportExcelLabel');
       const clientsCatBar = document.getElementById('clientsCatalogBar');
 
-      if (!userObj.canEdit) {
+      if (!canLoadExcel) {
         adminBlock?.classList.add('hidden');
         hdrExcel?.classList.add('hidden');
         emptyExcel?.classList.add('hidden');
@@ -2518,7 +2553,7 @@
     }
 
     // ---------------------------------------------------------
-    // 7. MÓDULO 2: SCORECARD COMERCIAL (ENCABEZADO + META DINÁMICA)
+    // 7. MÓDULO 2: SCORECARD COMERCIAL
     // ---------------------------------------------------------
     function renderScorecardModule() {
       const f = getGlobalFilters();
@@ -2550,7 +2585,6 @@
       const sumMetric = (ch, yr, mList, field) =>
         baseRows.filter(r => r.channel === ch && r.year === yr && mList.includes(r.month)).reduce((s, r) => s + r[field], 0);
 
-      // Si el filtro está en un mes específico, calcula la meta sobre ese mes; si está en "Todos", calcula la meta anual completa
       const goalMonths = f.month === 'ALL' ? [1,2,3,4,5,6,7,8,9,10,11,12] : [Number(f.month)];
       const inPrevTotalA = sumMetric('SELL_IN', prevYr, goalMonths, 'amount');
       const inPrevTotalU = sumMetric('SELL_IN', prevYr, goalMonths, 'units');
@@ -2697,7 +2731,7 @@
     }
 
     // ---------------------------------------------------------
-    // 8. MÓDULO 3: SHARE X MARCA (MULTI-CLIENTE Y SIN TOTAL COMO MARCA)
+    // 8. MÓDULO 3: SHARE X MARCA Y EXTRACCIÓN DE PESTAÑA LOGOS
     // ---------------------------------------------------------
     let shareExcelReports = [];
     let shareUiInitialized = false;
@@ -3020,30 +3054,163 @@
       }
     }
 
+    function matchBrandKeyFromText(rawText) {
+      const normName = normalizeText(rawText);
+      if (!normName) return null;
+      if (normName.includes('colchoboard') || normName.includes('icono') || normName.includes('app') || normName.includes('pwa') || normName.includes('sistema')) {
+        return '__app_icon__';
+      }
+      if (normName.includes('spring')) return 'spring_air';
+      if (normName.includes('america') || normName.includes('américa')) return 'america';
+      if (normName.includes('sealy')) return 'sealy';
+      if (normName.includes('restonic') || normName.includes('regiomontana')) return 'restonic';
+      if (normName.includes('therapedic') || normName.includes('terapedic')) return 'therapedic';
+      if (normName.includes('milenium') || normName.includes('millenium')) return 'milenium';
+      if (normName.includes('atlas')) return 'atlas';
+      const extraMatch = getAllKnownShareBrands().find(b => b.aliases && b.aliases.some(al => normName.includes(al)));
+      return extraMatch ? extraMatch.id : null;
+    }
+
+    async function extractEmbeddedLogosFromWorkbook(arrayBuffer, wb) {
+      const resultLogos = {};
+      const logs = [];
+      if (typeof JSZip === 'undefined') return { logos: resultLogos, logs };
+
+      try {
+        const zip = await JSZip.loadAsync(arrayBuffer);
+        const mediaFiles = Object.keys(zip.files).filter(f => f.startsWith('xl/media/') && !zip.files[f].dir);
+        if (!mediaFiles.length) return { logos: resultLogos, logs };
+
+        const mediaDataUrls = {};
+        for (const mf of mediaFiles) {
+          const ext = mf.split('.').pop().toLowerCase();
+          const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg'
+            : (ext === 'svg' ? 'image/svg+xml' : (ext === 'webp' ? 'image/webp' : 'image/png'));
+          const b64 = await zip.files[mf].async('base64');
+          mediaDataUrls[mf.replace(/^xl\//, '')] = `data:${mime};base64,${b64}`;
+        }
+
+        const logosSheetIdx = wb.SheetNames.findIndex(n => normalizeText(n).includes('logo'));
+        if (logosSheetIdx < 0) return { logos: resultLogos, logs };
+
+        const logosSheetName = wb.SheetNames[logosSheetIdx];
+        const aoaLogos = XLSX.utils.sheet_to_json(wb.Sheets[logosSheetName], { header: 1, defval: '' });
+
+        const wbXml = await zip.files['xl/workbook.xml']?.async('text') || '';
+        const wbRelsXml = await zip.files['xl/_rels/workbook.xml.rels']?.async('text') || '';
+        const parser = new DOMParser();
+
+        let sheetTarget = `worksheets/sheet${logosSheetIdx + 1}.xml`;
+        if (wbXml && wbRelsXml) {
+          const wbDoc = parser.parseFromString(wbXml, 'application/xml');
+          const relsDoc = parser.parseFromString(wbRelsXml, 'application/xml');
+          const sheets = [...wbDoc.getElementsByTagName('sheet')];
+          const targetSheetNode = sheets[logosSheetIdx];
+          const rId = targetSheetNode?.getAttribute('r:id') || targetSheetNode?.getAttribute('id');
+          if (rId) {
+            const relNode = [...relsDoc.getElementsByTagName('Relationship')].find(el => el.getAttribute('Id') === rId);
+            const t = relNode?.getAttribute('Target') || '';
+            if (t) sheetTarget = t.replace(/^\/?xl\//, '');
+          }
+        }
+
+        const sheetRelsPath = `xl/${sheetTarget.replace('worksheets/', 'worksheets/_rels/')}.rels`;
+        const sheetRelsXml = await zip.files[sheetRelsPath]?.async('text') || '';
+        let drawingTarget = '';
+        if (sheetRelsXml) {
+          const sRelsDoc = parser.parseFromString(sheetRelsXml, 'application/xml');
+          const drawRel = [...sRelsDoc.getElementsByTagName('Relationship')].find(el => (el.getAttribute('Type') || '').includes('drawing'));
+          if (drawRel) {
+            drawingTarget = drawRel.getAttribute('Target').replace(/^\.\.\//, '');
+          }
+        }
+
+        if (!drawingTarget) {
+          const allDrawings = Object.keys(zip.files).filter(f => f.startsWith('xl/drawings/drawing') && f.endsWith('.xml'));
+          if (allDrawings.length === 1) drawingTarget = allDrawings[0].replace(/^xl\//, '');
+        }
+
+        if (drawingTarget && zip.files[`xl/${drawingTarget}`]) {
+          const drawXml = await zip.files[`xl/${drawingTarget}`].async('text');
+          const drawRelsPath = `xl/${drawingTarget.replace('drawings/', 'drawings/_rels/')}.rels`;
+          const drawRelsXml = await zip.files[drawRelsPath]?.async('text') || '';
+          const drawDoc = parser.parseFromString(drawXml, 'application/xml');
+          const drawRelsDoc = drawRelsXml ? parser.parseFromString(drawRelsXml, 'application/xml') : null;
+
+          const relMap = {};
+          if (drawRelsDoc) {
+            [...drawRelsDoc.getElementsByTagName('Relationship')].forEach(el => {
+              relMap[el.getAttribute('Id')] = el.getAttribute('Target').replace(/^\.\.\//, '');
+            });
+          }
+
+          const anchors = [
+            ...drawDoc.getElementsByTagName('xdr:twoCellAnchor'),
+            ...drawDoc.getElementsByTagName('xdr:oneCellAnchor'),
+            ...drawDoc.getElementsByTagName('twoCellAnchor'),
+            ...drawDoc.getElementsByTagName('oneCellAnchor')
+          ];
+
+          anchors.forEach(anc => {
+            const fromNode = anc.getElementsByTagName('xdr:from')[0] || anc.getElementsByTagName('from')[0];
+            const rowNode = fromNode?.getElementsByTagName('xdr:row')[0] || fromNode?.getElementsByTagName('row')[0];
+            const colNode = fromNode?.getElementsByTagName('xdr:col')[0] || fromNode?.getElementsByTagName('col')[0];
+            const blipNode = anc.getElementsByTagName('a:blip')[0] || anc.getElementsByTagName('blip')[0];
+
+            const rowIdx = rowNode ? parseInt(rowNode.textContent, 10) : -1;
+            const colIdx = colNode ? parseInt(colNode.textContent, 10) : -1;
+            const embedId = blipNode?.getAttribute('r:embed') || blipNode?.getAttribute('embed') || '';
+            const mediaRel = relMap[embedId];
+            const dataUrl = mediaRel ? mediaDataUrls[mediaRel] : '';
+
+            if (rowIdx >= 0 && dataUrl) {
+              const candidateRows = [aoaLogos[rowIdx] || [], aoaLogos[rowIdx - 1] || [], aoaLogos[rowIdx + 1] || []];
+              let brandKey = null;
+              for (const rArr of candidateRows) {
+                for (let c = 0; c < rArr.length; c++) {
+                  const bk = matchBrandKeyFromText(rArr[c]);
+                  if (bk) { brandKey = bk; break; }
+                }
+                if (brandKey) break;
+              }
+              if (!brandKey && colIdx >= 0 && aoaLogos[0] && aoaLogos[0][colIdx]) {
+                brandKey = matchBrandKeyFromText(aoaLogos[0][colIdx]);
+              }
+              if (brandKey) {
+                resultLogos[brandKey] = dataUrl;
+              }
+            }
+          });
+        }
+
+        const extractedKeys = Object.keys(resultLogos);
+        if (extractedKeys.length > 0) {
+          logs.push(`• LOGOS [${logosSheetName}]: ${extractedKeys.length} logotipo(s) extraídos automáticamente (${extractedKeys.join(', ')})`);
+        } else {
+          logs.push(`• LOGOS [${logosSheetName}]: Pestaña detectada (${mediaFiles.length} imágenes en archivo).`);
+        }
+      } catch (err) {
+        console.warn('Error extrayendo logos embebidos del Excel:', err);
+      }
+
+      return { logos: resultLogos, logs };
+    }
+
     async function handleCustomBrandLogosUpload(event) {
       const files = [...(event.target.files || [])];
       if (!files.length) return;
       let matchedCount = 0;
-      const allBrands = getAllKnownShareBrands();
 
       for (const file of files) {
-        const normName = normalizeText(file.name);
-        let brand = null;
-        if (normName.includes('spring')) brand = allBrands.find(b => b.id === 'spring_air');
-        else if (normName.includes('america')) brand = allBrands.find(b => b.id === 'america');
-        else if (normName.includes('sealy')) brand = allBrands.find(b => b.id === 'sealy');
-        else if (normName.includes('restonic')) brand = allBrands.find(b => b.id === 'restonic');
-        else if (normName.includes('therapedic')) brand = allBrands.find(b => b.id === 'therapedic');
-        else if (normName.includes('milenium')) brand = allBrands.find(b => b.id === 'milenium');
-        else if (normName.includes('atlas')) brand = allBrands.find(b => b.id === 'atlas');
-
-        if (brand) {
+        const brandKey = matchBrandKeyFromText(file.name);
+        if (brandKey) {
           const dataUrl = await new Promise((res) => {
             const r = new FileReader();
             r.onload = () => res(r.result);
             r.readAsDataURL(file);
           });
-          customBrandLogosMap[brand.id] = dataUrl;
+          customBrandLogosMap[brandKey] = dataUrl;
+          if (brandKey === '__app_icon__') applyCustomAppIcon(dataUrl);
           matchedCount++;
         }
       }
@@ -3053,7 +3220,7 @@
         renderShareSlide();
         showToast(`${matchedCount} logotipo(s) oficial(es) cargado(s) y guardado(s)`);
       } else {
-        showToast('Nombra los archivos con la marca (ej. LOGO_AMERICA.png, LOGO_SEALY.png)');
+        showToast('Nombra los archivos con la marca (ej. LOGO_AMERICA.png, ColchoBoard.png)');
       }
       event.target.value = '';
     }
@@ -3359,7 +3526,8 @@
     }
 
     function handleShareExcelUpload(event) {
-      if (!currentUser || !currentUser.canEdit) {
+      const canLoad = currentUser && (currentUser.canEdit || String(currentUser.cred) === '3001');
+      if (!canLoad) {
         event.target.value = '';
         return showToast('Tu perfil no tiene permiso para cargar Excel.');
       }
@@ -3368,9 +3536,16 @@
       const reader = new FileReader();
       reader.onload = async (e) => {
         try {
-          const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+          const buf = e.target.result;
+          const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
           let targetSheet = wb.SheetNames.find(n => normalizeText(n).includes('share')) || wb.SheetNames[0];
           const parsedReports = parseShareWorksheet(wb.Sheets[targetSheet]);
+          const logoExtraction = await extractEmbeddedLogosFromWorkbook(buf, wb);
+          if (Object.keys(logoExtraction.logos).length > 0) {
+            customBrandLogosMap = { ...customBrandLogosMap, ...logoExtraction.logos };
+            await saveCustomLogosToDB(customBrandLogosMap);
+            if (customBrandLogosMap['__app_icon__']) applyCustomAppIcon(customBrandLogosMap['__app_icon__']);
+          }
           if (parsedReports.length > 0) {
             await mergeShareReportsFromExcel(parsedReports);
             showToast(`Share actualizado con ${parsedReports.length} corte(s) desde "${targetSheet}"`);
@@ -3455,29 +3630,8 @@
       }
     }
 
-    function copyShareWhatsAppSummary() {
-      const clientSel = document.getElementById('shareFilterClient')?.value || OFFICIAL_GNC_CLIENT;
-      const entries = getCurrentShareEntries()
-        .filter(e => !isExcludedShareTotalBrand(e.id) && !isExcludedShareTotalBrand(e.name) && e.sales > 0)
-        .sort((a, b) => b.sales - a.sales);
-      const total = entries.reduce((s, e) => s + e.sales, 0);
-      if (!total) return showToast('Sin datos para copiar');
-      const period = document.getElementById('sharePeriodLabel').value;
-      const lines = [
-        `*SHARE X MARCA • ${clientSel}*`,
-        `Periodo: *${period}*`,
-        `Total Mercado: *${fmtMXN.format(total)}*`,
-        '',
-        ...entries.map((e, i) => `${i + 1}. *${e.name}:* ${fmtMXN.format(e.sales)} (${Math.round((e.sales / total) * 100)}%)`),
-        '',
-        `_Sell out en precios público sin IVA_`
-      ];
-      copyTextToClipboard(lines.join('\n'));
-      showToast('Ranking Share x Marca copiado para WhatsApp');
-    }
-
     // ---------------------------------------------------------
-    // 9. MÓDULO 4: MATRIZ DINÁMICA BI (CON ZOOM Y DESPLAZAMIENTO)
+    // 9. MÓDULO 4: MATRIZ DINÁMICA BI
     // ---------------------------------------------------------
     let lastPivotExportMatrix = [];
 
@@ -3812,7 +3966,7 @@
     }
 
     // ---------------------------------------------------------
-    // 11. MOTOR DE CARGA EXCEL (.XLSX) — 5 PESTAÑAS MAESTRAS COLCHOBOARD
+    // 11. MOTOR DE CARGA EXCEL (.XLSX)
     // ---------------------------------------------------------
     function parseDirectoryAndAgentsFromWorkbook(wb) {
       const storeDirById = new Map();
@@ -3964,7 +4118,8 @@
     }
 
     async function handleCatalogOnlyExcelUpload(event) {
-      if (!currentUser || !currentUser.canEdit) {
+      const canLoad = currentUser && (currentUser.canEdit || String(currentUser.cred) === '3001');
+      if (!canLoad) {
         event.target.value = '';
         return showToast('Tu perfil no tiene permiso para actualizar catálogos.');
       }
@@ -4027,7 +4182,8 @@
     }
 
     function handleMainExcelFile(event) {
-      if (!currentUser || !currentUser.canEdit) {
+      const canLoad = currentUser && (currentUser.canEdit || String(currentUser.cred) === '3001');
+      if (!canLoad) {
         event.target.value = '';
         return showToast('Tu perfil no tiene permiso para cargar información.');
       }
@@ -4035,9 +4191,10 @@
       if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
         try {
-          const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+          const arrayBuffer = e.target.result;
+          const wb = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array' });
           const parsed = [];
           const shareParsed = [];
           let seq = 1;
@@ -4045,6 +4202,9 @@
           const catData = parseDirectoryAndAgentsFromWorkbook(wb);
           const { storeDirById, storeDirByName, uenIdToZoneName, validZones, agentByClient } = catData;
           const diagLines = [...catData.logs];
+
+          const logoExtraction = await extractEmbeddedLogosFromWorkbook(arrayBuffer, wb);
+          if (logoExtraction.logs.length) diagLines.push(...logoExtraction.logs);
 
           const resolveZone = (rawUen, dirMatch, isSellIn = false) => {
             if (dirMatch && isValidZoneName(dirMatch.zone)) return dirMatch.zone;
@@ -4311,6 +4471,7 @@
 
           stagedRecords = parsed;
           stagedShareReports = shareParsed;
+          stagedExtractedLogos = logoExtraction.logos;
           const storesObj = {};
           storeDirById.forEach((v, k) => { storesObj[k] = v; });
           stagedCatalog = {
@@ -4334,13 +4495,22 @@
     }
 
     async function commitStagedExcel() {
-      if (!currentUser || !currentUser.canEdit) {
+      const canLoad = currentUser && (currentUser.canEdit || String(currentUser.cred) === '3001');
+      if (!canLoad) {
         return showToast('Tu perfil no tiene permiso para actualizar la base.');
       }
-      if (!stagedRecords.length && !stagedShareReports.length && !stagedCatalog) {
+      if (!stagedRecords.length && !stagedShareReports.length && !stagedCatalog && !stagedExtractedLogos) {
         return showToast('No hay registros preparados para aplicar');
       }
       const mode = document.querySelector('input[name="excelImportMode"]:checked')?.value || 'replace';
+
+      if (stagedExtractedLogos && Object.keys(stagedExtractedLogos).length > 0) {
+        customBrandLogosMap = { ...customBrandLogosMap, ...stagedExtractedLogos };
+        await saveCustomLogosToDB(customBrandLogosMap);
+        if (customBrandLogosMap['__app_icon__']) {
+          applyCustomAppIcon(customBrandLogosMap['__app_icon__']);
+        }
+      }
 
       if (stagedCatalog) {
         const mergedStores = mode === 'append' ? { ...(masterCatalog.storesById || {}), ...stagedCatalog.storesById } : stagedCatalog.storesById;
@@ -4373,6 +4543,7 @@
       stagedRecords = [];
       stagedShareReports = [];
       stagedCatalog = null;
+      stagedExtractedLogos = null;
       document.getElementById('excelStatusPanel').classList.add('hidden');
       populateFilterDropdowns();
       refreshShareSelectors();
@@ -4383,7 +4554,7 @@
     }
 
     // ---------------------------------------------------------
-    // 12. COMPARTIR WHATSAPP Y PWA
+    // 12. CAPTURA Y ENVÍO DIRECTO A WHATSAPP / WHATSAPP WEB
     // ---------------------------------------------------------
     function updateMobileSlideScale() {
       const vw = window.innerWidth;
@@ -4396,22 +4567,19 @@
     });
 
     function toggleWhatsappSnapshotMode(enable) {
-      const saveBtn = document.getElementById('snapSavePngBtn');
       if (enable) {
         updateMobileSlideScale();
         document.body.classList.add('whatsapp-snapshot-mode');
-        if (saveBtn) {
-          if (activeModule === 'share' && currentUser && currentUser.canDownload) saveBtn.classList.remove('hidden');
-          else saveBtn.classList.add('hidden');
-        }
-        showToast('Modo Captura WhatsApp activo');
+        showToast('Modo Captura activo');
       } else {
         document.body.classList.remove('whatsapp-snapshot-mode');
-        if (saveBtn) saveBtn.classList.add('hidden');
       }
     }
 
     function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
       const ta = document.createElement('textarea');
       ta.value = text;
       document.body.appendChild(ta);
@@ -4420,28 +4588,143 @@
       document.body.removeChild(ta);
     }
 
-    function copyWhatsAppExecutiveText() {
-      if (activeModule === 'share') return copyShareWhatsAppSummary();
+    function buildDynamicWhatsAppSummaryText() {
+      if (activeModule === 'share') {
+        const clientSel = document.getElementById('shareFilterClient')?.value || OFFICIAL_GNC_CLIENT;
+        const entries = getCurrentShareEntries()
+          .filter(e => !isExcludedShareTotalBrand(e.id) && !isExcludedShareTotalBrand(e.name) && e.sales > 0)
+          .sort((a, b) => b.sales - a.sales);
+        const total = entries.reduce((s, e) => s + e.sales, 0);
+        const period = document.getElementById('sharePeriodLabel').value;
+        return [
+          `*SHARE X MARCA • ${clientSel}*`,
+          `Periodo: *${period}*`,
+          `Total Mercado: *${fmtMXN.format(total)}*`,
+          ...entries.slice(0, 5).map((e, i) => `${i + 1}. *${e.name}:* ${fmtMXN.format(e.sales)} (${total > 0 ? Math.round((e.sales / total) * 100) : 0}%)`)
+        ].join('\n');
+      }
+
       const f = getGlobalFilters();
-      const rows = getFilteredRecords();
-      const inR = rows.filter(r => r.channel === 'SELL_IN');
-      const outR = rows.filter(r => r.channel === 'SELL_OUT');
-      const inA = inR.reduce((s, r) => s + r.amount, 0);
-      const inU = inR.reduce((s, r) => s + r.units, 0);
-      const outA = outR.reduce((s, r) => s + r.amount, 0);
-      const outU = outR.reduce((s, r) => s + r.units, 0);
+      const currYr = Number(f.year);
+      const rowsPeriod = getFilteredRecords();
+      const rowsYtd = getFilteredRecords({ month: 'ALL' });
 
-      const text = [
-        `*COLCHOBOARD • REPORTE EJECUTIVO*`,
-        `Periodo: ${f.month === 'ALL' ? `Todo ${f.year}` : `${MONTH_NAMES_ES[Number(f.month)]} ${f.year}`}`,
-        `Cliente: ${f.client === 'ALL' ? 'Todos' : f.client} | Zona: ${f.zone === 'ALL' ? 'Todas' : f.zone}`,
-        `• *Sell In:* ${fmtMXN.format(inA)} (${fmtInt.format(inU)} pzas)`,
-        `• *Sell Out:* ${fmtMXN.format(outA)} (${fmtInt.format(outU)} pzas)`,
-        `Consulta: ${currentUser ? currentUser.name : 'Ejecutivo'}`
-      ].join('\n');
+      const inPeriodA = rowsPeriod.filter(r => r.channel === 'SELL_IN').reduce((s, r) => s + r.amount, 0);
+      const inPeriodU = rowsPeriod.filter(r => r.channel === 'SELL_IN').reduce((s, r) => s + r.units, 0);
+      const outPeriodA = rowsPeriod.filter(r => r.channel === 'SELL_OUT').reduce((s, r) => s + r.amount, 0);
+      const outPeriodU = rowsPeriod.filter(r => r.channel === 'SELL_OUT').reduce((s, r) => s + r.units, 0);
 
-      copyTextToClipboard(text);
-      showToast('Resumen ejecutivo copiado para WhatsApp');
+      const inAcumA = rowsYtd.filter(r => r.channel === 'SELL_IN').reduce((s, r) => s + r.amount, 0);
+      const outAcumA = rowsYtd.filter(r => r.channel === 'SELL_OUT').reduce((s, r) => s + r.amount, 0);
+
+      const subjectTitle = f.client !== 'ALL'
+        ? f.client
+        : (f.agent !== 'ALL' ? `EJECUTIVO: ${f.agent}` : 'COLCHONES AMÉRICA • RESUMEN EJECUTIVO');
+      const mLabel = f.month === 'ALL' ? `Año ${currYr}` : `${MONTH_NAMES_ES[Number(f.month)]} ${currYr}`;
+
+      const lines = [
+        `*${subjectTitle}*`,
+        `Vista: ${MODULE_HEADERS[activeModule]?.title || 'Dashboard'} | Corte: *${mLabel}*`
+      ];
+      if (f.zone !== 'ALL') lines.push(`Zona: *${f.zone}*`);
+      if (f.category !== 'ALL') lines.push(`Categoría: *${f.category}*`);
+
+      lines.push(`• *Sell In (${f.month === 'ALL' ? 'Anual' : 'Mes'}):* ${fmtMXN.format(inPeriodA)} (${fmtInt.format(inPeriodU)} pzas)`);
+      lines.push(`• *Sell Out (${f.month === 'ALL' ? 'Anual' : 'Mes'}):* ${fmtMXN.format(outPeriodA)} (${fmtInt.format(outPeriodU)} pzas)`);
+      if (f.month !== 'ALL') {
+        lines.push(`• *Acumulado ${currYr}:* Sell In ${fmtMXN.format(inAcumA)} | Sell Out ${fmtMXN.format(outAcumA)}`);
+      }
+      return lines.join('\n');
+    }
+
+    async function shareCurrentViewToWhatsApp() {
+      const summaryText = buildDynamicWhatsAppSummaryText();
+      copyTextToClipboard(summaryText);
+
+      const targetEl = activeModule === 'share'
+        ? document.getElementById('shareSlideExportArea')
+        : (document.getElementById(`module-${activeModule}`) || document.getElementById('captureTargetMain'));
+
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 1024;
+      const slug = (MODULE_HEADERS[activeModule]?.title || 'ColchoBoard').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      const fileName = `${slug}_${new Date().toISOString().slice(0, 10)}.png`;
+
+      if (targetEl && typeof html2canvas !== 'undefined') {
+        try {
+          showToast('Capturando pantalla para WhatsApp...');
+          const origCanvases = targetEl.querySelectorAll('canvas');
+          const snapshots = [];
+          origCanvases.forEach(c => {
+            try { snapshots.push(c.toDataURL('image/png')); }
+            catch (e) { snapshots.push(null); }
+          });
+
+          const canvas = await html2canvas(targetEl, {
+            scale: 2,
+            backgroundColor: '#F3F6FA',
+            useCORS: true,
+            onclone: (clonedDoc) => {
+              const clonedRoot = clonedDoc.getElementById(targetEl.id);
+              if (clonedRoot) {
+                if (targetEl.id === 'shareSlideExportArea') {
+                  clonedRoot.style.width = '1060px';
+                  clonedRoot.style.minWidth = '1060px';
+                  clonedRoot.style.transform = 'none';
+                }
+                const cCanvases = clonedRoot.querySelectorAll('canvas');
+                cCanvases.forEach((cc, idx) => {
+                  if (snapshots[idx]) {
+                    const img = clonedDoc.createElement('img');
+                    img.src = snapshots[idx];
+                    img.style.width = '100%';
+                    img.style.height = '100%';
+                    img.style.objectFit = 'contain';
+                    cc.parentNode.replaceChild(img, cc);
+                  }
+                });
+              }
+            }
+          });
+
+          const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+          if (blob) {
+            const imgFile = new File([blob], fileName, { type: 'image/png' });
+
+            if (isMobile && navigator.canShare && navigator.canShare({ files: [imgFile] })) {
+              try {
+                await navigator.share({
+                  files: [imgFile],
+                  title: 'ColchoBoard • Colchones América',
+                  text: summaryText
+                });
+                return;
+              } catch (shareErr) {
+                if (shareErr && shareErr.name === 'AbortError') return;
+              }
+            }
+
+            if (navigator.clipboard && window.ClipboardItem) {
+              try {
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+              } catch (clipErr) {}
+            }
+
+            downloadBlob(blob, fileName);
+          }
+        } catch (err) {
+          console.warn('Error generando captura para WhatsApp:', err);
+        }
+      }
+
+      const encodedText = encodeURIComponent(summaryText);
+      const waUrl = isMobile
+        ? `https://api.whatsapp.com/send?text=${encodedText}`
+        : `https://web.whatsapp.com/send?text=${encodedText}`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast(isMobile
+        ? 'Abriendo WhatsApp con resumen copiado y captura descargada'
+        : 'Captura descargada y resumen copiado. Abriendo WhatsApp Web (pega la imagen con Ctrl+V)');
     }
 
     function downloadBlob(blob, filename) {
@@ -4460,7 +4743,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 3400);
+      el._t = setTimeout(() => el.classList.add('hidden'), 4200);
     }
 
     if ('serviceWorker' in navigator) {
@@ -4491,6 +4774,11 @@
       shareExcelReports = await loadShareReportsFromDB();
       customBrandLogosMap = await loadCustomLogosFromDB();
       masterCatalog = await loadMasterCatalogFromDB();
+
+      if (customBrandLogosMap['__app_icon__']) {
+        applyCustomAppIcon(customBrandLogosMap['__app_icon__']);
+      }
+
       try {
         const savedUser = sessionStorage.getItem(SESSION_KEY);
         if (savedUser) {
