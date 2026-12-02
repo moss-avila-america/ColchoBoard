@@ -6,5 +6,18 @@
   "display": "standalone",
   "background_color": "#0B1117",
   "theme_color": "#0B1117",
-  "icons": []
+  "icons": [
+    {
+      "src": "./ColchoBoard_icon_app_8.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./ColchoBoard_icon_app_8.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

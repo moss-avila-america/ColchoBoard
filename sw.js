@@ -1,9 +1,9 @@
-const CACHE_NAME = 'colchoboard-v40';
+const CACHE_NAME = 'colchoboard-v42';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './ColchoBoard_icon_app_6.png',
+  './ColchoBoard_icon_app_8.png',
   './LOGO_AMERICA.png',
   './LOGO_ATLAS DEL DESCANSO.png',
   './LOGO_CARREIRO.jpeg',

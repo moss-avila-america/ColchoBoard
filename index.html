@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.15.5 | Colchones América</title>
+  <title>ColchoBoard v3.20.1 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_6.png" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="./ColchoBoard_icon_app_6.png" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="./ColchoBoard_icon_app_8.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -89,9 +89,9 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div id="loginAppLogoContainer" class="w-24 h-24 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-2xl">
-          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_6.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-24 h-24 object-contain drop-shadow-xl" />
+          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-24 h-24 object-contain drop-shadow-xl" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.15.5</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.20.1</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -147,10 +147,10 @@
       <div>
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
           <div id="sidebarAppLogoContainer" class="w-11 h-11 shrink-0 flex items-center justify-center overflow-hidden rounded-xl">
-            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_6.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-11 h-11 object-contain" />
+            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-11 h-11 object-contain" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.15.5</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.20.1</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -1086,25 +1086,38 @@
     </div>
   </div>
 
-  <!-- Notificación Toast Flotante -->
-  <div id="toastNotice" class="hidden fixed bottom-5 right-5 z-50 bg-navy-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-slate-700"></div>
+  <!-- Toast Flotante -->
+  <div id="toastNotice" class="hidden fixed bottom-5 right-5 z-50 bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold"></div>
 
-  <!-- ========================================================= -->
-  <!-- LÓGICA DE APLICACIÓN (JAVASCRIPT)                         -->
-  <!-- ========================================================= -->
   <script>
     const AUTHORIZED_USERS = [
-      { user: 'VENTAS1.MOSS',  pass: 'America.24$',   role: 'Direccion/Ejecutivo', cred: '3001', name: 'MOSSES AVILA',     canEdit: true,  canDownload: true  },
-      { user: 'ADMIN1.MOSS',   pass: 'America.24$',   role: 'Administrador',       cred: '9999', name: 'ADMINISTRADOR',    canEdit: true,  canDownload: true  },
-      { user: 'GERENTE1.DANY', pass: 'America.2026$', role: 'Gerente',             cred: '3001', name: 'DANIEL OCHOA',     canEdit: true,  canDownload: true  },
-      { user: 'DIREC1.TEMOC',  pass: 'America.2026$', role: 'Direccion/Ejecutivo', cred: '3001', name: 'CUAUTEMOC GARCÍA', canEdit: true,  canDownload: true  },
-      { user: 'SUPER1.ISRAEL', pass: 'America.2026$', role: 'Supervisor',          cred: '2001', name: 'ISRAEL SOLANO',    canEdit: false, canDownload: false },
-      { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',          cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
+      { user: 'VENTAS1.MOSS',  pass: 'America.24$',   role: 'Ejecutivo',     cred: '3001', name: 'MOSSES AVILA',     canEdit: true,  canDownload: true  },
+      { user: 'ADMIN1.MOSS',   pass: 'America.24$',   role: 'Administrador', cred: '9999', name: 'ADMINISTRADOR',    canEdit: true,  canDownload: true  },
+      { user: 'GERENTE1.DANY', pass: 'America.2026$', role: 'Gerente',       cred: '3001', name: 'DANIEL OCHOA',     canEdit: true,  canDownload: true  },
+      { user: 'DIREC1.TEMOC',  pass: 'America.2026$', role: 'Dirección',     cred: '4001', name: 'CUAUTEMOC GARCÍA', canEdit: false, canDownload: true  },
+      { user: 'SUPER1.ISRAEL', pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'ISRAEL SOLANO',    canEdit: false, canDownload: false },
+      { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v3155';
+    const SESSION_KEY = 'colchoboard_session_v3201';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
-    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_6.png';
+    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png';
+    const APP_ICON_FALLBACKS = [
+      './ColchoBoard_icon_app_8.png',
+      './ColchoBoard_icon_app_7.png',
+      './ColchoBoard_icon_app_6.png',
+      './ColchoBoard_icon_app_5.png',
+      './ColchoBoard_icon_app.png'
+    ];
+
+    function handleAppIconFallback(imgEl) {
+      if (!imgEl) return;
+      const step = Number(imgEl.dataset.fallbackStep || '0') + 1;
+      if (step < APP_ICON_FALLBACKS.length) {
+        imgEl.dataset.fallbackStep = String(step);
+        imgEl.src = APP_ICON_FALLBACKS[step];
+      }
+    }
 
     let currentUser = null;
     let activeModule = 'resumen';
@@ -1191,11 +1204,11 @@
 
       if (loginCont) {
         loginCont.className = 'w-24 h-24 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-2xl';
-        loginCont.innerHTML = `<img id="loginAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-24 h-24 object-contain drop-shadow-xl" />`;
+        loginCont.innerHTML = `<img id="loginAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-24 h-24 object-contain drop-shadow-xl" />`;
       }
       if (sideCont) {
         sideCont.className = 'w-11 h-11 shrink-0 flex items-center justify-center overflow-hidden rounded-xl';
-        sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-11 h-11 object-contain" />`;
+        sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-11 h-11 object-contain" />`;
       }
       const fav = document.getElementById('dynamicFavicon');
       const apl = document.getElementById('dynamicAppleIcon');
