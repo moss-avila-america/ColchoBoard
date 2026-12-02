@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.18.4 | Colchones América</title>
+  <title>ColchoBoard v3.15.5 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
-  <link id="dynamicFavicon" rel="icon" href="data:," />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="data:," />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_6.png" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="./ColchoBoard_icon_app_6.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -88,8 +88,10 @@
   <div id="loginScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-navy-950 via-navy-900 to-[#0E2439] flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
-        <div id="loginAppLogoContainer" class="w-24 h-24 mx-auto mb-3 rounded-2xl border border-dashed border-slate-700/80 bg-white/[0.03] flex items-center justify-center overflow-hidden"></div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.18.4</span></h1>
+        <div id="loginAppLogoContainer" class="w-24 h-24 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-2xl">
+          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_6.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-24 h-24 object-contain drop-shadow-xl" />
+        </div>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.15.5</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -144,9 +146,11 @@
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-[#0B1117] text-slate-300 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 border-r border-slate-800/80">
       <div>
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
-          <div id="sidebarAppLogoContainer" class="w-11 h-11 shrink-0 rounded-xl border border-dashed border-slate-700/80 bg-white/[0.03] flex items-center justify-center overflow-hidden"></div>
+          <div id="sidebarAppLogoContainer" class="w-11 h-11 shrink-0 flex items-center justify-center overflow-hidden rounded-xl">
+            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_6.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-11 h-11 object-contain" />
+          </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.18.4</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.15.5</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -668,7 +672,7 @@
                        class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-teal-700 uppercase" />
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-500">
-                Al subir el archivo maestro <strong>ColchoBoard</strong> con la pestaña <strong>LOGOS</strong>, los logotipos oficiales se actualizan automáticamente.
+                Los logotipos oficiales de cada marca están vinculados por nombre de archivo y también se actualizan desde la pestaña <strong>LOGOS</strong> del archivo maestro.
               </div>
             </div>
 
@@ -1001,8 +1005,8 @@
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div class="overflow-x-auto max-h-[560px]">
-              <table class="w-full text-left border-collapse text-xs tabular-nums">
+            <div class="overflow-x-auto max-h-[540px]">
+              <table class="w-full text-left border-collapse text-xs tabular-nums whitespace-nowrap">
                 <thead>
                   <tr class="bg-slate-50 text-slate-600 text-[10px] uppercase border-b border-slate-200 sticky top-0">
                     <th class="py-2.5 px-3">Fecha</th>
@@ -1021,7 +1025,7 @@
                 <tbody id="dateQueryTableBody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
-            <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+            <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
               <span id="dateQueryCountLabel">0 registros encontrados</span>
               <span>Mostrando registros más recientes (máx. 500 en vista previa; usa Exportar CSV para el total)</span>
             </div>
@@ -1031,51 +1035,49 @@
         <!-- ======================================================= -->
         <!-- MÓDULO 8: CARGAR EXCEL (.XLSX)                          -->
         <!-- ======================================================= -->
-        <section id="module-excel" class="module-section hidden space-y-4">
+        <section id="module-excel" class="module-section hidden space-y-5">
           <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 class="text-base font-black text-navy-900">Cargar Template Maestro ColchoBoard (.xlsx)</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Procesa las pestañas oficiales: <strong>DIRECTORIO DE TIENDAS</strong>, <strong>BD SELL IN</strong>, <strong>BD SELL OUT</strong>, <strong>SHARE</strong>, <strong>BASE AGENTES & CLIENTES</strong> y extrae automáticamente las imágenes de <strong>LOGOS</strong>.</p>
+                <h2 class="text-base font-black text-navy-900">Importación de Archivo Maestro Excel (.xlsx / .xls)</h2>
+                <p class="text-xs text-slate-500">Lee automáticamente <strong>BD SELL IN</strong>, <strong>BD SELL OUT</strong>, <strong>DIRECTORIO DE TIENDAS</strong>, <strong>BASE AGENTES & CLIENTES</strong>, <strong>SHARE</strong> y <strong>LOGOS</strong>.</p>
               </div>
               <button onclick="clearSavedDatabase()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
                 Limpiar Base Guardada
               </button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-4 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-              <span class="font-bold text-navy-900">Modo de carga:</span>
-              <label class="inline-flex items-center gap-2 cursor-pointer font-semibold">
-                <input type="radio" name="excelImportMode" value="replace" checked class="text-blue-600" />
-                <span>Reemplazar base actual (recomendado para archivo completo)</span>
+            <div class="flex flex-wrap items-center gap-4 text-xs">
+              <label class="flex items-center gap-2 font-bold text-navy-900 cursor-pointer">
+                <input type="radio" name="excelImportMode" value="replace" checked class="text-teal-600 focus:ring-teal-500" />
+                <span>Reemplazar base completa (recomendado para el archivo maestro)</span>
               </label>
-              <label class="inline-flex items-center gap-2 cursor-pointer font-semibold">
-                <input type="radio" name="excelImportMode" value="append" class="text-blue-600" />
-                <span>Anexar filas a lo ya cargado</span>
+              <label class="flex items-center gap-2 font-bold text-slate-600 cursor-pointer">
+                <input type="radio" name="excelImportMode" value="append" class="text-teal-600 focus:ring-teal-500" />
+                <span>Agregar / acumular registros nuevos</span>
               </label>
             </div>
 
-            <label class="block border-2 border-dashed border-blue-300 hover:border-blue-500 bg-blue-50/40 rounded-2xl p-8 text-center cursor-pointer transition">
-              <input type="file" id="mainExcelFileInput" accept=".xlsx,.xls,.csv" onchange="handleMainExcelFile(event)" class="hidden" />
-              <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-600 text-white flex items-center justify-center mb-3 shadow-md">
+            <label class="block border-2 border-dashed border-teal-400/70 hover:border-teal-500 bg-teal-50/30 rounded-2xl p-8 text-center cursor-pointer transition">
+              <input type="file" accept=".xlsx,.xls,.csv" onchange="handleMainExcelFile(event)" class="hidden" />
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-teal-600 text-white flex items-center justify-center mb-3 shadow-md">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
               </div>
               <p class="text-sm font-extrabold text-navy-900">Haz clic aquí para seleccionar tu archivo Excel (.xlsx)</p>
-              <p class="text-xs text-slate-500 mt-1">Actualiza ventas, catálogos, Share y logotipos oficiales de la pestaña LOGOS</p>
+              <p class="text-xs text-slate-500 mt-1">Template maestro ColchoBoard • Persistencia offline automática en el navegador</p>
             </label>
 
-            <div id="excelStatusPanel" class="hidden space-y-3">
-              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div id="excelStatusPanel" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p id="excelStatusHeadline" class="text-sm font-black text-emerald-950">Archivo procesado correctamente</p>
-                  <p id="excelStatusSummary" class="text-xs text-emerald-800 mt-0.5"></p>
+                  <p id="excelStatusHeadline" class="text-sm font-black text-navy-900">Archivo analizado</p>
+                  <p id="excelStatusSummary" class="text-xs text-slate-600"></p>
                 </div>
-                <button onclick="commitStagedExcel()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm transition">
+                <button onclick="commitStagedExcel()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
                   Aplicar y Actualizar Dashboard
                 </button>
               </div>
-
-              <div class="bg-slate-900 text-slate-200 rounded-xl p-4 text-[11px] font-mono space-y-1 max-h-56 overflow-y-auto" id="excelDiagOutput"></div>
+              <pre id="excelDiagOutput" class="bg-navy-950 text-teal-300 text-[11px] font-mono p-3.5 rounded-xl overflow-x-auto whitespace-pre-wrap"></pre>
             </div>
           </div>
         </section>
@@ -1084,23 +1086,26 @@
     </div>
   </div>
 
-  <div id="toastNotice" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border border-slate-700"></div>
+  <!-- Notificación Toast Flotante -->
+  <div id="toastNotice" class="hidden fixed bottom-5 right-5 z-50 bg-navy-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-slate-700"></div>
 
   <!-- ========================================================= -->
-  <!-- MOTOR JAVASCRIPT COMPLETO (v3.18.4)                       -->
+  <!-- LÓGICA DE APLICACIÓN (JAVASCRIPT)                         -->
   <!-- ========================================================= -->
   <script>
     const AUTHORIZED_USERS = [
-      { user: 'VENTAS1.MOSS',  pass: 'America.24$',   role: 'Ejecutivo',     cred: '3001', name: 'MOSSES AVILA',     canEdit: true,  canDownload: true },
-      { user: 'ADMIN1.MOSS',   pass: 'America.24$',   role: 'Administrador', cred: '9999', name: 'ADMINISTRADOR',    canEdit: true,  canDownload: true },
-      { user: 'GERENTE1.DANY', pass: 'America.2026$', role: 'Gerente',       cred: '3001', name: 'DANIEL OCHOA',     canEdit: true,  canDownload: true },
-      { user: 'DIREC1.TEMOC',  pass: 'America.2026$', role: 'Dirección',     cred: '3001', name: 'CUAUTEMOC GARCÍA', canEdit: false, canDownload: true },
-      { user: 'SUPER1.ISRAEL', pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'ISRAEL SOLANO',    canEdit: false, canDownload: false },
-      { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
+      { user: 'VENTAS1.MOSS',  pass: 'America.24$',   role: 'Direccion/Ejecutivo', cred: '3001', name: 'MOSSES AVILA',     canEdit: true,  canDownload: true  },
+      { user: 'ADMIN1.MOSS',   pass: 'America.24$',   role: 'Administrador',       cred: '9999', name: 'ADMINISTRADOR',    canEdit: true,  canDownload: true  },
+      { user: 'GERENTE1.DANY', pass: 'America.2026$', role: 'Gerente',             cred: '3001', name: 'DANIEL OCHOA',     canEdit: true,  canDownload: true  },
+      { user: 'DIREC1.TEMOC',  pass: 'America.2026$', role: 'Direccion/Ejecutivo', cred: '3001', name: 'CUAUTEMOC GARCÍA', canEdit: true,  canDownload: true  },
+      { user: 'SUPER1.ISRAEL', pass: 'America.2026$', role: 'Supervisor',          cred: '2001', name: 'ISRAEL SOLANO',    canEdit: false, canDownload: false },
+      { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',          cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v3184';
+    const SESSION_KEY = 'colchoboard_session_v3155';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
+    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_6.png';
+
     let currentUser = null;
     let activeModule = 'resumen';
     let allRecords = [];
@@ -1120,8 +1125,40 @@
     let pivotZoomLevel = 1;
     let lyDateManuallySet = false;
 
-    function updateDynamicPwaManifest(iconDataUrl) {
+    const DEFAULT_BRAND_LOGO_FILES = {
+      spring_air: 'LOGO_SPRING AIR.png',
+      america: 'LOGO_AMERICA.png',
+      sealy: 'LOGO_SEALY.png',
+      restonic: 'LOGO_RESTONIC.png',
+      therapedic: 'LOGO_THERAPEDIC.png',
+      milenium: 'LOGO_MILENIUM.png',
+      atlas: 'LOGO_ATLAS DEL DESCANSO.png',
+      brand_wendy_serta: 'LOGO_WENDY & SERTA.jpeg',
+      brand_carreiro: 'LOGO_CARREIRO.jpeg',
+      brand_suecia: 'LOGO_COLCHONES SUECIA.png',
+      brand_marcas_propias: 'LOGO_COLCHON GENERICO.jpg'
+    };
+
+    function getDefaultBrandLogoFile(brandId, brandName) {
+      if (DEFAULT_BRAND_LOGO_FILES[brandId]) return DEFAULT_BRAND_LOGO_FILES[brandId];
+      const n = normalizeText(brandName || brandId);
+      if (n.includes('spring')) return 'LOGO_SPRING AIR.png';
+      if (n.includes('america') || n.includes('américa')) return 'LOGO_AMERICA.png';
+      if (n.includes('sealy')) return 'LOGO_SEALY.png';
+      if (n.includes('restonic') || n.includes('regiomontana')) return 'LOGO_RESTONIC.png';
+      if (n.includes('therapedic') || n.includes('terapedic')) return 'LOGO_THERAPEDIC.png';
+      if (n.includes('milenium') || n.includes('millenium')) return 'LOGO_MILENIUM.png';
+      if (n.includes('atlas')) return 'LOGO_ATLAS DEL DESCANSO.png';
+      if (n.includes('wendy') || n.includes('serta')) return 'LOGO_WENDY & SERTA.jpeg';
+      if (n.includes('carreiro')) return 'LOGO_CARREIRO.jpeg';
+      if (n.includes('suecia')) return 'LOGO_COLCHONES SUECIA.png';
+      if (n.includes('marcas propias') || n.includes('otros') || n.includes('generico')) return 'LOGO_COLCHON GENERICO.jpg';
+      return '';
+    }
+
+    function updateDynamicPwaManifest(iconUrl) {
       try {
+        const resolvedIcon = iconUrl || new URL(DEFAULT_APP_ICON_FILE, window.location.href).href;
         const manifestObj = {
           name: 'ColchoBoard • Colchones América',
           short_name: 'ColchoBoard',
@@ -1130,10 +1167,10 @@
           display: 'standalone',
           background_color: '#0B1117',
           theme_color: '#0B1117',
-          icons: iconDataUrl ? [
-            { src: iconDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-          ] : []
+          icons: [
+            { src: resolvedIcon, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: resolvedIcon, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
         };
         const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
         const blobUrl = URL.createObjectURL(blob);
@@ -1150,32 +1187,21 @@
     function applyCustomAppIcon(dataUrl) {
       const loginCont = document.getElementById('loginAppLogoContainer');
       const sideCont = document.getElementById('sidebarAppLogoContainer');
+      const finalSrc = dataUrl || DEFAULT_APP_ICON_FILE;
 
-      if (dataUrl) {
-        if (loginCont) {
-          loginCont.className = 'w-24 h-24 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-2xl';
-          loginCont.innerHTML = `<img id="loginAppLogoImg" src="${dataUrl}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-24 h-24 object-contain drop-shadow-xl" />`;
-        }
-        if (sideCont) {
-          sideCont.className = 'w-11 h-11 shrink-0 flex items-center justify-center overflow-hidden rounded-xl';
-          sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${dataUrl}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-11 h-11 object-contain" />`;
-        }
-        const fav = document.getElementById('dynamicFavicon');
-        const apl = document.getElementById('dynamicAppleIcon');
-        if (fav) fav.href = dataUrl;
-        if (apl) apl.href = dataUrl;
-        updateDynamicPwaManifest(dataUrl);
-      } else {
-        if (loginCont) {
-          loginCont.className = 'w-24 h-24 mx-auto mb-3 rounded-2xl border border-dashed border-slate-700/80 bg-white/[0.03] flex items-center justify-center overflow-hidden';
-          loginCont.innerHTML = '';
-        }
-        if (sideCont) {
-          sideCont.className = 'w-11 h-11 shrink-0 rounded-xl border border-dashed border-slate-700/80 bg-white/[0.03] flex items-center justify-center overflow-hidden';
-          sideCont.innerHTML = '';
-        }
-        updateDynamicPwaManifest(null);
+      if (loginCont) {
+        loginCont.className = 'w-24 h-24 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-2xl';
+        loginCont.innerHTML = `<img id="loginAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-24 h-24 object-contain drop-shadow-xl" />`;
       }
+      if (sideCont) {
+        sideCont.className = 'w-11 h-11 shrink-0 flex items-center justify-center overflow-hidden rounded-xl';
+        sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-11 h-11 object-contain" />`;
+      }
+      const fav = document.getElementById('dynamicFavicon');
+      const apl = document.getElementById('dynamicAppleIcon');
+      if (fav) fav.href = finalSrc;
+      if (apl) apl.href = finalSrc;
+      updateDynamicPwaManifest(finalSrc);
     }
 
     const fmtMXN = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
@@ -1193,7 +1219,11 @@
       { id: 'restonic', name: 'RESTONIC', color: '#00A86B', textColorOnWhite: '#047857', darkText: false, defaultVal: 2639752, aliases: ['restonic', 'regiomontana', 'restonic / regiomontana'] },
       { id: 'therapedic', name: 'THERAPEDIC', color: '#7C3AED', textColorOnWhite: '#6D28D9', darkText: false, defaultVal: 1380539, aliases: ['therapedic', 'terapedic'] },
       { id: 'milenium', name: 'BLANCOS MILENIUM', color: '#06B6D4', textColorOnWhite: '#0E7490', darkText: false, defaultVal: 959099, aliases: ['blancos milenium', 'milenium', 'millenium'] },
-      { id: 'atlas', name: 'ATLAS DEL DESCANSO', color: '#EF4444', textColorOnWhite: '#DC2626', darkText: false, defaultVal: 328540, aliases: ['atlas del descanso', 'atlas'] }
+      { id: 'atlas', name: 'ATLAS DEL DESCANSO', color: '#EF4444', textColorOnWhite: '#DC2626', darkText: false, defaultVal: 328540, aliases: ['atlas del descanso', 'atlas'] },
+      { id: 'brand_wendy_serta', name: 'WENDY / SERTA', color: '#1E3A8A', textColorOnWhite: '#1E3A8A', darkText: false, defaultVal: 0, aliases: ['wendy', 'serta', 'wendy / serta', 'wendy & serta'] },
+      { id: 'brand_carreiro', name: 'CARREIRO', color: '#D97706', textColorOnWhite: '#B45309', darkText: false, defaultVal: 0, aliases: ['carreiro'] },
+      { id: 'brand_suecia', name: 'COLCHONES SUECIA', color: '#0369A1', textColorOnWhite: '#0369A1', darkText: false, defaultVal: 0, aliases: ['suecia', 'colchones suecia'] },
+      { id: 'brand_marcas_propias', name: 'MARCAS PROPIAS Y/O OTROS', color: '#475569', textColorOnWhite: '#334155', darkText: false, defaultVal: 0, aliases: ['marcas propias y/o otros', 'marcas propias', 'otros', 'colchon generico'] }
     ];
 
     // ---------------------------------------------------------
@@ -1415,7 +1445,7 @@
       populateFilterDropdowns();
       refreshShareSelectors();
       renderActiveModule();
-      showToast('Base de datos e imágenes limpiadas correctamente');
+      showToast('Base de datos limpiada correctamente');
     }
 
     // ---------------------------------------------------------
@@ -2917,6 +2947,10 @@
       if (normName.includes('therapedic') || normName.includes('terapedic')) return 'therapedic';
       if (normName.includes('milenium') || normName.includes('millenium')) return 'milenium';
       if (normName.includes('atlas')) return 'atlas';
+      if (normName.includes('wendy') || normName.includes('serta')) return 'brand_wendy_serta';
+      if (normName.includes('carreiro')) return 'brand_carreiro';
+      if (normName.includes('suecia')) return 'brand_suecia';
+      if (normName.includes('marcas propias') || normName.includes('otros') || normName.includes('generico')) return 'brand_marcas_propias';
       const extraMatch = getAllKnownShareBrands().find(b => b.aliases && b.aliases.some(al => normName.includes(al)));
       return extraMatch ? extraMatch.id : null;
     }
@@ -2948,7 +2982,6 @@
         const aoaLogos = XLSX.utils.sheet_to_json(wsLogos, { header: 1, defval: '' });
         const parser = new DOMParser();
 
-        // 1) Soporte para imágenes incrustadas en celda (Excel 365 Place in Cell / WPS DISPIMG -> xl/cellimages.xml)
         if (zip.files['xl/cellimages.xml']) {
           const ciXml = await zip.files['xl/cellimages.xml'].async('text');
           const ciRelsXml = await zip.files['xl/_rels/cellimages.xml.rels']?.async('text') || '';
@@ -2993,7 +3026,6 @@
           });
         }
 
-        // 2) Soporte para imágenes flotantes ancladas en dibujo (xl/drawings/drawing*.xml)
         const wbXml = await zip.files['xl/workbook.xml']?.async('text') || '';
         const wbRelsXml = await zip.files['xl/_rels/workbook.xml.rels']?.async('text') || '';
 
@@ -3093,7 +3125,6 @@
           });
         }
 
-        // 3) Respaldo ordenado si la hoja LOGOS lista los nombres en fila y las imágenes están en mediaFiles en el mismo orden
         const orderedNamesInSheet = [];
         for (let r = 0; r < aoaLogos.length; r++) {
           for (let c = 0; c < (aoaLogos[r] || []).length; c++) {
@@ -3239,9 +3270,9 @@
       });
 
       document.getElementById('shareRankingTableBody').innerHTML = computed.map(c => {
-        const customUrl = customBrandLogosMap[c.id] || '';
-        const logoHtml = customUrl
-          ? `<img src="${customUrl}" alt="${c.name}" class="max-h-11 max-w-[96px] w-auto h-auto object-contain"
+        const logoSrc = customBrandLogosMap[c.id] || getDefaultBrandLogoFile(c.id, c.name);
+        const logoHtml = logoSrc
+          ? `<img src="${logoSrc}" alt="${c.name}" class="max-h-11 max-w-[96px] w-auto h-auto object-contain"
                   onload="processLoadedBrandLogo(this)"
                   onerror="handleBrandLogoError(this)" />`
           : '';
@@ -3251,7 +3282,7 @@
             <td class="py-2.5 px-4">
               <div class="flex items-center gap-3">
                 <span class="w-4 h-4 rounded-sm shrink-0 shadow-2xs" style="background:${c.color}"></span>
-                <div class="w-24 h-11 rounded-lg border border-dashed border-slate-200/80 bg-slate-50/50 flex items-center justify-center shrink-0 overflow-hidden">
+                <div class="w-24 h-11 rounded-lg bg-white flex items-center justify-center shrink-0 overflow-hidden">
                   ${logoHtml}
                 </div>
                 <span class="font-black text-navy-900 text-xs sm:text-[13px] tracking-tight">${c.name}</span>
@@ -4695,28 +4726,13 @@
     }
 
     // ---------------------------------------------------------
-    // 13. ARRANQUE INICIAL (PURGA ÚNICA DE CACHÉ DE IMÁGENES ANTIGUAS)
+    // 13. ARRANQUE INICIAL
     // ---------------------------------------------------------
     window.addEventListener('DOMContentLoaded', async () => {
       allRecords = await loadRecordsFromDB();
       shareExcelReports = await loadShareReportsFromDB();
       masterCatalog = await loadMasterCatalogFromDB();
-
-      const LOGO_PURGE_FLAG = 'colchoboard_logos_purged_v3183';
-      if (!localStorage.getItem(LOGO_PURGE_FLAG)) {
-        customBrandLogosMap = {};
-        processedLogoDataCache.clear();
-        await saveCustomLogosToDB({});
-        try {
-          if ('caches' in window) {
-            const cKeys = await caches.keys();
-            await Promise.all(cKeys.map(k => caches.delete(k)));
-          }
-        } catch (e) {}
-        localStorage.setItem(LOGO_PURGE_FLAG, '1');
-      } else {
-        customBrandLogosMap = await loadCustomLogosFromDB();
-      }
+      customBrandLogosMap = await loadCustomLogosFromDB();
 
       if (customBrandLogosMap['__app_icon__']) {
         applyCustomAppIcon(customBrandLogosMap['__app_icon__']);
