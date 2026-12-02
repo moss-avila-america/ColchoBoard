@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.18.3 | Colchones América</title>
+  <title>ColchoBoard v3.18.4 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link id="dynamicFavicon" rel="icon" href="data:," />
@@ -89,7 +89,7 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div id="loginAppLogoContainer" class="w-24 h-24 mx-auto mb-3 rounded-2xl border border-dashed border-slate-700/80 bg-white/[0.03] flex items-center justify-center overflow-hidden"></div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.18.3</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.18.4</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -146,7 +146,7 @@
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
           <div id="sidebarAppLogoContainer" class="w-11 h-11 shrink-0 rounded-xl border border-dashed border-slate-700/80 bg-white/[0.03] flex items-center justify-center overflow-hidden"></div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.18.3</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.18.4</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -1087,7 +1087,7 @@
   <div id="toastNotice" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border border-slate-700"></div>
 
   <!-- ========================================================= -->
-  <!-- MOTOR JAVASCRIPT COMPLETO (v3.18.2)                       -->
+  <!-- MOTOR JAVASCRIPT COMPLETO (v3.18.4)                       -->
   <!-- ========================================================= -->
   <script>
     const AUTHORIZED_USERS = [
@@ -1099,7 +1099,7 @@
       { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v3182';
+    const SESSION_KEY = 'colchoboard_session_v3184';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
     let currentUser = null;
     let activeModule = 'resumen';
@@ -1120,23 +1120,51 @@
     let pivotZoomLevel = 1;
     let lyDateManuallySet = false;
 
+    function updateDynamicPwaManifest(iconDataUrl) {
+      try {
+        const manifestObj = {
+          name: 'ColchoBoard • Colchones América',
+          short_name: 'ColchoBoard',
+          description: 'Inteligencia Comercial Sell In, Sell Out y Share • Colchones América',
+          start_url: window.location.origin + window.location.pathname,
+          display: 'standalone',
+          background_color: '#0B1117',
+          theme_color: '#0B1117',
+          icons: iconDataUrl ? [
+            { src: iconDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ] : []
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const blobUrl = URL.createObjectURL(blob);
+        let linkEl = document.querySelector('link[rel="manifest"]');
+        if (!linkEl) {
+          linkEl = document.createElement('link');
+          linkEl.rel = 'manifest';
+          document.head.appendChild(linkEl);
+        }
+        linkEl.href = blobUrl;
+      } catch (e) {}
+    }
+
     function applyCustomAppIcon(dataUrl) {
       const loginCont = document.getElementById('loginAppLogoContainer');
       const sideCont = document.getElementById('sidebarAppLogoContainer');
 
       if (dataUrl) {
         if (loginCont) {
-          loginCont.className = 'w-24 h-24 mx-auto mb-3 flex items-center justify-center overflow-hidden';
-          loginCont.innerHTML = `<img id="loginAppLogoImg" src="${dataUrl}" alt="ColchoBoard" class="w-24 h-24 object-contain drop-shadow-xl" />`;
+          loginCont.className = 'w-24 h-24 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-2xl';
+          loginCont.innerHTML = `<img id="loginAppLogoImg" src="${dataUrl}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-24 h-24 object-contain drop-shadow-xl" />`;
         }
         if (sideCont) {
-          sideCont.className = 'w-11 h-11 shrink-0 flex items-center justify-center overflow-hidden';
-          sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${dataUrl}" alt="Logo" class="w-11 h-11 object-contain" />`;
+          sideCont.className = 'w-11 h-11 shrink-0 flex items-center justify-center overflow-hidden rounded-xl';
+          sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${dataUrl}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" class="w-11 h-11 object-contain" />`;
         }
         const fav = document.getElementById('dynamicFavicon');
         const apl = document.getElementById('dynamicAppleIcon');
         if (fav) fav.href = dataUrl;
         if (apl) apl.href = dataUrl;
+        updateDynamicPwaManifest(dataUrl);
       } else {
         if (loginCont) {
           loginCont.className = 'w-24 h-24 mx-auto mb-3 rounded-2xl border border-dashed border-slate-700/80 bg-white/[0.03] flex items-center justify-center overflow-hidden';
@@ -1146,6 +1174,7 @@
           sideCont.className = 'w-11 h-11 shrink-0 rounded-xl border border-dashed border-slate-700/80 bg-white/[0.03] flex items-center justify-center overflow-hidden';
           sideCont.innerHTML = '';
         }
+        updateDynamicPwaManifest(null);
       }
     }
 
@@ -2605,6 +2634,51 @@
       `).join('');
     }
 
+    function formatSpanishDateParts(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) {
+        return { short: '30 NOV 2026', long: '30 de noviembre de 2026' };
+      }
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const mShort = (MONTH_SHORT_ES[m] || 'NOV').toUpperCase();
+      const mLong = (MONTH_NAMES_ES[m] || 'noviembre').toLowerCase();
+      return {
+        short: `${String(d).padStart(2, '0')} ${mShort} ${y}`,
+        long: `${d} de ${mLong} de ${y}`
+      };
+    }
+
+    function syncSharePeriodLabels() {
+      const endIso = document.getElementById('shareEndDate')?.value || '2026-11-30';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(endIso)) {
+        const [y, m] = endIso.split('-').map(Number);
+        const inp = document.getElementById('sharePeriodLabel');
+        if (inp) inp.value = `${(MONTH_SHORT_ES[m] || 'NOV').toUpperCase()} ${y}`;
+      }
+      renderShareSlide();
+    }
+
+    function toggleShareEditorPanel() {
+      const panel = document.getElementById('shareEditorPanel');
+      if (panel) panel.classList.toggle('hidden');
+    }
+
+    function clearShareAmounts() {
+      getAllKnownShareBrands().forEach(b => {
+        const inp = document.getElementById(`shareInput_${b.id}`);
+        if (inp) inp.value = 0;
+      });
+      renderShareSlide();
+    }
+
+    function getCurrentShareEntries() {
+      const allBrands = getAllKnownShareBrands();
+      return allBrands.map(b => {
+        const inp = document.getElementById(`shareInput_${b.id}`);
+        const val = inp ? parseNum(inp.value) : (b.defaultVal || 0);
+        return { ...b, sales: val };
+      });
+    }
+
     function initShareModuleUI() {
       if (shareUiInitialized) return;
       shareUiInitialized = true;
@@ -2680,107 +2754,64 @@
           renderShareSlide();
           return;
         }
-        const sumBrands = {};
-        allBrands.forEach(b => sumBrands[b.id] = 0);
+        const sumMap = {};
         clientReports.forEach(rep => {
-          allBrands.forEach(b => {
-            sumBrands[b.id] += Number(rep.brands[b.id] || 0);
+          Object.entries(rep.brands || {}).forEach(([k, v]) => {
+            if (!isExcludedShareTotalBrand(k)) sumMap[k] = (sumMap[k] || 0) + Number(v || 0);
           });
         });
-        const sortedReps = [...clientReports].sort((a, b) => (a.endDate || '').localeCompare(b.endDate || ''));
-        const firstRep = sortedReps[0];
-        const lastRep = sortedReps[sortedReps.length - 1];
-
-        document.getElementById('shareStartDate').value = firstRep.startDate;
-        document.getElementById('shareEndDate').value = lastRep.endDate;
-        document.getElementById('sharePeriodLabel').value = `ACUMULADO ${yr} (${MONTH_SHORT_ES[firstRep.month].toUpperCase()}-${MONTH_SHORT_ES[lastRep.month].toUpperCase()})`;
         allBrands.forEach(b => {
           const inp = document.getElementById(`shareInput_${b.id}`);
-          if (inp) inp.value = Math.round(sumBrands[b.id] || 0);
+          if (inp) inp.value = Math.round(sumMap[b.id] || 0);
         });
+        const sortedEnd = [...clientReports].sort((a, b) => (b.endDate || '').localeCompare(a.endDate || ''));
+        if (sortedEnd[0]?.endDate) document.getElementById('shareEndDate').value = sortedEnd[0].endDate;
+        document.getElementById('shareStartDate').value = `${yr}-01-01`;
+        document.getElementById('sharePeriodLabel').value = `ACUMULADO ANUAL ${yr}`;
         renderShareSlide();
+        if (!silent) showToast(`Mostrando Acumulado Anual ${yr} de ${clientSel}`);
       } else {
-        const mNum = Number(mo);
-        const found = clientReports.find(r => r.month === mNum);
-        if (!found) {
+        const moNum = Number(mo);
+        const match = clientReports.find(r => r.month === moNum);
+        if (!match) {
           allBrands.forEach(b => {
             const inp = document.getElementById(`shareInput_${b.id}`);
             if (inp) inp.value = 0;
           });
-          document.getElementById('sharePeriodLabel').value = `${MONTH_SHORT_ES[mNum].toUpperCase()} ${yr}`;
-          if (!silent) showToast(`Sin datos de Share para ${clientSel} en ${MONTH_NAMES_ES[mNum]} ${yr}`);
+          const lastD = new Date(yr, moNum, 0).getDate();
+          document.getElementById('shareStartDate').value = `${yr}-${String(moNum).padStart(2, '0')}-01`;
+          document.getElementById('shareEndDate').value = `${yr}-${String(moNum).padStart(2, '0')}-${String(lastD).padStart(2, '0')}`;
+          document.getElementById('sharePeriodLabel').value = `${MONTH_SHORT_ES[moNum].toUpperCase()} ${yr}`;
           renderShareSlide();
           return;
         }
-        document.getElementById('shareStartDate').value = found.startDate;
-        document.getElementById('shareEndDate').value = found.endDate;
-        document.getElementById('sharePeriodLabel').value = found.periodLabel;
         allBrands.forEach(b => {
           const inp = document.getElementById(`shareInput_${b.id}`);
-          if (inp) inp.value = Math.round(Number(found.brands[b.id] || 0));
+          if (inp) inp.value = Math.round((match.brands && match.brands[b.id]) || 0);
         });
+        document.getElementById('shareStartDate').value = match.startDate;
+        document.getElementById('shareEndDate').value = match.endDate;
+        document.getElementById('sharePeriodLabel').value = match.periodLabel;
         renderShareSlide();
+        if (!silent) showToast(`Mostrando ${match.periodLabel} • ${clientSel}`);
       }
     }
 
-    function getCurrentShareEntries() {
-      return getAllKnownShareBrands().map(b => {
-        const inp = document.getElementById(`shareInput_${b.id}`);
-        const sales = inp ? Math.max(0, parseNum(inp.value)) : (b.defaultVal || 0);
-        return { ...b, sales };
-      });
-    }
-
-    function toggleShareEditorPanel() {
-      const panel = document.getElementById('shareEditorPanel');
-      const btn = document.getElementById('btnToggleShareEditor');
-      const isHidden = panel.classList.toggle('hidden');
-      btn.textContent = isHidden ? 'Captura Rápida' : 'Ocultar Captura';
-    }
-
-    function clearShareAmounts() {
-      getAllKnownShareBrands().forEach(b => {
-        const inp = document.getElementById(`shareInput_${b.id}`);
-        if (inp) inp.value = 0;
-      });
-      renderShareSlide();
-      showToast('Montos de Share reiniciados');
-    }
-
-    function formatSpanishDateParts(isoStr) {
-      const p = parseFlexibleDate(isoStr) || { year: 2026, month: 11, day: 30 };
-      return {
-        day: p.day,
-        monthShort: MONTH_SHORT_ES[p.month].toUpperCase(),
-        monthLong: MONTH_NAMES_ES[p.month].toLowerCase(),
-        year: p.year,
-        short: `${p.day} ${MONTH_SHORT_ES[p.month].toUpperCase()} ${p.year}`,
-        long: `${p.day} de ${MONTH_NAMES_ES[p.month].toLowerCase()} de ${p.year}`
-      };
-    }
-
-    function syncSharePeriodLabels() {
-      const sIso = document.getElementById('shareStartDate')?.value;
-      const eIso = document.getElementById('shareEndDate')?.value;
-      const s = parseFlexibleDate(sIso);
-      const e = parseFlexibleDate(eIso);
-      if (s && e) {
-        const lastDay = new Date(e.year, e.month, 0).getDate();
-        const isFullMonth = s.day === 1 && e.day >= lastDay && s.month === e.month;
-        document.getElementById('sharePeriodLabel').value = isFullMonth
-          ? `${MONTH_SHORT_ES[e.month].toUpperCase()} ${e.year}`
-          : `${s.day}-${e.day} ${MONTH_SHORT_ES[e.month].toUpperCase()} ${e.year}`;
-      }
-      renderShareSlide();
-    }
-
-    function processLoadedBrandLogo(imgEl) {
+    function processLoadedBrandLogo(imgEl, isAppIcon = false) {
       try {
         if (!imgEl || !imgEl.naturalWidth || imgEl.dataset.processed === '1') return;
-        const srcKey = imgEl.src;
+        const srcKey = `${isAppIcon ? 'app_' : 'brand_'}${imgEl.src.slice(0, 120)}_${imgEl.src.length}`;
         if (processedLogoDataCache.has(srcKey)) {
           imgEl.dataset.processed = '1';
           imgEl.src = processedLogoDataCache.get(srcKey);
+          if (isAppIcon) {
+            const cleanUrl = processedLogoDataCache.get(srcKey);
+            const fav = document.getElementById('dynamicFavicon');
+            const apl = document.getElementById('dynamicAppleIcon');
+            if (fav) fav.href = cleanUrl;
+            if (apl) apl.href = cleanUrl;
+            updateDynamicPwaManifest(cleanUrl);
+          }
           return;
         }
         const w = imgEl.naturalWidth;
@@ -2856,6 +2887,13 @@
           processedLogoDataCache.set(srcKey, cleanUrl);
           imgEl.dataset.processed = '1';
           imgEl.src = cleanUrl;
+          if (isAppIcon) {
+            const fav = document.getElementById('dynamicFavicon');
+            const apl = document.getElementById('dynamicAppleIcon');
+            if (fav) fav.href = cleanUrl;
+            if (apl) apl.href = cleanUrl;
+            updateDynamicPwaManifest(cleanUrl);
+          }
         }
       } catch (e) {}
     }
@@ -2869,7 +2907,7 @@
     function matchBrandKeyFromText(rawText) {
       const normName = normalizeText(rawText);
       if (!normName) return null;
-      if (normName.includes('colchoboard') || normName.includes('icono') || normName.includes('app') || normName.includes('pwa') || normName.includes('sistema')) {
+      if (normName.includes('colchoboard') || normName.includes('colcho board') || normName.includes('icono') || normName.includes('app') || normName.includes('pwa') || normName.includes('sistema')) {
         return '__app_icon__';
       }
       if (normName.includes('spring')) return 'spring_air';
@@ -2906,11 +2944,58 @@
         if (logosSheetIdx < 0) return { logos: resultLogos, logs };
 
         const logosSheetName = wb.SheetNames[logosSheetIdx];
-        const aoaLogos = XLSX.utils.sheet_to_json(wb.Sheets[logosSheetName], { header: 1, defval: '' });
+        const wsLogos = wb.Sheets[logosSheetName];
+        const aoaLogos = XLSX.utils.sheet_to_json(wsLogos, { header: 1, defval: '' });
+        const parser = new DOMParser();
 
+        // 1) Soporte para imágenes incrustadas en celda (Excel 365 Place in Cell / WPS DISPIMG -> xl/cellimages.xml)
+        if (zip.files['xl/cellimages.xml']) {
+          const ciXml = await zip.files['xl/cellimages.xml'].async('text');
+          const ciRelsXml = await zip.files['xl/_rels/cellimages.xml.rels']?.async('text') || '';
+          const ciDoc = parser.parseFromString(ciXml, 'application/xml');
+          const ciRelsDoc = ciRelsXml ? parser.parseFromString(ciRelsXml, 'application/xml') : null;
+          const ciRelMap = {};
+          if (ciRelsDoc) {
+            [...ciRelsDoc.getElementsByTagName('Relationship')].forEach(el => {
+              ciRelMap[el.getAttribute('Id')] = el.getAttribute('Target').replace(/^\/?xl\//, '').replace(/^\.\.\//, '');
+            });
+          }
+
+          const dispImgToDataUrl = {};
+          const cellImgNodes = [...ciDoc.getElementsByTagName('etc:cellImage'), ...ciDoc.getElementsByTagName('cellImage')];
+          cellImgNodes.forEach(node => {
+            const cNvPr = node.getElementsByTagName('xdr:cNvPr')[0] || node.getElementsByTagName('cNvPr')[0];
+            const blip = node.getElementsByTagName('a:blip')[0] || node.getElementsByTagName('blip')[0];
+            const imgName = cNvPr?.getAttribute('name') || '';
+            const rId = blip?.getAttribute('r:embed') || blip?.getAttribute('embed') || '';
+            const target = ciRelMap[rId];
+            if (imgName && target && mediaDataUrls[target]) {
+              dispImgToDataUrl[imgName] = mediaDataUrls[target];
+            }
+          });
+
+          Object.entries(wsLogos).forEach(([cellAddr, cellObj]) => {
+            if (cellAddr.startsWith('!')) return;
+            const formulaStr = String(cellObj?.f || cellObj?.v || '');
+            const m = formulaStr.match(/DISPIMG\s*\(\s*"([^"]+)"/i);
+            if (m && dispImgToDataUrl[m[1]]) {
+              const decoded = XLSX.utils.decode_cell(cellAddr);
+              const rowArr = aoaLogos[decoded.r] || [];
+              for (let c = 0; c < rowArr.length; c++) {
+                if (c === decoded.c) continue;
+                const bk = matchBrandKeyFromText(rowArr[c]);
+                if (bk) {
+                  resultLogos[bk] = dispImgToDataUrl[m[1]];
+                  break;
+                }
+              }
+            }
+          });
+        }
+
+        // 2) Soporte para imágenes flotantes ancladas en dibujo (xl/drawings/drawing*.xml)
         const wbXml = await zip.files['xl/workbook.xml']?.async('text') || '';
         const wbRelsXml = await zip.files['xl/_rels/workbook.xml.rels']?.async('text') || '';
-        const parser = new DOMParser();
 
         let sheetTarget = `worksheets/sheet${logosSheetIdx + 1}.xml`;
         if (wbXml && wbRelsXml) {
@@ -2933,7 +3018,7 @@
           const sRelsDoc = parser.parseFromString(sheetRelsXml, 'application/xml');
           const drawRel = [...sRelsDoc.getElementsByTagName('Relationship')].find(el => (el.getAttribute('Type') || '').includes('drawing'));
           if (drawRel) {
-            drawingTarget = drawRel.getAttribute('Target').replace(/^\.\.\//, '');
+            drawingTarget = drawRel.getAttribute('Target').replace(/^\/?xl\//, '').replace(/^\.\.\//, '');
           }
         }
 
@@ -2952,7 +3037,7 @@
           const relMap = {};
           if (drawRelsDoc) {
             [...drawRelsDoc.getElementsByTagName('Relationship')].forEach(el => {
-              relMap[el.getAttribute('Id')] = el.getAttribute('Target').replace(/^\.\.\//, '');
+              relMap[el.getAttribute('Id')] = el.getAttribute('Target').replace(/^\/?xl\//, '').replace(/^\.\.\//, '');
             });
           }
 
@@ -2965,25 +3050,38 @@
 
           anchors.forEach(anc => {
             const fromNode = anc.getElementsByTagName('xdr:from')[0] || anc.getElementsByTagName('from')[0];
-            const rowNode = fromNode?.getElementsByTagName('xdr:row')[0] || fromNode?.getElementsByTagName('row')[0];
+            const toNode = anc.getElementsByTagName('xdr:to')[0] || anc.getElementsByTagName('to')[0];
+            const rowFromNode = fromNode?.getElementsByTagName('xdr:row')[0] || fromNode?.getElementsByTagName('row')[0];
+            const rowToNode = toNode?.getElementsByTagName('xdr:row')[0] || toNode?.getElementsByTagName('row')[0];
             const colNode = fromNode?.getElementsByTagName('xdr:col')[0] || fromNode?.getElementsByTagName('col')[0];
             const blipNode = anc.getElementsByTagName('a:blip')[0] || anc.getElementsByTagName('blip')[0];
+            const cNvPr = anc.getElementsByTagName('xdr:cNvPr')[0] || anc.getElementsByTagName('cNvPr')[0];
 
-            const rowIdx = rowNode ? parseInt(rowNode.textContent, 10) : -1;
+            const rFrom = rowFromNode ? parseInt(rowFromNode.textContent, 10) : -1;
+            const rTo = rowToNode ? parseInt(rowToNode.textContent, 10) : rFrom;
+            const centerRow = rFrom >= 0 ? Math.round((rFrom + rTo) / 2) : -1;
             const colIdx = colNode ? parseInt(colNode.textContent, 10) : -1;
             const embedId = blipNode?.getAttribute('r:embed') || blipNode?.getAttribute('embed') || '';
             const mediaRel = relMap[embedId];
             const dataUrl = mediaRel ? mediaDataUrls[mediaRel] : '';
 
-            if (rowIdx >= 0 && dataUrl) {
-              const candidateRows = [aoaLogos[rowIdx] || [], aoaLogos[rowIdx - 1] || [], aoaLogos[rowIdx + 1] || []];
-              let brandKey = null;
-              for (const rArr of candidateRows) {
-                for (let c = 0; c < rArr.length; c++) {
-                  const bk = matchBrandKeyFromText(rArr[c]);
-                  if (bk) { brandKey = bk; break; }
+            if (dataUrl) {
+              let brandKey = matchBrandKeyFromText(cNvPr?.getAttribute('name') || '') || matchBrandKeyFromText(cNvPr?.getAttribute('descr') || '');
+              if (!brandKey && centerRow >= 0) {
+                const candidateRows = [
+                  aoaLogos[centerRow] || [],
+                  aoaLogos[rFrom] || [],
+                  aoaLogos[rTo] || [],
+                  aoaLogos[rFrom - 1] || [],
+                  aoaLogos[rTo + 1] || []
+                ];
+                for (const rArr of candidateRows) {
+                  for (let c = 0; c < rArr.length; c++) {
+                    const bk = matchBrandKeyFromText(rArr[c]);
+                    if (bk) { brandKey = bk; break; }
+                  }
+                  if (brandKey) break;
                 }
-                if (brandKey) break;
               }
               if (!brandKey && colIdx >= 0 && aoaLogos[0] && aoaLogos[0][colIdx]) {
                 brandKey = matchBrandKeyFromText(aoaLogos[0][colIdx]);
@@ -2995,11 +3093,32 @@
           });
         }
 
+        // 3) Respaldo ordenado si la hoja LOGOS lista los nombres en fila y las imágenes están en mediaFiles en el mismo orden
+        const orderedNamesInSheet = [];
+        for (let r = 0; r < aoaLogos.length; r++) {
+          for (let c = 0; c < (aoaLogos[r] || []).length; c++) {
+            const bk = matchBrandKeyFromText(aoaLogos[r][c]);
+            if (bk && !orderedNamesInSheet.includes(bk)) orderedNamesInSheet.push(bk);
+          }
+        }
+        if (Object.keys(resultLogos).length === 0 && orderedNamesInSheet.length > 0 && mediaFiles.length >= orderedNamesInSheet.length) {
+          const sortedMedia = [...mediaFiles].sort((a, b) => {
+            const na = parseInt(a.match(/\d+/)?.[0] || '0', 10);
+            const nb = parseInt(b.match(/\d+/)?.[0] || '0', 10);
+            return na - nb;
+          });
+          orderedNamesInSheet.forEach((bk, i) => {
+            const key = sortedMedia[i]?.replace(/^xl\//, '');
+            if (key && mediaDataUrls[key]) resultLogos[bk] = mediaDataUrls[key];
+          });
+        }
+
         const extractedKeys = Object.keys(resultLogos);
         if (extractedKeys.length > 0) {
-          logs.push(`• LOGOS [${logosSheetName}]: ${extractedKeys.length} logotipo(s) extraídos automáticamente (${extractedKeys.join(', ')})`);
+          const prettyLabels = extractedKeys.map(k => k === '__app_icon__' ? 'ColchoBoard (App/PWA)' : k.toUpperCase());
+          logs.push(`• LOGOS [${logosSheetName}]: ${extractedKeys.length} logotipo(s) extraídos automáticamente → ${prettyLabels.join(', ')}`);
         } else {
-          logs.push(`• LOGOS [${logosSheetName}]: Pestaña detectada (${mediaFiles.length} imágenes en archivo).`);
+          logs.push(`• LOGOS [${logosSheetName}]: Pestaña detectada (${mediaFiles.length} imágenes).`);
         }
       } catch (err) {
         console.warn('Error extrayendo logos embebidos del Excel:', err);
@@ -4575,8 +4694,6 @@
       deferredInstallPrompt = null;
     }
 
-    // ---------------------------------------------------------
-    // 13. ARRANQUE INICIAL
     // ---------------------------------------------------------
     // 13. ARRANQUE INICIAL (PURGA ÚNICA DE CACHÉ DE IMÁGENES ANTIGUAS)
     // ---------------------------------------------------------
