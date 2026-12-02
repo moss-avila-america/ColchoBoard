@@ -1,20 +1,9 @@
-const CACHE_NAME = 'colchoboard-v42';
+const CACHE_NAME = 'colchoboard-v43';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './ColchoBoard_icon_app_8.png',
-  './LOGO_AMERICA.png',
-  './LOGO_ATLAS DEL DESCANSO.png',
-  './LOGO_CARREIRO.jpeg',
-  './LOGO_COLCHON GENERICO.jpg',
-  './LOGO_COLCHONES SUECIA.png',
-  './LOGO_MILENIUM.png',
-  './LOGO_RESTONIC.png',
-  './LOGO_SEALY.png',
-  './LOGO_SPRING AIR.png',
-  './LOGO_THERAPEDIC.png',
-  './LOGO_WENDY & SERTA.jpeg'
+  './ColchoBoard_icon_app_8.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -33,10 +22,11 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        if (response && response.status === 200 && event.request.method === 'GET') {
+        if (response && response.status === 200 && response.type === 'basic') {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
         }

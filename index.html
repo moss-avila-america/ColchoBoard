@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.20.1 | Colchones América</title>
+  <title>ColchoBoard v3.20.2 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png" />
@@ -91,7 +91,7 @@
         <div id="loginAppLogoContainer" class="w-24 h-24 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-2xl">
           <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-24 h-24 object-contain drop-shadow-xl" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.20.1</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.20.2</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -150,7 +150,7 @@
             <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-11 h-11 object-contain" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.20.1</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.20.2</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -1099,7 +1099,7 @@
       { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v3201';
+    const SESSION_KEY = 'colchoboard_session_v3202';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
     const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png';
     const APP_ICON_FALLBACKS = [
@@ -1169,34 +1169,6 @@
       return '';
     }
 
-    function updateDynamicPwaManifest(iconUrl) {
-      try {
-        const resolvedIcon = iconUrl || new URL(DEFAULT_APP_ICON_FILE, window.location.href).href;
-        const manifestObj = {
-          name: 'ColchoBoard • Colchones América',
-          short_name: 'ColchoBoard',
-          description: 'Inteligencia Comercial Sell In, Sell Out y Share • Colchones América',
-          start_url: window.location.origin + window.location.pathname,
-          display: 'standalone',
-          background_color: '#0B1117',
-          theme_color: '#0B1117',
-          icons: [
-            { src: resolvedIcon, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: resolvedIcon, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const blobUrl = URL.createObjectURL(blob);
-        let linkEl = document.querySelector('link[rel="manifest"]');
-        if (!linkEl) {
-          linkEl = document.createElement('link');
-          linkEl.rel = 'manifest';
-          document.head.appendChild(linkEl);
-        }
-        linkEl.href = blobUrl;
-      } catch (e) {}
-    }
-
     function applyCustomAppIcon(dataUrl) {
       const loginCont = document.getElementById('loginAppLogoContainer');
       const sideCont = document.getElementById('sidebarAppLogoContainer');
@@ -1210,11 +1182,6 @@
         sideCont.className = 'w-11 h-11 shrink-0 flex items-center justify-center overflow-hidden rounded-xl';
         sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-11 h-11 object-contain" />`;
       }
-      const fav = document.getElementById('dynamicFavicon');
-      const apl = document.getElementById('dynamicAppleIcon');
-      if (fav) fav.href = finalSrc;
-      if (apl) apl.href = finalSrc;
-      updateDynamicPwaManifest(finalSrc);
     }
 
     const fmtMXN = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
@@ -2847,23 +2814,17 @@
         if (processedLogoDataCache.has(srcKey)) {
           imgEl.dataset.processed = '1';
           imgEl.src = processedLogoDataCache.get(srcKey);
-          if (isAppIcon) {
-            const cleanUrl = processedLogoDataCache.get(srcKey);
-            const fav = document.getElementById('dynamicFavicon');
-            const apl = document.getElementById('dynamicAppleIcon');
-            if (fav) fav.href = cleanUrl;
-            if (apl) apl.href = cleanUrl;
-            updateDynamicPwaManifest(cleanUrl);
-          }
           return;
         }
-        const w = imgEl.naturalWidth;
-        const h = imgEl.naturalHeight;
+        const maxDim = 420;
+        const scale = Math.min(1, maxDim / Math.max(imgEl.naturalWidth, imgEl.naturalHeight));
+        const w = Math.max(1, Math.round(imgEl.naturalWidth * scale));
+        const h = Math.max(1, Math.round(imgEl.naturalHeight * scale));
         const canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        ctx.drawImage(imgEl, 0, 0);
+        ctx.drawImage(imgEl, 0, 0, w, h);
 
         const imgData = ctx.getImageData(0, 0, w, h);
         const data = imgData.data;
@@ -2930,13 +2891,6 @@
           processedLogoDataCache.set(srcKey, cleanUrl);
           imgEl.dataset.processed = '1';
           imgEl.src = cleanUrl;
-          if (isAppIcon) {
-            const fav = document.getElementById('dynamicFavicon');
-            const apl = document.getElementById('dynamicAppleIcon');
-            if (fav) fav.href = cleanUrl;
-            if (apl) apl.href = cleanUrl;
-            updateDynamicPwaManifest(cleanUrl);
-          }
         }
       } catch (e) {}
     }
