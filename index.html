@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.20.3 | Colchones América</title>
+  <title>ColchoBoard v3.20.4 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png" />
@@ -91,7 +91,7 @@
         <div id="loginAppLogoContainer" class="w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10">
           <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.20.3</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.20.4</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -150,7 +150,7 @@
             <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.20.3</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.20.4</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -775,9 +775,12 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-base font-black text-navy-900">Tabla Dinámica Interactiva (Estilo Excel Pivot)</h2>
-                <p class="text-xs text-slate-500">Combina filas, columnas y métricas en tiempo real con desplazamiento horizontal y control de zoom</p>
+                <p class="text-xs text-slate-500">Cruza libremente filas y columnas con las mismas dimensiones, filtra por Año, Mes y Tipo (Colchón, Box, etc.)</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="swapPivotAxes()" title="Intercambiar Filas y Columnas" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-extrabold transition">
+                  ⇄ Invertir Ejes
+                </button>
                 <div class="flex items-center gap-1 bg-slate-100 rounded-xl p-1 border border-slate-200">
                   <span class="text-[10px] font-bold text-slate-500 px-1.5">Zoom:</span>
                   <button type="button" onclick="setPivotZoom(0.8)" class="pivot-zoom-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white" data-zoom="0.8">80%</button>
@@ -790,6 +793,45 @@
               </div>
             </div>
 
+            <!-- Filtros directos de Año, Mes y Tipo de Producto para la Matriz -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-teal-700 mb-1">Año en Matriz</label>
+                <select id="pivotYearFilter" onchange="renderPivotModule()" class="w-full bg-teal-50/50 border border-teal-200/80 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900">
+                  <option value="GLOBAL">Seguir filtro superior</option>
+                  <option value="ALL">Todos los años (Comparativo)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-teal-700 mb-1">Mes en Matriz</label>
+                <select id="pivotMonthFilter" onchange="renderPivotModule()" class="w-full bg-teal-50/50 border border-teal-200/80 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900">
+                  <option value="GLOBAL">Seguir filtro superior</option>
+                  <option value="ALL">Todos los meses (Ene - Dic)</option>
+                  <option value="1">Enero</option>
+                  <option value="2">Febrero</option>
+                  <option value="3">Marzo</option>
+                  <option value="4">Abril</option>
+                  <option value="5">Mayo</option>
+                  <option value="6">Junio</option>
+                  <option value="7">Julio</option>
+                  <option value="8">Agosto</option>
+                  <option value="9">Septiembre</option>
+                  <option value="10">Octubre</option>
+                  <option value="11">Noviembre</option>
+                  <option value="12">Diciembre</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-teal-700 mb-1">Tipo de Producto (Colchón, Box, etc.)</label>
+                <select id="pivotTypeFilter" onchange="renderPivotModule()" class="w-full bg-teal-50/50 border border-teal-200/80 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900">
+                  <option value="ALL">Todos los tipos (Colchón, Box, Blancos...)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Selectores Simétricos de Filas y Columnas -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
               <div>
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Filas (Agrupar por)</label>
@@ -800,9 +842,10 @@
                   <option value="zone">Zona</option>
                   <option value="storeLabel">Sucursal / Tienda</option>
                   <option value="category">Categoría</option>
-                  <option value="productType">Tipo de Producto</option>
-                  <option value="monthName">Mes</option>
-                  <option value="size">Medida</option>
+                  <option value="productType">Tipo de Producto (Colchón, Box...)</option>
+                  <option value="size">Tamaño / Medida (IND - KS)</option>
+                  <option value="monthName">Mes (Ene - Dic)</option>
+                  <option value="year">Año</option>
                 </select>
               </div>
 
@@ -810,11 +853,15 @@
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Columnas (Cruzar contra)</label>
                 <select id="pivotColDim" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900">
                   <option value="monthName" selected>Mes (Ene - Dic)</option>
+                  <option value="model">Modelo</option>
+                  <option value="agent">Agente / Vendedor</option>
                   <option value="client">Cliente / Cadena</option>
                   <option value="zone">Zona</option>
-                  <option value="year">Año</option>
+                  <option value="storeLabel">Sucursal / Tienda</option>
                   <option value="category">Categoría</option>
-                  <option value="size">Medida</option>
+                  <option value="productType">Tipo de Producto (Colchón, Box...)</option>
+                  <option value="size">Tamaño / Medida (IND - KS)</option>
+                  <option value="year">Año</option>
                   <option value="NONE">Sin columnas (Solo Total)</option>
                 </select>
               </div>
@@ -1868,6 +1915,24 @@
         selDt.innerHTML = `<option value="ALL">Todos los tipos</option>` + productTypes.map(t => `<option value="${t}">${t}</option>`).join('');
         if (productTypes.includes(prevDt)) selDt.value = prevDt;
       }
+
+      const selPy = document.getElementById('pivotYearFilter');
+      if (selPy) {
+        const prevPy = selPy.value;
+        selPy.innerHTML = `
+          <option value="GLOBAL">Seguir filtro superior (${selY.value})</option>
+          <option value="ALL">Todos los años (Comparativo)</option>
+          ${yList.map(y => `<option value="${y}">Año ${y}</option>`).join('')}
+        `;
+        if ([...selPy.options].some(o => o.value === prevPy)) selPy.value = prevPy;
+      }
+
+      const selPt = document.getElementById('pivotTypeFilter');
+      if (selPt) {
+        const prevPt = selPt.value;
+        selPt.innerHTML = `<option value="ALL">Todos los tipos (Colchón, Box, Blancos...)</option>` + productTypes.map(t => `<option value="${t}">${t}</option>`).join('');
+        if (productTypes.includes(prevPt)) selPt.value = prevPt;
+      }
     }
 
     function getGlobalFilters() {
@@ -2046,10 +2111,20 @@
       const outMxn = outCurr.reduce((s, r) => s + r.amount, 0);
       const outPcs = outCurr.reduce((s, r) => s + r.units, 0);
 
-      document.getElementById('kpiSellInMxn').textContent = fmtMXN.format(inMxn);
-      document.getElementById('kpiSellInPcs').textContent = fmtInt.format(inPcs);
-      document.getElementById('kpiSellOutMxn').textContent = fmtMXN.format(outMxn);
-      document.getElementById('kpiSellOutPcs').textContent = fmtInt.format(outPcs);
+      const elInMxn = document.getElementById('kpiSellInMxn');
+      const elInPcs = document.getElementById('kpiSellInPcs');
+      const elOutMxn = document.getElementById('kpiSellOutMxn');
+      const elOutPcs = document.getElementById('kpiSellOutPcs');
+
+      elInMxn.textContent = fmtMXN.format(inMxn);
+      elInMxn.className = `text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums ${inMxn < 0 ? 'text-rose-200' : 'text-white'}`;
+      elInPcs.textContent = fmtInt.format(inPcs);
+      elInPcs.className = `text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums ${inPcs < 0 ? 'text-rose-200' : 'text-white'}`;
+
+      elOutMxn.textContent = fmtMXN.format(outMxn);
+      elOutMxn.className = `text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums ${outMxn < 0 ? 'text-rose-400' : 'text-white'}`;
+      elOutPcs.textContent = fmtInt.format(outPcs);
+      elOutPcs.className = `text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums ${outPcs < 0 ? 'text-rose-400' : 'text-white'}`;
 
       const mTag = f.month === 'ALL' ? '' : ` ${MONTH_SHORT_ES[Number(f.month)].toUpperCase()}`;
       document.getElementById('lblSellInCompPeriod').textContent = `${prevYr}${mTag} vs ${currYr}${mTag}`;
@@ -2225,17 +2300,23 @@
       document.getElementById('valOutCurrYr').textContent = fmtMXN.format(yOutC_A);
       document.getElementById('pcsOutCurrYr').textContent = `${fmtInt.format(yOutC_U)} pzas`;
 
+      const formatSignedMetricPair = (gMxn, gPcs) => {
+        const cMxn = gMxn < 0 ? 'text-rose-600' : 'text-emerald-600';
+        const cPcs = gPcs < 0 ? 'text-rose-600' : 'text-emerald-600';
+        return `<span class="${cMxn}">${gMxn >= 0 ? '+' : ''}${gMxn}% MXN</span> <span class="text-slate-400">·</span> <span class="${cPcs}">${gPcs >= 0 ? '+' : ''}${gPcs}% PCS</span>`;
+      };
+
       const gInA = yInP_A > 0 ? Math.round(((yInC_A - yInP_A) / yInP_A) * 100) : 0;
       const gInU = yInP_U > 0 ? Math.round(((yInC_U - yInP_U) / yInP_U) * 100) : 0;
       const elGIn = document.getElementById('yoySellInGrowth');
-      elGIn.textContent = `${gInA >= 0 ? '+' : ''}${gInA}% MXN · ${gInU >= 0 ? '+' : ''}${gInU}% PCS`;
-      elGIn.className = gInA >= 0 ? 'text-emerald-600' : 'text-rose-600';
+      elGIn.className = 'font-extrabold';
+      elGIn.innerHTML = formatSignedMetricPair(gInA, gInU);
 
       const gOutA = yOutP_A > 0 ? Math.round(((yOutC_A - yOutP_A) / yOutP_A) * 100) : 0;
       const gOutU = yOutP_U > 0 ? Math.round(((yOutC_U - yOutP_U) / yOutP_U) * 100) : 0;
       const elGOut = document.getElementById('yoySellOutGrowth');
-      elGOut.textContent = `${gOutA >= 0 ? '+' : ''}${gOutA}% MXN · ${gOutU >= 0 ? '+' : ''}${gOutU}% PCS`;
-      elGOut.className = gOutA >= 0 ? 'text-emerald-600' : 'text-rose-600';
+      elGOut.className = 'font-extrabold';
+      elGOut.innerHTML = formatSignedMetricPair(gOutA, gOutU);
 
       const zMap = new Map();
       outCurr.forEach(r => {
@@ -2403,10 +2484,10 @@
           <td class="py-3 px-4">TOTAL GENERAL</td>
           <td class="py-3 px-3 text-right">${fmtInt.format(totPP)}</td>
           <td class="py-3 px-3 text-right">${fmtInt.format(totCP)}</td>
-          <td class="py-3 px-3 text-right text-teal-300">${totGP}%</td>
+          <td class="py-3 px-3 text-right ${totGP < 0 ? 'text-rose-400' : 'text-teal-300'}">${totGP}%</td>
           <td class="py-3 px-3 text-right">${fmtMXN.format(totPA)}</td>
           <td class="py-3 px-3 text-right">${fmtMXN.format(totCA)}</td>
-          <td class="py-3 px-4 text-right text-teal-300">${totGA}%</td>
+          <td class="py-3 px-4 text-right ${totGA < 0 ? 'text-rose-400' : 'text-teal-300'}">${totGA}%</td>
         </tr>
       `;
     }
@@ -3563,6 +3644,51 @@
     // ---------------------------------------------------------
     let lastPivotExportMatrix = [];
 
+    const PIVOT_DIM_LABELS = {
+      model: 'MODELO',
+      agent: 'AGENTE / VENDEDOR',
+      client: 'CLIENTE / CADENA',
+      zone: 'ZONA',
+      storeLabel: 'SUCURSAL / TIENDA',
+      category: 'CATEGORÍA',
+      productType: 'TIPO DE PRODUCTO',
+      size: 'TAMAÑO / MEDIDA',
+      monthName: 'MES',
+      year: 'AÑO'
+    };
+
+    const SIZE_SORT_ORDER = ['IND', 'IND.', 'INDIVIDUAL', 'MAT', 'MAT.', 'MATRIMONIAL', 'QS', 'Q.S.', 'QUEEN', 'KS', 'K.S.', 'KING'];
+
+    function sortPivotKeys(keys, dim) {
+      if (dim === 'monthName') {
+        return [...keys].sort((a, b) => MONTH_NAMES_ES.indexOf(a) - MONTH_NAMES_ES.indexOf(b));
+      }
+      if (dim === 'year') {
+        return [...keys].sort((a, b) => Number(a) - Number(b));
+      }
+      if (dim === 'size') {
+        return [...keys].sort((a, b) => {
+          const ia = SIZE_SORT_ORDER.indexOf(a.toUpperCase());
+          const ib = SIZE_SORT_ORDER.indexOf(b.toUpperCase());
+          if (ia >= 0 && ib >= 0) return ia - ib;
+          if (ia >= 0) return -1;
+          if (ib >= 0) return 1;
+          return a.localeCompare(b);
+        });
+      }
+      return [...keys].sort((a, b) => a.localeCompare(b));
+    }
+
+    function swapPivotAxes() {
+      const rSel = document.getElementById('pivotRowDim');
+      const cSel = document.getElementById('pivotColDim');
+      if (!rSel || !cSel || cSel.value === 'NONE') return;
+      const tmp = rSel.value;
+      rSel.value = cSel.value;
+      cSel.value = tmp;
+      renderPivotModule();
+    }
+
     function setPivotZoom(z) {
       pivotZoomLevel = z;
       document.querySelectorAll('.pivot-zoom-btn').forEach(btn => {
@@ -3581,29 +3707,36 @@
       const colDim = document.getElementById('pivotColDim').value;
       const flow = document.getElementById('pivotFlowFilter').value;
       const metric = document.getElementById('pivotMetric').value;
+      const pYear = document.getElementById('pivotYearFilter')?.value || 'GLOBAL';
+      const pMonth = document.getElementById('pivotMonthFilter')?.value || 'GLOBAL';
+      const pType = document.getElementById('pivotTypeFilter')?.value || 'ALL';
       const catalogAgents = masterCatalog.agentByClient || {};
 
-      const records = getFilteredRecords().filter(r => r.channel === flow).map(r => ({
-        ...r,
-        agent: r.agent || catalogAgents[r.client] || 'SIN AGENTE',
-        storeLabel: r.storeId ? `${r.storeId} · ${r.storeName || 'Sucursal ' + r.storeId}` : (r.zone || 'Corporativo')
-      }));
+      const overrides = {};
+      if (pYear !== 'GLOBAL') overrides.year = pYear;
+      if (pMonth !== 'GLOBAL') overrides.month = pMonth;
+
+      const records = getFilteredRecords(overrides)
+        .filter(r => r.channel === flow)
+        .filter(r => pType === 'ALL' || (r.productType || 'COLCHÓN') === pType)
+        .map(r => ({
+          ...r,
+          monthName: MONTH_NAMES_ES[Number(r.month)] || 'Sin Mes',
+          productType: r.productType || 'COLCHÓN',
+          size: String(r.size || 'MAT').toUpperCase(),
+          agent: r.agent || catalogAgents[r.client] || 'SIN AGENTE',
+          storeLabel: r.storeId ? `${r.storeId} · ${r.storeName || 'Sucursal ' + r.storeId}` : (r.zone || 'Corporativo')
+        }));
 
       if (records.length === 0) {
         document.getElementById('pivotDimensionsBadge').textContent = '0 filas × 0 columnas';
-        document.getElementById('pivotTableContainer').innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Sin datos para los filtros seleccionados</div>`;
+        document.getElementById('pivotTableContainer').innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Sin datos para los filtros seleccionados (prueba seleccionar "Todos los meses" o "Todos los años")</div>`;
         lastPivotExportMatrix = [];
         return;
       }
 
-      const rowKeys = [...new Set(records.map(r => String(r[rowDim] || 'N/A')))];
-      let colKeys = colDim === 'NONE' ? ['TOTAL'] : [...new Set(records.map(r => String(r[colDim] || 'N/A')))];
-
-      if (colDim === 'monthName') {
-        colKeys.sort((a, b) => MONTH_NAMES_ES.indexOf(a) - MONTH_NAMES_ES.indexOf(b));
-      } else if (colDim !== 'NONE') {
-        colKeys.sort();
-      }
+      let rowKeys = [...new Set(records.map(r => String(r[rowDim] || 'N/A')))];
+      let colKeys = colDim === 'NONE' ? ['TOTAL'] : sortPivotKeys([...new Set(records.map(r => String(r[colDim] || 'N/A')))], colDim);
 
       const matrix = {};
       const colTotals = {};
@@ -3625,13 +3758,19 @@
         grandTotal += val;
       });
 
-      rowKeys.sort((a, b) => matrix[b]._total - matrix[a]._total);
+      if (rowDim === 'monthName' || rowDim === 'year' || rowDim === 'size') {
+        rowKeys = sortPivotKeys(rowKeys, rowDim);
+      } else {
+        rowKeys.sort((a, b) => matrix[b]._total - matrix[a]._total);
+      }
+
       const fmtVal = (v) => v === 0 ? '—' : (metric === 'amount' ? fmtMXN.format(v) : fmtInt.format(v));
+      const rowHeaderTitle = PIVOT_DIM_LABELS[rowDim] || rowDim.toUpperCase();
 
       document.getElementById('pivotDimensionsBadge').textContent = `${rowKeys.length} fila(s) × ${colDim === 'NONE' ? 1 : colKeys.length} columna(s)`;
 
       lastPivotExportMatrix = [
-        [rowDim.toUpperCase(), ...(colDim === 'NONE' ? [] : colKeys), 'TOTAL GENERAL'],
+        [rowHeaderTitle, ...(colDim === 'NONE' ? [] : colKeys), 'TOTAL GENERAL'],
         ...rowKeys.map(rk => [rk, ...(colDim === 'NONE' ? [] : colKeys.map(ck => Math.round(matrix[rk][ck]))), Math.round(matrix[rk]._total)]),
         ['TOTAL GENERAL', ...(colDim === 'NONE' ? [] : colKeys.map(ck => Math.round(colTotals[ck]))), Math.round(grandTotal)]
       ];
@@ -3640,7 +3779,7 @@
         <table id="pivotInnerTable" style="zoom:${pivotZoomLevel}" class="min-w-full w-max text-xs border-collapse tabular-nums whitespace-nowrap">
           <thead>
             <tr class="bg-[#0B1933] text-white font-extrabold uppercase text-[10px]">
-              <th class="py-3 px-4 text-left sticky left-0 bg-[#0B1933] z-10 border-r border-slate-700">${rowDim.toUpperCase()}</th>
+              <th class="py-3 px-4 text-left sticky left-0 bg-[#0B1933] z-10 border-r border-slate-700">${rowHeaderTitle}</th>
               ${colDim === 'NONE' ? '' : colKeys.map(ck => `<th class="py-3 px-3 text-right">${ck}</th>`).join('')}
               <th class="py-3 px-4 text-right bg-[#007D84] sticky right-0 z-10">Total General</th>
             </tr>
@@ -3649,14 +3788,17 @@
             ${rowKeys.map(rk => `
               <tr class="hover:bg-slate-50">
                 <td class="py-2.5 px-4 font-extrabold text-navy-900 sticky left-0 bg-white border-r border-slate-100">${rk}</td>
-                ${colDim === 'NONE' ? '' : colKeys.map(ck => `<td class="py-2.5 px-3 text-right text-slate-600">${fmtVal(matrix[rk][ck])}</td>`).join('')}
-                <td class="py-2.5 px-4 text-right font-black text-navy-900 bg-slate-50 sticky right-0 border-l border-slate-200">${fmtVal(matrix[rk]._total)}</td>
+                ${colDim === 'NONE' ? '' : colKeys.map(ck => {
+                  const cellVal = matrix[rk][ck];
+                  return `<td class="py-2.5 px-3 text-right ${cellVal < 0 ? 'text-rose-600 font-bold' : 'text-slate-600'}">${fmtVal(cellVal)}</td>`;
+                }).join('')}
+                <td class="py-2.5 px-4 text-right font-black ${matrix[rk]._total < 0 ? 'text-rose-600' : 'text-navy-900'} bg-slate-50 sticky right-0 border-l border-slate-200">${fmtVal(matrix[rk]._total)}</td>
               </tr>
             `).join('')}
             <tr class="bg-slate-900 text-white font-black">
               <td class="py-3 px-4 sticky left-0 bg-slate-900 border-r border-slate-700">TOTAL GENERAL</td>
-              ${colDim === 'NONE' ? '' : colKeys.map(ck => `<td class="py-3 px-3 text-right">${fmtVal(colTotals[ck])}</td>`).join('')}
-              <td class="py-3 px-4 text-right text-teal-300 bg-slate-900 sticky right-0 border-l border-slate-700">${fmtVal(grandTotal)}</td>
+              ${colDim === 'NONE' ? '' : colKeys.map(ck => `<td class="py-3 px-3 text-right ${colTotals[ck] < 0 ? 'text-rose-400' : ''}">${fmtVal(colTotals[ck])}</td>`).join('')}
+              <td class="py-3 px-4 text-right ${grandTotal < 0 ? 'text-rose-400' : 'text-teal-300'} bg-slate-900 sticky right-0 border-l border-slate-700">${fmtVal(grandTotal)}</td>
             </tr>
           </tbody>
         </table>
