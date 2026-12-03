@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.21.0 | Colchones América</title>
+  <title>ColchoBoard v3.21.2 | Colchones América</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png" />
@@ -91,7 +91,7 @@
         <div id="loginAppLogoContainer" class="w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10">
           <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.21.0</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.21.2</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -150,7 +150,7 @@
             <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.21.0</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.21.2</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -880,6 +880,7 @@
                 <select id="pivotFlowFilter" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900">
                   <option value="SELL_OUT" selected>Sell Out (Desplazamiento POS)</option>
                   <option value="SELL_IN">Sell In (Facturación América)</option>
+                  <option value="BOTH">Sell In & Sell Out (Ambos)</option>
                 </select>
               </div>
 
@@ -888,15 +889,16 @@
                 <select id="pivotMetric" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900">
                   <option value="amount" selected>Importe Neto ($ MXN)</option>
                   <option value="units">Volumen (Piezas)</option>
+                  <option value="BOTH">Importe ($) & Piezas (Ambos)</option>
                 </select>
               </div>
             </div>
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+            <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
               <span id="pivotDimensionsBadge" class="font-bold text-navy-900">0 filas × 0 columnas</span>
-              <span>Desliza horizontalmente para ver todas las columnas →</span>
+              <span id="pivotLegendHint" class="font-medium">Desliza horizontalmente para ver todas las columnas →</span>
             </div>
             <div id="pivotTableContainer" class="pivot-scroll-area max-h-[620px] w-full"></div>
           </div>
@@ -2641,15 +2643,24 @@
 
         return `
           <div class="rounded-2xl border border-slate-200 overflow-x-auto shadow-2xs">
-            <table class="w-full text-[10.5px] xl:text-[11px] border-collapse tabular-nums whitespace-nowrap">
+            <table class="w-full min-w-[1180px] table-fixed text-[10px] xl:text-[10.5px] border-collapse tabular-nums whitespace-nowrap">
+              <colgroup>
+                <col class="w-[116px]" />
+                <col /><col /><col /><col /><col /><col />
+                <col /><col /><col /><col /><col /><col />
+                <col class="w-[74px]" />
+                <col class="w-[74px]" />
+                <col class="w-[84px]" />
+                <col class="w-[92px]" />
+              </colgroup>
               <thead>
                 <tr class="bg-[#006B68] text-white font-extrabold uppercase tracking-tight">
-                  <th class="py-2 px-2.5 text-left sticky left-0 z-10 bg-[#006B68] border-r border-teal-700 min-w-[118px]">${sec.title}</th>
-                  ${MONTH_SHORT_ES.slice(1).map(m => `<th class="py-2 px-1.5 text-right">${m.toUpperCase()}</th>`).join('')}
-                  <th class="py-2 px-2 text-right bg-slate-700 border-l border-slate-600">1H</th>
-                  <th class="py-2 px-2 text-right bg-slate-700">2H</th>
-                  <th class="py-2 px-2 text-right bg-[#0284C7]">TOTAL</th>
-                  <th class="py-2 px-2.5 text-right bg-[#0B1933]">ACUMULADO</th>
+                  <th class="py-2 px-2.5 text-left sticky left-0 z-10 bg-[#006B68] border-r border-teal-700 overflow-hidden text-ellipsis">${sec.title}</th>
+                  ${MONTH_SHORT_ES.slice(1).map(m => `<th class="py-2 px-1 text-right">${m.toUpperCase()}</th>`).join('')}
+                  <th class="py-2 px-1.5 text-right bg-slate-700 border-l border-slate-600">1H</th>
+                  <th class="py-2 px-1.5 text-right bg-slate-700">2H</th>
+                  <th class="py-2 px-1.5 text-right bg-[#0284C7]">TOTAL</th>
+                  <th class="py-2 px-2 text-right bg-[#0B1933]">ACUMULADO</th>
                 </tr>
               </thead>
               <tbody>
@@ -2657,10 +2668,10 @@
                 <tr class="bg-white font-extrabold border-b border-slate-200">
                   <td class="py-1.5 px-2.5 text-slate-600 sticky left-0 z-10 bg-white border-r border-slate-200/80">DIF</td>
                   ${difCells}
-                  <td class="py-1.5 px-2 text-right bg-[#0B1933] ${pctColor(c1H, p1H)} border-l border-slate-700">${fmtPct(c1H, p1H)}</td>
-                  <td class="py-1.5 px-2 text-right bg-[#0B1933] ${pctColor(c2H, p2H)}">${fmtPct(c2H, p2H)}</td>
-                  <td class="py-1.5 px-2 text-right bg-[#0B1933] ${pctColor(cTot, pTot)}">${fmtPct(cTot, pTot)}</td>
-                  <td class="py-1.5 px-2.5 text-right bg-sky-200 font-black ${pAc > 0 && cAc >= pAc ? 'text-emerald-800' : 'text-rose-700'}">${fmtPct(cAc, pAc)}</td>
+                  <td class="py-1.5 px-1.5 text-right bg-[#0B1933] ${pctColor(c1H, p1H)} border-l border-slate-700">${fmtPct(c1H, p1H)}</td>
+                  <td class="py-1.5 px-1.5 text-right bg-[#0B1933] ${pctColor(c2H, p2H)}">${fmtPct(c2H, p2H)}</td>
+                  <td class="py-1.5 px-1.5 text-right bg-[#0B1933] ${pctColor(cTot, pTot)}">${fmtPct(cTot, pTot)}</td>
+                  <td class="py-1.5 px-2 text-right bg-sky-200 font-black ${pAc > 0 && cAc >= pAc ? 'text-emerald-800' : 'text-rose-700'}">${fmtPct(cAc, pAc)}</td>
                 </tr>
                 ${ticketRowHtml}
               </tbody>
@@ -3718,8 +3729,8 @@
     function renderPivotModule() {
       const rowDim = document.getElementById('pivotRowDim').value;
       const colDim = document.getElementById('pivotColDim').value;
-      const flow = document.getElementById('pivotFlowFilter').value;
-      const metric = document.getElementById('pivotMetric').value;
+      const flow = document.getElementById('pivotFlowFilter').value; // 'SELL_OUT' | 'SELL_IN' | 'BOTH'
+      const metric = document.getElementById('pivotMetric').value;   // 'amount' | 'units' | 'BOTH'
       const pYear = document.getElementById('pivotYearFilter')?.value || 'GLOBAL';
       const pMonth = document.getElementById('pivotMonthFilter')?.value || 'GLOBAL';
       const pType = document.getElementById('pivotTypeFilter')?.value || 'ALL';
@@ -3730,7 +3741,7 @@
       if (pMonth !== 'GLOBAL') overrides.month = pMonth;
 
       const records = getFilteredRecords(overrides)
-        .filter(r => r.channel === flow)
+        .filter(r => flow === 'BOTH' ? (r.channel === 'SELL_IN' || r.channel === 'SELL_OUT') : r.channel === flow)
         .filter(r => pType === 'ALL' || (r.productType || 'COLCHÓN') === pType)
         .map(r => ({
           ...r,
@@ -3740,6 +3751,15 @@
           agent: r.agent || catalogAgents[r.client] || 'SIN AGENTE',
           storeLabel: r.storeId ? `${r.storeId} · ${r.storeName || 'Sucursal ' + r.storeId}` : (r.zone || 'Corporativo')
         }));
+
+      const hintEl = document.getElementById('pivotLegendHint');
+      if (hintEl) {
+        if (flow === 'BOTH') {
+          hintEl.innerHTML = `<span class="inline-flex items-center gap-2"><span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 font-bold text-[10px]">IN = Sell In</span><span class="px-1.5 py-0.5 rounded bg-sky-50 text-navy-900 font-bold text-[10px]">OUT = Sell Out</span></span>`;
+        } else {
+          hintEl.textContent = 'Desliza horizontalmente para ver todas las columnas →';
+        }
+      }
 
       if (records.length === 0) {
         document.getElementById('pivotDimensionsBadge').textContent = '0 filas × 0 columnas';
@@ -3751,82 +3771,202 @@
       let rowKeys = [...new Set(records.map(r => String(r[rowDim] || 'N/A')))];
       let colKeys = colDim === 'NONE' ? ['TOTAL'] : sortPivotKeys([...new Set(records.map(r => String(r[colDim] || 'N/A')))], colDim);
 
+      const makeBucket = () => ({ inA: 0, inU: 0, outA: 0, outU: 0 });
       const matrix = {};
       const colTotals = {};
-      colKeys.forEach(ck => colTotals[ck] = 0);
-      let grandTotal = 0;
+      colKeys.forEach(ck => { colTotals[ck] = makeBucket(); });
+      const grandTotal = makeBucket();
 
       rowKeys.forEach(rk => {
-        matrix[rk] = { _total: 0 };
-        colKeys.forEach(ck => matrix[rk][ck] = 0);
+        matrix[rk] = { _total: makeBucket() };
+        colKeys.forEach(ck => { matrix[rk][ck] = makeBucket(); });
       });
 
       records.forEach(r => {
         const rk = String(r[rowDim] || 'N/A');
         const ck = colDim === 'NONE' ? 'TOTAL' : String(r[colDim] || 'N/A');
-        const val = metric === 'amount' ? r.amount : r.units;
-        matrix[rk][ck] += val;
-        matrix[rk]._total += val;
-        colTotals[ck] += val;
-        grandTotal += val;
+        const isIn = r.channel === 'SELL_IN';
+        const addTo = (b) => {
+          if (isIn) { b.inA += r.amount; b.inU += r.units; }
+          else { b.outA += r.amount; b.outU += r.units; }
+        };
+        addTo(matrix[rk][ck]);
+        addTo(matrix[rk]._total);
+        addTo(colTotals[ck]);
+        addTo(grandTotal);
       });
+
+      const getSortScore = (b) => {
+        if (flow === 'SELL_IN') return metric === 'units' ? b.inU : b.inA;
+        if (flow === 'SELL_OUT') return metric === 'units' ? b.outU : b.outA;
+        return metric === 'units' ? (b.inU + b.outU) : (b.inA + b.outA);
+      };
 
       if (rowDim === 'monthName' || rowDim === 'year' || rowDim === 'size') {
         rowKeys = sortPivotKeys(rowKeys, rowDim);
       } else {
-        rowKeys.sort((a, b) => matrix[b]._total - matrix[a]._total);
+        rowKeys.sort((a, b) => getSortScore(matrix[b]._total) - getSortScore(matrix[a]._total));
       }
 
-      const fmtVal = (v) => v === 0 ? '—' : (metric === 'amount' ? fmtMXN.format(v) : fmtInt.format(v));
       const rowHeaderTitle = PIVOT_DIM_LABELS[rowDim] || rowDim.toUpperCase();
-      const activeColCount = colDim === 'NONE' ? 1 : colKeys.length;
+      const isBothFlow = flow === 'BOTH';
+      const isBothMetric = metric === 'BOTH';
+      const activeColCount = (colDim === 'NONE' ? 1 : colKeys.length) * (isBothFlow ? 2 : 1);
 
-      // Densidad y márgenes dinámicos según cantidad de columnas y longitud de textos
       const maxRowLen = rowKeys.reduce((m, k) => Math.max(m, k.length), rowHeaderTitle.length);
       const maxColLen = colDim === 'NONE' ? 8 : colKeys.reduce((m, k) => Math.max(m, formatPivotColHeader(k, colDim).length), 4);
-      const isDenseCols = activeColCount >= 9;
-      const isMediumCols = activeColCount >= 5 && activeColCount < 9;
+      const isDenseCols = activeColCount >= 8;
+      const isMediumCols = activeColCount >= 4 && activeColCount < 8;
 
-      const fontSizeCls = isDenseCols ? 'text-[11px]' : 'text-xs';
-      const cellPadCls = isDenseCols ? 'py-2 px-2' : (isMediumCols ? 'py-2 px-2.5' : 'py-2.5 px-3.5');
-      const rowColWidthCls = maxRowLen > 28 ? 'min-w-[190px] max-w-[260px]' : (maxRowLen > 16 ? 'min-w-[145px] max-w-[210px]' : 'min-w-[115px] max-w-[165px]');
-      const dataColWidthCls = maxColLen > 20 ? 'min-w-[125px] max-w-[175px]' : (maxColLen > 10 ? 'min-w-[96px] max-w-[140px]' : 'min-w-[78px]');
+      const fontSizeCls = isDenseCols ? 'text-[10.5px] sm:text-[11px]' : 'text-[11px] sm:text-xs';
+      const cellPadCls = isBothMetric
+        ? (isDenseCols ? 'py-1.5 px-1.5' : 'py-1.5 px-2.5')
+        : (isDenseCols ? 'py-2 px-2' : (isMediumCols ? 'py-2 px-2.5' : 'py-2.5 px-3'));
+
+      const rowColWidthCls = maxRowLen > 26
+        ? 'min-w-[130px] sm:min-w-[185px] max-w-[165px] sm:max-w-[250px]'
+        : (maxRowLen > 14 ? 'min-w-[110px] sm:min-w-[145px] max-w-[145px] sm:max-w-[200px]' : 'min-w-[96px] sm:min-w-[115px] max-w-[130px] sm:max-w-[165px]');
+      const dataColWidthCls = isBothFlow
+        ? 'min-w-[74px] sm:min-w-[84px]'
+        : (maxColLen > 18 ? 'min-w-[115px] max-w-[165px]' : (maxColLen > 10 ? 'min-w-[90px] max-w-[130px]' : 'min-w-[74px]'));
 
       document.getElementById('pivotDimensionsBadge').textContent = `${rowKeys.length} fila(s) × ${activeColCount} columna(s)`;
 
+      const fmtMoney = (v) => v === 0 ? '—' : fmtMXN.format(v);
+      const fmtPcs = (v) => v === 0 ? '—' : fmtInt.format(v);
+
+      const renderCellContent = (amt, pcs, isTotalCell = false, isDarkRow = false) => {
+        if (metric === 'amount') {
+          const negCls = amt < 0 ? (isDarkRow ? 'text-rose-400' : 'text-rose-600 font-bold') : '';
+          return `<span class="${negCls}">${fmtMoney(amt)}</span>`;
+        }
+        if (metric === 'units') {
+          const negCls = pcs < 0 ? (isDarkRow ? 'text-rose-400' : 'text-rose-600 font-bold') : '';
+          return `<span class="${negCls}">${fmtPcs(pcs)}</span>`;
+        }
+        // BOTH metrics: Importe arriba, Piezas debajo de forma compacta y armónica
+        if (amt === 0 && pcs === 0) return '—';
+        const subCls = isDarkRow ? 'text-slate-300' : (isTotalCell ? 'text-slate-600' : 'text-slate-400');
+        const amtCls = amt < 0 ? (isDarkRow ? 'text-rose-400' : 'text-rose-600') : '';
+        return `<div class="leading-tight">
+          <div class="font-bold ${amtCls}">${fmtMoney(amt)}</div>
+          <div class="text-[9.5px] font-semibold ${subCls}">${fmtPcs(pcs)} pzas</div>
+        </div>`;
+      };
+
+      // Construir matriz CSV de exportación
+      const csvHeaders = [rowHeaderTitle];
+      const targetColsForCsv = colDim === 'NONE' ? [] : colKeys;
+      targetColsForCsv.forEach(ck => {
+        if (isBothFlow && isBothMetric) csvHeaders.push(`${ck} Sell In ($)`, `${ck} Sell In (Pzas)`, `${ck} Sell Out ($)`, `${ck} Sell Out (Pzas)`);
+        else if (isBothFlow) csvHeaders.push(`${ck} Sell In`, `${ck} Sell Out`);
+        else if (isBothMetric) csvHeaders.push(`${ck} ($)`, `${ck} (Pzas)`);
+        else csvHeaders.push(ck);
+      });
+      if (isBothFlow && isBothMetric) csvHeaders.push('TOTAL Sell In ($)', 'TOTAL Sell In (Pzas)', 'TOTAL Sell Out ($)', 'TOTAL Sell Out (Pzas)');
+      else if (isBothFlow) csvHeaders.push('TOTAL Sell In', 'TOTAL Sell Out');
+      else if (isBothMetric) csvHeaders.push('TOTAL ($)', 'TOTAL (Pzas)');
+      else csvHeaders.push('TOTAL GENERAL');
+
+      const pushBucketCsv = (arr, b) => {
+        if (isBothFlow && isBothMetric) arr.push(Math.round(b.inA), Math.round(b.inU), Math.round(b.outA), Math.round(b.outU));
+        else if (isBothFlow) arr.push(Math.round(metric === 'units' ? b.inU : b.inA), Math.round(metric === 'units' ? b.outU : b.outA));
+        else if (isBothMetric) {
+          const a = flow === 'SELL_IN' ? b.inA : b.outA;
+          const u = flow === 'SELL_IN' ? b.inU : b.outU;
+          arr.push(Math.round(a), Math.round(u));
+        } else {
+          const v = flow === 'SELL_IN' ? (metric === 'units' ? b.inU : b.inA) : (metric === 'units' ? b.outU : b.outA);
+          arr.push(Math.round(v));
+        }
+      };
+
       lastPivotExportMatrix = [
-        [rowHeaderTitle, ...(colDim === 'NONE' ? [] : colKeys), 'TOTAL GENERAL'],
-        ...rowKeys.map(rk => [rk, ...(colDim === 'NONE' ? [] : colKeys.map(ck => Math.round(matrix[rk][ck]))), Math.round(matrix[rk]._total)]),
-        ['TOTAL GENERAL', ...(colDim === 'NONE' ? [] : colKeys.map(ck => Math.round(colTotals[ck]))), Math.round(grandTotal)]
+        csvHeaders,
+        ...rowKeys.map(rk => {
+          const rArr = [rk];
+          targetColsForCsv.forEach(ck => pushBucketCsv(rArr, matrix[rk][ck]));
+          pushBucketCsv(rArr, matrix[rk]._total);
+          return rArr;
+        }),
+        (() => {
+          const tArr = ['TOTAL GENERAL'];
+          targetColsForCsv.forEach(ck => pushBucketCsv(tArr, colTotals[ck]));
+          pushBucketCsv(tArr, grandTotal);
+          return tArr;
+        })()
       ];
+
+      // Encabezados HTML (simple o doble nivel si Flujo = Ambos)
+      let theadHtml = '';
+      if (!isBothFlow) {
+        theadHtml = `
+          <tr class="bg-[#0B1933] text-white font-extrabold uppercase text-[10px] leading-tight">
+            <th class="${cellPadCls} ${rowColWidthCls} text-left sticky left-0 top-0 bg-[#0B1933] z-20 border-r border-slate-700">${rowHeaderTitle}</th>
+            ${colDim === 'NONE' ? '' : colKeys.map(ck => {
+              const disp = formatPivotColHeader(ck, colDim);
+              return `<th title="${ck}" class="${cellPadCls} ${dataColWidthCls} text-right sticky top-0 bg-[#0B1933] z-10 whitespace-normal break-words">${disp}</th>`;
+            }).join('')}
+            <th class="${cellPadCls} min-w-[92px] text-right bg-[#007D84] sm:sticky sm:right-0 top-0 z-20 whitespace-nowrap">Total General</th>
+          </tr>
+        `;
+      } else {
+        theadHtml = `
+          <tr class="bg-[#0B1933] text-white font-extrabold uppercase text-[10px] leading-tight">
+            <th rowspan="2" class="${cellPadCls} ${rowColWidthCls} text-left sticky left-0 top-0 bg-[#0B1933] z-30 border-r border-slate-700">${rowHeaderTitle}</th>
+            ${colDim === 'NONE' ? '' : colKeys.map(ck => {
+              const disp = formatPivotColHeader(ck, colDim);
+              return `<th colspan="2" title="${ck}" class="py-1.5 px-2 text-center sticky top-0 bg-[#0B1933] z-10 border-l border-slate-700/80 whitespace-normal break-words">${disp}</th>`;
+            }).join('')}
+            <th colspan="2" class="py-1.5 px-2 text-center bg-[#00666C] sm:sticky sm:right-0 top-0 z-20 border-l border-teal-500/40 whitespace-nowrap">Total General</th>
+          </tr>
+          <tr class="bg-[#122240] text-white font-bold uppercase text-[9px] tracking-wider">
+            ${colDim === 'NONE' ? '' : colKeys.map(() => `
+              <th class="py-1 px-1.5 ${dataColWidthCls} text-right text-teal-300 border-l border-slate-700/70">Sell In</th>
+              <th class="py-1 px-1.5 ${dataColWidthCls} text-right text-sky-300">Sell Out</th>
+            `).join('')}
+            <th class="py-1 px-2 min-w-[78px] text-right bg-[#007D84] text-teal-100 border-l border-teal-500/40">Sell In</th>
+            <th class="py-1 px-2 min-w-[78px] text-right bg-[#007D84] text-white">Sell Out</th>
+          </tr>
+        `;
+      }
+
+      const renderBucketCells = (b, isTotal = false, isDark = false) => {
+        if (!isBothFlow) {
+          const amt = flow === 'SELL_IN' ? b.inA : b.outA;
+          const pcs = flow === 'SELL_IN' ? b.inU : b.outU;
+          const baseCls = isTotal
+            ? `min-w-[92px] font-black ${isDark ? 'text-teal-300 bg-slate-900 sm:sticky sm:right-0 bottom-0 z-20 border-l border-slate-700' : 'text-navy-900 bg-slate-50 sm:sticky sm:right-0 z-10 border-l border-slate-200'}`
+            : `${dataColWidthCls} ${isDark ? 'sticky bottom-0 bg-slate-900 z-10' : 'text-slate-600'}`;
+          return `<td class="${cellPadCls} ${baseCls} text-right whitespace-nowrap">${renderCellContent(amt, pcs, isTotal, isDark)}</td>`;
+        }
+        const inCls = isTotal
+          ? `min-w-[78px] font-extrabold border-l ${isDark ? 'border-slate-700 bg-slate-900 text-teal-300' : 'border-slate-200 bg-teal-50/40 text-teal-800'}`
+          : `${dataColWidthCls} border-l ${isDark ? 'border-slate-800 bg-slate-900 text-teal-200' : 'border-slate-100 text-teal-700'}`;
+        const outCls = isTotal
+          ? `min-w-[78px] font-black ${isDark ? 'bg-slate-900 text-white' : 'bg-slate-50 text-navy-900'}`
+          : `${dataColWidthCls} ${isDark ? 'bg-slate-900 text-white' : 'text-slate-700'}`;
+        return `
+          <td class="${cellPadCls} ${inCls} text-right whitespace-nowrap">${renderCellContent(b.inA, b.inU, isTotal, isDark)}</td>
+          <td class="${cellPadCls} ${outCls} text-right whitespace-nowrap">${renderCellContent(b.outA, b.outU, isTotal, isDark)}</td>
+        `;
+      };
 
       document.getElementById('pivotTableContainer').innerHTML = `
         <table id="pivotInnerTable" style="zoom:${pivotZoomLevel}" class="min-w-full w-max ${fontSizeCls} border-collapse tabular-nums">
-          <thead>
-            <tr class="bg-[#0B1933] text-white font-extrabold uppercase text-[10px] leading-tight">
-              <th class="${cellPadCls} ${rowColWidthCls} text-left sticky left-0 top-0 bg-[#0B1933] z-20 border-r border-slate-700">${rowHeaderTitle}</th>
-              ${colDim === 'NONE' ? '' : colKeys.map(ck => {
-                const disp = formatPivotColHeader(ck, colDim);
-                return `<th title="${ck}" class="${cellPadCls} ${dataColWidthCls} text-right sticky top-0 bg-[#0B1933] z-10 whitespace-normal break-words">${disp}</th>`;
-              }).join('')}
-              <th class="${cellPadCls} min-w-[96px] text-right bg-[#007D84] sticky right-0 top-0 z-20 whitespace-nowrap">Total General</th>
-            </tr>
-          </thead>
+          <thead>${theadHtml}</thead>
           <tbody class="divide-y divide-slate-100">
             ${rowKeys.map(rk => `
               <tr class="hover:bg-slate-50">
                 <td title="${rk}" class="${cellPadCls} ${rowColWidthCls} font-extrabold text-navy-900 sticky left-0 bg-white z-10 border-r border-slate-100 leading-snug">${rk}</td>
-                ${colDim === 'NONE' ? '' : colKeys.map(ck => {
-                  const cellVal = matrix[rk][ck];
-                  return `<td class="${cellPadCls} ${dataColWidthCls} text-right whitespace-nowrap ${cellVal < 0 ? 'text-rose-600 font-bold' : 'text-slate-600'}">${fmtVal(cellVal)}</td>`;
-                }).join('')}
-                <td class="${cellPadCls} min-w-[96px] text-right font-black whitespace-nowrap ${matrix[rk]._total < 0 ? 'text-rose-600' : 'text-navy-900'} bg-slate-50 sticky right-0 z-10 border-l border-slate-200">${fmtVal(matrix[rk]._total)}</td>
+                ${colDim === 'NONE' ? '' : colKeys.map(ck => renderBucketCells(matrix[rk][ck], false, false)).join('')}
+                ${renderBucketCells(matrix[rk]._total, true, false)}
               </tr>
             `).join('')}
             <tr class="bg-slate-900 text-white font-black">
               <td class="${cellPadCls} ${rowColWidthCls} sticky left-0 bottom-0 bg-slate-900 z-20 border-r border-slate-700">TOTAL GENERAL</td>
-              ${colDim === 'NONE' ? '' : colKeys.map(ck => `<td class="${cellPadCls} ${dataColWidthCls} text-right whitespace-nowrap sticky bottom-0 bg-slate-900 z-10 ${colTotals[ck] < 0 ? 'text-rose-400' : ''}">${fmtVal(colTotals[ck])}</td>`).join('')}
-              <td class="${cellPadCls} min-w-[96px] text-right whitespace-nowrap ${grandTotal < 0 ? 'text-rose-400' : 'text-teal-300'} bg-slate-900 sticky right-0 bottom-0 z-20 border-l border-slate-700">${fmtVal(grandTotal)}</td>
+              ${colDim === 'NONE' ? '' : colKeys.map(ck => renderBucketCells(colTotals[ck], false, true)).join('')}
+              ${renderBucketCells(grandTotal, true, true)}
             </tr>
           </tbody>
         </table>
