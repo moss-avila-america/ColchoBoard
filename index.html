@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.23.1 | Colchones América</title>
+  <title>ColchoBoard v3.23.2 | Colchones América</title>
 
-  <link rel="manifest" href="./manifest.json?v=3231" />
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3231" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3231" />
+  <link rel="manifest" href="./manifest.json?v=3232" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3232" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3232" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -89,9 +89,9 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div id="loginAppLogoContainer" class="w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10">
-          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3231" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3232" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.23.1</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.23.2</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -171,10 +171,10 @@
       <div>
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
           <div id="sidebarAppLogoContainer" class="w-10 h-10 shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-[#0B1117] ring-1 ring-white/10">
-            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3231" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3232" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.23.1</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.23.2</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -254,47 +254,70 @@
     <!-- Contenido Principal -->
     <div id="mainWrapper" class="flex-1 flex flex-col min-w-0">
       <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-        <div class="px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+        <div class="px-3 sm:px-5 lg:px-8 py-2.5 sm:py-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <button onclick="toggleSidebar(true)" class="no-snapshot lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <div class="flex items-center gap-2 min-w-0">
+              <button onclick="toggleSidebar(true)" class="no-snapshot lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
               </button>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h1 id="headerTitle" class="text-base sm:text-lg font-black text-navy-900 tracking-tight">Dashboard Ejecutivo</h1>
-                  <span id="headerPeriodBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">Año 2026</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <h1 id="headerTitle" class="text-sm sm:text-base lg:text-lg font-black text-navy-900 tracking-tight truncate">Dashboard Ejecutivo</h1>
+                  <span id="headerPeriodBadge" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">Año 2026</span>
                 </div>
-                <p id="headerSubtitle" class="text-[11px] text-slate-500">Consulta Real Sell In y Sell Out • MXN</p>
+                <p id="headerSubtitle" class="text-[10px] sm:text-[11px] text-slate-500 truncate">Consulta Real Sell In y Sell Out • MXN</p>
               </div>
             </div>
 
-            <div class="no-snapshot flex items-center gap-2">
-              <button id="btnInstallPwaHeader" onclick="triggerPwaInstall()" class="sm:hidden px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 text-xs font-extrabold transition">
+            <!-- Barra de Herramientas Estilo Navegador Adaptativo (iPad / Móvil / Desktop) -->
+            <div class="no-snapshot flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button id="btnInstallPwaHeader" onclick="triggerPwaInstall()" class="sm:hidden px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 text-[11px] font-extrabold transition whitespace-nowrap">
                 + App
               </button>
-              <button id="headerExcelBtn" onclick="switchModule('excel')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
-                <span>Cargar Excel</span>
+
+              <!-- Selector Global de Zoom -->
+              <div class="inline-flex items-center gap-1 bg-slate-100 rounded-xl px-2 py-1 border border-slate-200 shrink-0" title="Zoom de visualización">
+                <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10 7v6m-3-3h6m4 0a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                <select id="globalZoomSelect" onchange="setGlobalAppZoom(this.value)" aria-label="Zoom global" class="bg-transparent text-navy-900 text-[11px] sm:text-xs font-extrabold focus:outline-none cursor-pointer">
+                  <option value="0.6">60%</option>
+                  <option value="0.65">65%</option>
+                  <option value="0.7">70%</option>
+                  <option value="0.75">75%</option>
+                  <option value="0.8">80%</option>
+                  <option value="0.9">90%</option>
+                  <option value="1" selected>100%</option>
+                  <option value="1.15">115%</option>
+                  <option value="1.2">120%</option>
+                  <option value="1.25">125%</option>
+                </select>
+              </div>
+
+              <button id="headerExcelBtn" onclick="switchModule('excel')" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition whitespace-nowrap shrink-0">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                <span class="hidden sm:inline">Cargar Excel</span>
+                <span class="sm:hidden">Excel</span>
               </button>
-              <button onclick="toggleWhatsappSnapshotMode(true)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 border border-slate-200 transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                <span>Modo Captura</span>
+
+              <button onclick="toggleWhatsappSnapshotMode(true)" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 border border-slate-200 transition whitespace-nowrap shrink-0">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                <span class="hidden md:inline">Modo Captura</span>
+                <span class="md:hidden">Captura</span>
               </button>
-              <button onclick="shareCurrentViewToWhatsApp()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition">
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+
+              <button onclick="shareCurrentViewToWhatsApp()" class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition whitespace-nowrap shrink-0">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
                 <span>WhatsApp</span>
               </button>
             </div>
           </div>
 
-          <!-- Barra de Filtros Globales con Búsqueda Rápida en Cliente y Agente -->
-          <div id="globalFilterBar" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-2 border-t border-slate-100">
-            <select id="filterYear" onchange="applyGlobalFilters()" class="bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <!-- Barra de Filtros Globales con Búsqueda Rápida en Cliente y Agente (Adaptable iPad/Móvil) -->
+          <div id="globalFilterBar" class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2 pt-2 border-t border-slate-100">
+            <select id="filterYear" onchange="applyGlobalFilters()" class="w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="2026">Año: 2026</option>
             </select>
 
-            <select id="filterMonth" onchange="applyGlobalFilters()" class="bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <select id="filterMonth" onchange="applyGlobalFilters()" class="w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="ALL">Mes: Todos</option>
               <option value="1">Enero</option>
               <option value="2">Febrero</option>
@@ -310,43 +333,43 @@
               <option value="12">Diciembre</option>
             </select>
 
-            <select id="filterSegment" onchange="applyGlobalFilters()" class="bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <select id="filterSegment" onchange="applyGlobalFilters()" class="w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="ALL">Segmento: Todos</option>
             </select>
 
             <!-- Buscador + Desplegable de Cliente -->
-            <div class="relative" id="clientComboWrapper">
+            <div class="relative min-w-0" id="clientComboWrapper">
               <input type="hidden" id="filterClient" value="ALL" />
               <div class="relative flex items-center">
                 <input type="text" id="filterClientSearch" autocomplete="off" placeholder="Cliente: Todos"
                        onfocus="openSearchCombo('client')" oninput="filterSearchCombo('client')"
-                       class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full pl-3 pr-7 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder:text-navy-900" />
+                       class="w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full pl-3 pr-7 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder:text-navy-900 truncate" />
                 <button type="button" onclick="toggleSearchCombo('client')" class="absolute right-2 text-slate-400 hover:text-navy-900 text-[10px]">▼</button>
               </div>
-              <div id="filterClientDropdown" class="hidden absolute left-0 mt-1 w-72 max-h-72 overflow-y-auto bg-white rounded-2xl shadow-xl border border-slate-200 z-50 py-1 text-xs"></div>
+              <div id="filterClientDropdown" class="hidden absolute left-0 mt-1 w-72 max-w-72 overflow-y-auto bg-white rounded-2xl shadow-xl border border-slate-200 z-50 py-1 text-xs"></div>
             </div>
 
-            <select id="filterZone" onchange="applyGlobalFilters()" class="bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <select id="filterZone" onchange="applyGlobalFilters()" class="w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="ALL">Zona: Todas</option>
             </select>
 
-            <select id="filterCategory" onchange="applyGlobalFilters()" class="bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <select id="filterCategory" onchange="applyGlobalFilters()" class="w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="ALL">Categoría: Todas</option>
             </select>
 
             <!-- Buscador + Desplegable de Agente -->
-            <div class="relative" id="agentComboWrapper">
+            <div class="relative min-w-0" id="agentComboWrapper">
               <input type="hidden" id="filterAgent" value="ALL" />
               <div class="relative flex items-center">
                 <input type="text" id="filterAgentSearch" autocomplete="off" placeholder="Agente: Todos"
                        onfocus="openSearchCombo('agent')" oninput="filterSearchCombo('agent')"
-                       class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full pl-3 pr-7 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder:text-navy-900" />
+                       class="w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full pl-3 pr-7 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder:text-navy-900 truncate" />
                 <button type="button" onclick="toggleSearchCombo('agent')" class="absolute right-2 text-slate-400 hover:text-navy-900 text-[10px]">▼</button>
               </div>
-              <div id="filterAgentDropdown" class="hidden absolute right-0 sm:left-0 mt-1 w-64 max-h-72 overflow-y-auto bg-white rounded-2xl shadow-xl border border-slate-200 z-50 py-1 text-xs"></div>
+              <div id="filterAgentDropdown" class="hidden absolute right-0 sm:left-0 mt-1 w-64 max-w-72 overflow-y-auto bg-white rounded-2xl shadow-xl border border-slate-200 z-50 py-1 text-xs"></div>
             </div>
 
-            <button onclick="resetGlobalFilters()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-full px-3 py-1.5 border border-slate-200 transition">
+            <button onclick="resetGlobalFilters()" class="w-full min-w-0 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-full px-3 py-1.5 border border-slate-200 transition truncate">
               Limpiar Filtros
             </button>
           </div>
@@ -370,92 +393,101 @@
         </div>
 
         <!-- ======================================================= -->
-        <!-- MÓDULO 1: DASHBOARD EJECUTIVO                           -->
+        <!-- MÓDULO 1: DASHBOARD EJECUTIVO (SIMETRÍA 3 COLUMNAS)     -->
         <!-- ======================================================= -->
         <section id="module-resumen" class="module-section space-y-5">
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
 
             <!-- COLUMNA 1: SELL IN -->
-            <div class="xl:col-span-4 flex flex-col gap-5">
-              <div class="grid grid-cols-2 gap-3.5">
-                <div class="rounded-2xl p-4 bg-gradient-to-br from-[#00999E] to-[#007D84] text-white shadow-sm">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-teal-100">Ventas Totales Sell In MXN</span>
-                  <p id="kpiSellInMxn" class="text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums">$0</p>
+            <div class="flex flex-col gap-5">
+              <!-- Bloque Superior (KPIs + Barras = 388px en escritorio) -->
+              <div class="flex flex-col gap-4 lg:h-[388px]">
+                <div class="grid grid-cols-2 gap-3.5 shrink-0">
+                  <div class="rounded-2xl p-4 bg-gradient-to-br from-[#00999E] to-[#007D84] text-white shadow-sm">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-teal-100">Ventas Totales Sell In MXN</span>
+                    <p id="kpiSellInMxn" class="text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums">$0</p>
+                  </div>
+                  <div class="rounded-2xl p-4 bg-gradient-to-br from-[#00AD9F] to-[#008C82] text-white shadow-sm">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-teal-100">Ventas Totales Piezas</span>
+                    <p id="kpiSellInPcs" class="text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums">0</p>
+                  </div>
                 </div>
-                <div class="rounded-2xl p-4 bg-gradient-to-br from-[#00AD9F] to-[#008C82] text-white shadow-sm">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-teal-100">Ventas Totales Piezas</span>
-                  <p id="kpiSellInPcs" class="text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums">0</p>
+
+                <div class="bg-white rounded-2xl p-4 border-2 border-[#A7F3D0] shadow-xs flex-1 flex flex-col justify-between min-h-[250px]">
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-xs font-black uppercase tracking-wider text-[#007D84]">Sell In × Modelo ($)</h3>
+                    <span id="lblSellInCompPeriod" class="text-[10px] font-bold text-slate-400">YoY Comparativo</span>
+                  </div>
+                  <div class="relative flex-1 min-h-[205px] w-full">
+                    <canvas id="chartExecSellInBar"></canvas>
+                  </div>
                 </div>
               </div>
 
-              <div class="bg-white rounded-2xl p-4 border-2 border-[#A7F3D0] shadow-xs flex flex-col">
-                <div class="flex items-center justify-between mb-2">
-                  <h3 class="text-xs font-black uppercase tracking-wider text-[#007D84]">Sell In × Modelo ($)</h3>
-                  <span id="lblSellInCompPeriod" class="text-[10px] font-bold text-slate-400">YoY Comparativo</span>
-                </div>
-                <div class="relative h-[240px] w-full">
-                  <canvas id="chartExecSellInBar"></canvas>
-                </div>
-              </div>
-
-              <div class="bg-white rounded-2xl p-4 border-2 border-[#A7F3D0] shadow-xs flex-1 flex flex-col justify-between">
+              <!-- Bloque Inferior Dona 1 (292px simétrico) -->
+              <div class="bg-white rounded-2xl p-4 border-2 border-[#A7F3D0] shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-[#007D84]">Sell In Share × Modelo (Pcs)</h3>
                 </div>
                 <div class="flex items-center gap-3 my-auto">
-                  <div class="relative h-[220px] w-1/2 shrink-0">
+                  <div class="relative h-[210px] w-1/2 shrink-0">
                     <canvas id="chartExecSellInDonut"></canvas>
                   </div>
-                  <div id="legendExecSellInDonut" class="w-1/2 space-y-1.5 text-[11px] max-h-[220px] overflow-y-auto pr-1"></div>
+                  <div id="legendExecSellInDonut" class="w-1/2 space-y-1.5 text-[11px] max-h-[210px] overflow-y-auto pr-1"></div>
                 </div>
               </div>
             </div>
 
             <!-- COLUMNA 2: SELL OUT -->
-            <div class="xl:col-span-4 flex flex-col gap-5">
-              <div class="grid grid-cols-2 gap-3.5">
-                <div class="rounded-2xl p-4 bg-[#0B1933] text-white shadow-sm">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-300">Ventas Totales Sell Out MXN</span>
-                  <p id="kpiSellOutMxn" class="text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums">$0</p>
+            <div class="flex flex-col gap-5">
+              <!-- Bloque Superior (KPIs + Barras = 388px en escritorio) -->
+              <div class="flex flex-col gap-4 lg:h-[388px]">
+                <div class="grid grid-cols-2 gap-3.5 shrink-0">
+                  <div class="rounded-2xl p-4 bg-[#0B1933] text-white shadow-sm">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-300">Ventas Totales Sell Out MXN</span>
+                    <p id="kpiSellOutMxn" class="text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums">$0</p>
+                  </div>
+                  <div class="rounded-2xl p-4 bg-[#0B1933] text-white shadow-sm">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-300">Ventas Totales Piezas</span>
+                    <p id="kpiSellOutPcs" class="text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums">0</p>
+                  </div>
                 </div>
-                <div class="rounded-2xl p-4 bg-[#0B1933] text-white shadow-sm">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-300">Ventas Totales Piezas</span>
-                  <p id="kpiSellOutPcs" class="text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums">0</p>
+
+                <div class="bg-[#0B1933] rounded-2xl p-4 text-white shadow-xs flex-1 flex flex-col justify-between min-h-[250px]">
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-xs font-black uppercase tracking-wider text-sky-300">Sell Out × Modelo ($)</h3>
+                    <span id="lblSellOutCompPeriod" class="text-[10px] font-bold text-slate-400">YoY Comparativo</span>
+                  </div>
+                  <div class="relative flex-1 min-h-[205px] w-full">
+                    <canvas id="chartExecSellOutBar"></canvas>
+                  </div>
                 </div>
               </div>
 
-              <div class="bg-[#0B1933] rounded-2xl p-4 text-white shadow-xs flex flex-col">
-                <div class="flex items-center justify-between mb-2">
-                  <h3 class="text-xs font-black uppercase tracking-wider text-sky-300">Sell Out × Modelo ($)</h3>
-                  <span id="lblSellOutCompPeriod" class="text-[10px] font-bold text-slate-400">YoY Comparativo</span>
-                </div>
-                <div class="relative h-[240px] w-full">
-                  <canvas id="chartExecSellOutBar"></canvas>
-                </div>
-              </div>
-
-              <div class="bg-[#0B1933] rounded-2xl p-4 text-white shadow-xs flex-1 flex flex-col justify-between">
+              <!-- Bloque Inferior Dona 2 (292px simétrico) -->
+              <div class="bg-[#0B1933] rounded-2xl p-4 text-white shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-sky-300">Sell Out Share × Modelo (Pcs)</h3>
                 </div>
                 <div class="flex items-center gap-3 my-auto">
-                  <div class="relative h-[220px] w-1/2 shrink-0">
+                  <div class="relative h-[210px] w-1/2 shrink-0">
                     <canvas id="chartExecSellOutDonut"></canvas>
                   </div>
-                  <div id="legendExecSellOutDonut" class="w-1/2 space-y-1.5 text-[11px] max-h-[220px] overflow-y-auto pr-1"></div>
+                  <div id="legendExecSellOutDonut" class="w-1/2 space-y-1.5 text-[11px] max-h-[210px] overflow-y-auto pr-1"></div>
                 </div>
               </div>
             </div>
 
             <!-- COLUMNA 3: ACUMULADOS ANUALES YoY + DESEMPEÑO POR ZONA -->
-            <div class="xl:col-span-4 flex flex-col gap-5">
-              <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col justify-between min-h-[374px]">
+            <div class="flex flex-col gap-5">
+              <!-- Bloque Superior Acumulados Anuales YoY (388px exactos igualando bloques izquierdos) -->
+              <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs lg:h-[388px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Acumulados Anuales YoY</h3>
                   <span id="yoyBadgeYears" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600">2025 vs 2026</span>
                 </div>
 
-                <div class="space-y-4 my-auto">
+                <div class="flex-1 flex flex-col justify-evenly gap-3">
                   <div>
                     <div class="flex items-center justify-between text-[11px] font-extrabold mb-1.5">
                       <span class="text-[#007D84]">SELL IN ACUMULADO</span>
@@ -496,16 +528,17 @@
                 </div>
               </div>
 
-              <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex-1 flex flex-col justify-between">
+              <!-- Bloque Inferior Dona 3: Desempeño por Zona (292px exactos igualando donas izquierdas) -->
+              <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Desempeño por Zona (Pcs)</h3>
                   <span id="zoneLeaderBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-50 text-teal-700 border border-teal-200">Líder: —</span>
                 </div>
                 <div class="flex items-center gap-3 my-auto">
-                  <div class="relative h-[220px] w-[46%] shrink-0">
+                  <div class="relative h-[210px] w-1/2 shrink-0">
                     <canvas id="chartExecZonesDonut"></canvas>
                   </div>
-                  <div id="legendExecZonesDonut" class="w-[54%] space-y-1.5 text-[11px] max-h-[220px] overflow-y-auto pr-1"></div>
+                  <div id="legendExecZonesDonut" class="w-1/2 space-y-1.5 text-[11px] max-h-[210px] overflow-y-auto pr-1"></div>
                 </div>
               </div>
             </div>
@@ -929,7 +962,7 @@
                 </button>
                 <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl px-2.5 py-1 border border-slate-200">
                   <label for="pivotZoomSelect" class="text-[11px] font-bold text-slate-500">Zoom:</label>
-                  <select id="pivotZoomSelect" onchange="setPivotZoom(this.value)" class="bg-white border border-slate-200 rounded-lg px-2 py-0.5 text-xs font-extrabold text-navy-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <select id="pivotZoomSelect" onchange="setGlobalAppZoom(this.value)" class="bg-white border border-slate-200 rounded-lg px-2 py-0.5 text-xs font-extrabold text-navy-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
                     <option value="0.6">60%</option>
                     <option value="0.65">65%</option>
                     <option value="0.7">70%</option>
@@ -1303,11 +1336,11 @@
       { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v3231';
+    const SESSION_KEY = 'colchoboard_session_v3232';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
-    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3231';
+    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3232';
     const APP_ICON_FALLBACKS = [
-      './ColchoBoard_icon_app_8.png?v=3231',
+      './ColchoBoard_icon_app_8.png?v=3232',
       './ColchoBoard_icon_app_7.png',
       './ColchoBoard_icon_app_6.png',
       './ColchoBoard_icon_app_5.png',
@@ -4214,12 +4247,34 @@
     }
 
     function setPivotZoom(z) {
+      setGlobalAppZoom(z);
+    }
+
+    function setGlobalAppZoom(z) {
       const val = Number(z) || 1;
       pivotZoomLevel = val;
-      const sel = document.getElementById('pivotZoomSelect');
-      if (sel && Number(sel.value) !== val) sel.value = String(val);
+
+      const globalSel = document.getElementById('globalZoomSelect');
+      if (globalSel && Number(globalSel.value) !== val) globalSel.value = String(val);
+
+      const pivotSel = document.getElementById('pivotZoomSelect');
+      if (pivotSel && Number(pivotSel.value) !== val) pivotSel.value = String(val);
+
+      const targetMain = document.getElementById('captureTargetMain');
+      if (targetMain) {
+        targetMain.style.zoom = String(val);
+      }
+
       const tbl = document.getElementById('pivotInnerTable');
-      if (tbl) tbl.style.zoom = String(val);
+      if (tbl) {
+        tbl.style.zoom = '1';
+      }
+
+      requestAnimationFrame(() => {
+        Object.values(chartInstances).forEach(ch => {
+          if (ch && typeof ch.resize === 'function') ch.resize();
+        });
+      });
     }
 
     function formatPivotColHeader(ck, colDim) {
