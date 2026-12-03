@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.21.2 | Colchones América</title>
+  <title>ColchoBoard v3.21.3 | Colchones América</title>
 
-  <link rel="manifest" href="./manifest.json" />
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="./ColchoBoard_icon_app_8.png" />
+  <link rel="manifest" href="./manifest.json?v=3213" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3213" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3213" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -89,9 +89,9 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div id="loginAppLogoContainer" class="w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10">
-          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3213" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.21.2</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.21.3</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -121,9 +121,33 @@
 
         <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
           <span>PWA Corporativa • Colchones América</span>
-          <button type="button" id="btnInstallPwaLogin" onclick="triggerPwaInstall()" class="hidden text-teal-700 font-bold hover:underline">+ Instalar App</button>
+          <button type="button" id="btnInstallPwaLogin" onclick="triggerPwaInstall()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 font-extrabold hover:bg-teal-100 transition">
+            <span>+ Instalar App</span>
+          </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Guía de Instalación PWA (iPhone Safari / Android) -->
+  <div id="iosInstallModal" onclick="if(event.target===this) closeInstallGuideModal()" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0B1117] px-5 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img src="./ColchoBoard_icon_app_8.png?v=3213" alt="ColchoBoard" class="w-9 h-9 rounded-xl object-cover" />
+          <div>
+            <h3 class="text-sm font-black leading-tight">Instalar ColchoBoard</h3>
+            <p class="text-[10px] text-teal-400 font-semibold">Acceso directo en pantalla de inicio</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeInstallGuideModal()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold">✕</button>
+      </div>
+      <div id="installGuideBody" class="p-5 space-y-3.5 text-xs text-slate-700"></div>
+      <div class="px-5 pb-5">
+        <button type="button" onclick="closeInstallGuideModal()" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-extrabold transition">
+          Entendido
+        </button>
+      </div>
     </div>
   </div>
 
@@ -147,10 +171,10 @@
       <div>
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
           <div id="sidebarAppLogoContainer" class="w-10 h-10 shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-[#0B1117] ring-1 ring-white/10">
-            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3213" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.21.2</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.21.3</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -217,8 +241,8 @@
           <span class="text-slate-400">Registros reales:</span>
           <span id="sidebarRecordCount" class="font-extrabold text-teal-400 tabular-nums">0</span>
         </div>
-        <button id="btnInstallPwaSidebar" onclick="triggerPwaInstall()" class="hidden w-full py-2 px-3 rounded-xl bg-teal-600/20 hover:bg-teal-600/30 text-teal-300 border border-teal-500/30 text-xs font-bold transition">
-          Instalar App (PWA)
+        <button id="btnInstallPwaSidebar" onclick="triggerPwaInstall()" class="w-full py-2 px-3 rounded-xl bg-teal-600/20 hover:bg-teal-600/30 text-teal-300 border border-teal-500/30 text-xs font-bold transition">
+          + Instalar App (PWA)
         </button>
         <button onclick="logoutUser()" class="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-200 border border-white/10 text-xs font-semibold transition flex items-center justify-center gap-2">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
@@ -246,6 +270,9 @@
             </div>
 
             <div class="no-snapshot flex items-center gap-2">
+              <button id="btnInstallPwaHeader" onclick="triggerPwaInstall()" class="sm:hidden px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 text-xs font-extrabold transition">
+                + App
+              </button>
               <button id="headerExcelBtn" onclick="switchModule('excel')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
                 <span>Cargar Excel</span>
@@ -1159,9 +1186,9 @@
 
     const SESSION_KEY = 'colchoboard_session_v3203';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
-    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png';
+    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3213';
     const APP_ICON_FALLBACKS = [
-      './ColchoBoard_icon_app_8.png',
+      './ColchoBoard_icon_app_8.png?v=3213',
       './ColchoBoard_icon_app_7.png',
       './ColchoBoard_icon_app_6.png',
       './ColchoBoard_icon_app_5.png',
@@ -1240,6 +1267,29 @@
         sideCont.className = 'w-10 h-10 shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-[#0B1117] ring-1 ring-white/10';
         sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />`;
       }
+      generateOpaqueAppleTouchIcon(finalSrc);
+    }
+
+    function generateOpaqueAppleTouchIcon(imgSrc) {
+      try {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const size = 180;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#0B1117';
+          ctx.fillRect(0, 0, size, size);
+          const pad = 10;
+          ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
+          const opaqueUrl = canvas.toDataURL('image/png');
+          const appleLink = document.getElementById('dynamicAppleIcon');
+          if (appleLink) appleLink.href = opaqueUrl;
+        };
+        img.src = imgSrc;
+      } catch (e) {}
     }
 
     const fmtMXN = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
@@ -4993,21 +5043,91 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      document.getElementById('btnInstallPwaLogin')?.classList.remove('hidden');
-      document.getElementById('btnInstallPwaSidebar')?.classList.remove('hidden');
     });
 
+    function isStandaloneApp() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function updateInstallButtonsVisibility() {
+      const hide = isStandaloneApp();
+      ['btnInstallPwaLogin', 'btnInstallPwaSidebar', 'btnInstallPwaHeader'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (hide) el.classList.add('hidden');
+        else el.classList.remove('hidden');
+      });
+    }
+
+    function closeInstallGuideModal() {
+      document.getElementById('iosInstallModal')?.classList.add('hidden');
+    }
+
     async function triggerPwaInstall() {
-      if (!deferredInstallPrompt) return showToast('Usa "Compartir → Agregar a pantalla de inicio" en tu navegador');
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === 'accepted') {
+          updateInstallButtonsVisibility();
+          showToast('ColchoBoard instalado en tu dispositivo');
+        }
+        return;
+      }
+
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isSafari = isIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+      const bodyEl = document.getElementById('installGuideBody');
+
+      if (bodyEl) {
+        if (isIOS) {
+          bodyEl.innerHTML = `
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold">
+              ${isSafari
+                ? 'Estás en <strong>Safari</strong>. Sigue estos 3 pasos para crear el acceso directo en tu iPhone:'
+                : 'En iPhone, Apple permite instalar apps únicamente desde <strong>Safari</strong> (o toca el menú Compartir <strong>⬆️</strong> de tu navegador):'}
+            </div>
+            <div class="space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-teal-600 text-white font-black flex items-center justify-center shrink-0">1</span>
+                <p class="pt-0.5">Toca el botón <strong>Compartir</strong> <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-black">⬆️</span> en la barra inferior de Safari.</p>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-teal-600 text-white font-black flex items-center justify-center shrink-0">2</span>
+                <p class="pt-0.5">Desliza hacia abajo y selecciona <strong>"Agregar a pantalla de inicio"</strong> <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-bold">+</span>.</p>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-teal-600 text-white font-black flex items-center justify-center shrink-0">3</span>
+                <p class="pt-0.5">Presiona <strong>"Agregar"</strong> arriba a la derecha. ¡Listo!</p>
+              </div>
+            </div>
+            <p class="text-[10px] text-slate-400 pt-1">Tip: Si ya tenías un acceso directo anterior, elimínalo primero para que tome el nuevo icono de ColchoBoard.</p>
+          `;
+        } else {
+          bodyEl.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-teal-600 text-white font-black flex items-center justify-center shrink-0">1</span>
+                <p class="pt-0.5">Abre el menú del navegador (<strong>⋮</strong> arriba a la derecha en Chrome).</p>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-teal-600 text-white font-black flex items-center justify-center shrink-0">2</span>
+                <p class="pt-0.5">Selecciona <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.</p>
+              </div>
+              <p class="text-[10px] text-slate-400 pt-1">Nota: Si ya tenías instalado el icono anterior en Android, desinstala el acceso directo previo y vuelve a instalarlo para refrescar el icono.</p>
+            </div>
+          `;
+        }
+      }
+      document.getElementById('iosInstallModal')?.classList.remove('hidden');
     }
 
     // ---------------------------------------------------------
     // 13. ARRANQUE INICIAL
     // ---------------------------------------------------------
     window.addEventListener('DOMContentLoaded', async () => {
+      updateInstallButtonsVisibility();
       allRecords = await loadRecordsFromDB();
       shareExcelReports = await loadShareReportsFromDB();
       masterCatalog = await loadMasterCatalogFromDB();
