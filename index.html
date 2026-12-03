@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.22.0 | Colchones América</title>
+  <title>ColchoBoard v3.23.0 | Colchones América</title>
 
-  <link rel="manifest" href="./manifest.json?v=3220" />
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3220" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3220" />
+  <link rel="manifest" href="./manifest.json?v=3230" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3230" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3230" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -89,9 +89,9 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div id="loginAppLogoContainer" class="w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10">
-          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3220" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3230" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.22.0</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.23.0</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -134,7 +134,7 @@
     <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-[#0B1117] px-5 py-4 text-white flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <img src="./ColchoBoard_icon_app_8.png?v=3220" alt="ColchoBoard" class="w-9 h-9 rounded-xl object-cover" />
+          <img src="./ColchoBoard_icon_app_8.png?v=3230" alt="ColchoBoard" class="w-9 h-9 rounded-xl object-cover" />
           <div>
             <h3 class="text-sm font-black leading-tight">Instalar ColchoBoard</h3>
             <p class="text-[10px] text-teal-400 font-semibold">Acceso directo en pantalla de inicio</p>
@@ -171,10 +171,10 @@
       <div>
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
           <div id="sidebarAppLogoContainer" class="w-10 h-10 shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-[#0B1117] ring-1 ring-white/10">
-            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3220" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3230" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.22.0</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.23.0</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -507,18 +507,18 @@
                   </div>
                   <div id="legendExecZonesDonut" class="w-[54%] space-y-1.5 text-[11px] max-h-[220px] overflow-y-auto pr-1"></div>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Comparativo Dinámico Sell Out Mismo Día Año Anterior por Modelo -->
+          <!-- Comparativo Dinámico Sell Out / Sell In Mismo Día Año Anterior por Modelo -->
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div class="px-5 py-4 bg-[#0B1933] text-white flex flex-wrap items-center justify-between gap-3">
+            <div id="lyCompareHeaderBar" class="px-5 py-4 bg-[#0B1933] text-white flex flex-wrap items-center justify-between gap-3 transition-colors">
               <div>
-                <h3 class="text-sm font-black tracking-tight">Comparativo Sell Out Mismo Día Año Anterior por Modelo</h3>
+                <h3 id="lyCompareTitle" class="text-sm font-black tracking-tight">Comparativo Sell Out Mismo Día Año Anterior por Modelo</h3>
                 <p id="lyCompareSubtitle" class="text-[11px] text-teal-300 font-medium">Responde dinámicamente a los filtros superiores y al corte de fecha seleccionado</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
+                <select id="lyCompareChannel" onchange="onLyCompareControlChange(false)" class="px-2.5 py-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-xs font-extrabold focus:outline-none">
+                  <option value="SELL_OUT" class="text-navy-900">Canal: Sell Out</option>
+                  <option value="SELL_IN" class="text-navy-900">Canal: Sell In</option>
+                </select>
                 <select id="lyCompareMode" onchange="onLyCompareControlChange(true)" class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold focus:outline-none">
                   <option value="mtd" class="text-navy-900">Acumulado 1 al día</option>
                   <option value="exact" class="text-navy-900">Día Exacto</option>
@@ -534,12 +534,12 @@
               <table class="w-full text-left border-collapse text-xs tabular-nums">
                 <thead>
                   <tr class="bg-slate-50 text-slate-600 text-[10px] uppercase border-b border-slate-200">
-                    <th class="py-2.5 px-4 font-extrabold">Modelo</th>
-                    <th id="thLyPzasPrev" class="py-2.5 px-3 text-right font-extrabold">Pzas 2025</th>
-                    <th id="thLyPzasCurr" class="py-2.5 px-3 text-right font-extrabold">Pzas 2026</th>
-                    <th class="py-2.5 px-3 text-right font-extrabold">Crec. Pzas</th>
-                    <th id="thLyAmtPrev" class="py-2.5 px-3 text-right font-extrabold">Importe 2025</th>
-                    <th id="thLyAmtCurr" class="py-2.5 px-3 text-right font-extrabold">Importe 2026</th>
+                    <th class="py-2.5 px-4 font-extrabold border-r border-slate-200/80">Modelo</th>
+                    <th id="thLyPzasPrev" class="py-2.5 px-3 text-right font-extrabold border-r border-slate-200/75 bg-slate-50/60">Pzas 2025</th>
+                    <th id="thLyPzasCurr" class="py-2.5 px-3 text-right font-extrabold border-r border-slate-200/75">Pzas 2026</th>
+                    <th class="py-2.5 px-3 text-right font-extrabold border-r border-slate-200/75 bg-slate-50/60">Crec. Pzas</th>
+                    <th id="thLyAmtPrev" class="py-2.5 px-3 text-right font-extrabold border-r border-slate-200/75">Importe 2025</th>
+                    <th id="thLyAmtCurr" class="py-2.5 px-3 text-right font-extrabold border-r border-slate-200/75 bg-slate-50/60">Importe 2026</th>
                     <th class="py-2.5 px-4 text-right font-extrabold">Crec. $</th>
                   </tr>
                 </thead>
@@ -749,8 +749,8 @@
                     <table class="w-full text-left border-collapse tabular-nums">
                       <thead>
                         <tr class="bg-[#081226] text-white text-[11px] font-extrabold uppercase tracking-wider">
-                          <th class="py-3 px-4">Marca</th>
-                          <th class="py-3 px-4 text-right">Ventas ($)</th>
+                          <th class="py-3 px-4 border-r border-slate-700/80">Marca</th>
+                          <th class="py-3 px-4 text-right border-r border-slate-700/80">Ventas ($)</th>
                           <th class="py-3 px-4 text-right">Share (%)</th>
                         </tr>
                       </thead>
@@ -790,6 +790,121 @@
             <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs">
               <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Variación vs Corte Anterior</span>
               <div id="sharePrevDiffSummary" class="text-xs text-slate-600 font-medium">Carga 2 o más meses de Share para ver la variación en puntos porcentuales (pp).</div>
+            </div>
+          </div>
+
+          <!-- ======================================================= -->
+          <!-- NUEVA GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN         -->
+          <!-- ======================================================= -->
+          <div id="sellInShareAnalyticsCard" class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
+            <div class="bg-gradient-to-r from-[#007D84] to-[#00999E] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="block text-[10px] font-extrabold uppercase tracking-widest text-teal-100">COLCHONES AMÉRICA • PARTICIPACIÓN SELL IN</span>
+                <h3 id="sellInShareDynamicTitle" class="text-base sm:text-lg font-black tracking-tight mt-0.5">Participación Sell In por Cliente / Cadena</h3>
+                <p id="sellInShareDynamicSub" class="text-xs text-teal-100 font-medium">Facturación Neta ($ MXN) • Año 2026</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 no-snapshot">
+                <button type="button" onclick="resetSellInShareFilters()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 transition">
+                  Restablecer Filtros
+                </button>
+              </div>
+            </div>
+
+            <!-- Barra de Filtros Propios y Coherentes para Participación Sell In -->
+            <div class="no-snapshot px-6 py-3.5 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-teal-800 mb-1">Agrupar Participación</label>
+                <select id="siShareGroupBy" onchange="renderSellInShareDonut()" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-teal-300 text-navy-900 text-xs font-extrabold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="client" selected>Cliente / Cadena</option>
+                  <option value="agent">Agente / Ejecutivo</option>
+                  <option value="segment">Corporativas vs Horizontal</option>
+                  <option value="category">Categoría (Colchones / Blancos)</option>
+                  <option value="productType">Tipo (Colchón, Box, etc.)</option>
+                  <option value="model">Modelo</option>
+                  <option value="zone">Zona</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Métrica Sell In</label>
+                <select id="siShareMetric" onchange="renderSellInShareDonut()" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-navy-900 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="net" selected>Facturación Neta ($)</option>
+                  <option value="gross">Facturación Bruta ($)</option>
+                  <option value="units">Volumen (Piezas)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Año</label>
+                <select id="siShareYear" onchange="renderSellInShareDonut()" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-navy-900 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="2026">2026</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Mes</label>
+                <select id="siShareMonth" onchange="renderSellInShareDonut()" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-navy-900 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="ALL" selected>Todos los meses</option>
+                  <option value="1">Enero</option>
+                  <option value="2">Febrero</option>
+                  <option value="3">Marzo</option>
+                  <option value="4">Abril</option>
+                  <option value="5">Mayo</option>
+                  <option value="6">Junio</option>
+                  <option value="7">Julio</option>
+                  <option value="8">Agosto</option>
+                  <option value="9">Septiembre</option>
+                  <option value="10">Octubre</option>
+                  <option value="11">Noviembre</option>
+                  <option value="12">Diciembre</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Agente / Ejecutivo</label>
+                <select id="siShareAgent" onchange="renderSellInShareDonut()" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-navy-900 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="ALL">Todos los agentes</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Segmento</label>
+                <select id="siShareSegment" onchange="renderSellInShareDonut()" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-navy-900 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="ALL">Todos</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Categoría / Tipo</label>
+                <select id="siShareCategory" onchange="renderSellInShareDonut()" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-navy-900 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="ALL">Todas</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Cuerpo Principal: Dona Grande + Tabla Desglose -->
+            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-6 flex flex-col items-center justify-center">
+                <div class="relative w-full h-[380px] sm:h-[420px] max-w-[440px]">
+                  <canvas id="chartSellInShareDynamicDonut"></canvas>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-2xs max-h-[420px] overflow-y-auto">
+                  <table class="w-full text-left border-collapse tabular-nums text-xs">
+                    <thead class="sticky top-0 z-10">
+                      <tr class="bg-[#0B1933] text-white text-[10.5px] font-extrabold uppercase tracking-wider">
+                        <th id="thSiShareEntity" class="py-3 px-4 border-r border-slate-700/80">Cliente / Cadena</th>
+                        <th class="py-3 px-3 text-right border-r border-slate-700/80">Piezas</th>
+                        <th id="thSiShareAmount" class="py-3 px-3 text-right border-r border-slate-700/80">Facturación Neta</th>
+                        <th class="py-3 px-4 text-right">Share (%)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sellInShareTableBody" class="divide-y divide-slate-100"></tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -956,11 +1071,11 @@
               <div class="overflow-x-auto max-h-[520px]">
                 <table class="w-full text-left border-collapse text-xs tabular-nums">
                   <thead>
-                    <tr class="bg-slate-50 text-slate-600 text-[10px] uppercase border-b border-slate-200 sticky top-0">
-                      <th class="py-2.5 px-4">Cliente</th>
-                      <th class="py-2.5 px-3">Ejecutivo / Agente</th>
-                      <th class="py-2.5 px-3 text-right text-teal-700">Sell In ($)</th>
-                      <th class="py-2.5 px-3 text-right text-navy-900">Sell Out ($)</th>
+                    <tr class="bg-[#0B1933] text-white text-[10px] font-extrabold uppercase tracking-wider border-b border-slate-700 sticky top-0 z-10">
+                      <th class="py-2.5 px-4 border-r border-slate-700/80">Cliente</th>
+                      <th class="py-2.5 px-3 border-r border-slate-700/80">Ejecutivo / Agente</th>
+                      <th class="py-2.5 px-3 text-right text-teal-300 border-r border-slate-700/80">Sell In ($)</th>
+                      <th class="py-2.5 px-3 text-right text-sky-300 border-r border-slate-700/80">Sell Out ($)</th>
                       <th class="py-2.5 px-4 text-right">Sell-Through</th>
                     </tr>
                   </thead>
@@ -977,12 +1092,12 @@
               <div class="overflow-x-auto max-h-[520px]">
                 <table class="w-full text-left border-collapse text-xs tabular-nums">
                   <thead>
-                    <tr class="bg-slate-50 text-slate-600 text-[10px] uppercase border-b border-slate-200 sticky top-0">
-                      <th class="py-2.5 px-3"># Sucursal</th>
-                      <th class="py-2.5 px-3">Nombre de Tienda</th>
-                      <th class="py-2.5 px-3">Zona</th>
-                      <th class="py-2.5 px-3 text-right">Piezas</th>
-                      <th class="py-2.5 px-4 text-right">Importe ($)</th>
+                    <tr class="bg-[#0B1933] text-white text-[10px] font-extrabold uppercase tracking-wider border-b border-slate-700 sticky top-0 z-10">
+                      <th class="py-2.5 px-3 border-r border-slate-700/80"># Sucursal</th>
+                      <th class="py-2.5 px-3 border-r border-slate-700/80">Nombre de Tienda</th>
+                      <th class="py-2.5 px-3 border-r border-slate-700/80">Zona</th>
+                      <th class="py-2.5 px-3 text-right border-r border-slate-700/80">Piezas</th>
+                      <th class="py-2.5 px-4 text-right text-sky-300">Importe ($)</th>
                     </tr>
                   </thead>
                   <tbody id="storesRankingBody" class="divide-y divide-slate-100"></tbody>
@@ -1004,12 +1119,12 @@
               <div class="overflow-x-auto max-h-[520px]">
                 <table class="w-full text-left border-collapse text-xs tabular-nums">
                   <thead>
-                    <tr class="bg-slate-50 text-slate-600 text-[10px] uppercase border-b border-slate-200 sticky top-0">
-                      <th class="py-2.5 px-4">Modelo</th>
-                      <th class="py-2.5 px-3 text-right text-teal-700">Sell In Pzas</th>
-                      <th class="py-2.5 px-3 text-right text-teal-700">Sell In ($)</th>
-                      <th class="py-2.5 px-3 text-right text-navy-900">Sell Out Pzas</th>
-                      <th class="py-2.5 px-4 text-right text-navy-900">Sell Out ($)</th>
+                    <tr class="bg-[#0B1933] text-white text-[10px] font-extrabold uppercase tracking-wider border-b border-slate-700 sticky top-0 z-10">
+                      <th class="py-2.5 px-4 border-r border-slate-700/80">Modelo</th>
+                      <th class="py-2.5 px-3 text-right text-teal-300 border-r border-slate-700/80">Sell In Pzas</th>
+                      <th class="py-2.5 px-3 text-right text-teal-300 border-r border-slate-700/80">Sell In ($)</th>
+                      <th class="py-2.5 px-3 text-right text-sky-300 border-r border-slate-700/80">Sell Out Pzas</th>
+                      <th class="py-2.5 px-4 text-right text-sky-300">Sell Out ($)</th>
                     </tr>
                   </thead>
                   <tbody id="modelsFullBody" class="divide-y divide-slate-100"></tbody>
@@ -1024,11 +1139,11 @@
               <div class="overflow-x-auto max-h-[520px]">
                 <table class="w-full text-left border-collapse text-xs tabular-nums">
                   <thead>
-                    <tr class="bg-slate-50 text-slate-600 text-[10px] uppercase border-b border-slate-200 sticky top-0">
-                      <th class="py-2.5 px-4">Zona</th>
-                      <th class="py-2.5 px-3 text-right text-teal-700">Sell In ($)</th>
-                      <th class="py-2.5 px-3 text-right">Sell Out Pzas</th>
-                      <th class="py-2.5 px-4 text-right text-navy-900">Sell Out ($)</th>
+                    <tr class="bg-[#0B1933] text-white text-[10px] font-extrabold uppercase tracking-wider border-b border-slate-700 sticky top-0 z-10">
+                      <th class="py-2.5 px-4 border-r border-slate-700/80">Zona</th>
+                      <th class="py-2.5 px-3 text-right text-teal-300 border-r border-slate-700/80">Sell In ($)</th>
+                      <th class="py-2.5 px-3 text-right text-sky-300 border-r border-slate-700/80">Sell Out Pzas</th>
+                      <th class="py-2.5 px-4 text-right text-sky-300">Sell Out ($)</th>
                     </tr>
                   </thead>
                   <tbody id="zonesFullBody" class="divide-y divide-slate-100"></tbody>
@@ -1093,18 +1208,18 @@
             <div class="overflow-x-auto max-h-[540px]">
               <table class="w-full text-left border-collapse text-xs tabular-nums whitespace-nowrap">
                 <thead>
-                  <tr class="bg-slate-50 text-slate-600 text-[10px] uppercase border-b border-slate-200 sticky top-0">
-                    <th class="py-2.5 px-3">Fecha</th>
-                    <th class="py-2.5 px-3">Flujo</th>
-                    <th class="py-2.5 px-3">Cliente</th>
-                    <th class="py-2.5 px-3">Agente</th>
-                    <th class="py-2.5 px-3"># Sucursal</th>
-                    <th class="py-2.5 px-3">Nombre de Tienda</th>
-                    <th class="py-2.5 px-3">Zona</th>
-                    <th class="py-2.5 px-3">Tipo</th>
-                    <th class="py-2.5 px-3">Modelo / Medida</th>
-                    <th class="py-2.5 px-3 text-right">Piezas</th>
-                    <th class="py-2.5 px-3 text-right">Importe ($)</th>
+                  <tr class="bg-[#0B1933] text-white text-[10px] font-extrabold uppercase tracking-wider border-b border-slate-700 sticky top-0 z-10">
+                    <th class="py-2.5 px-3 border-r border-slate-700/80">Fecha</th>
+                    <th class="py-2.5 px-3 border-r border-slate-700/80">Flujo</th>
+                    <th class="py-2.5 px-3 border-r border-slate-700/80">Cliente</th>
+                    <th class="py-2.5 px-3 border-r border-slate-700/80">Agente</th>
+                    <th class="py-2.5 px-3 border-r border-slate-700/80"># Sucursal</th>
+                    <th class="py-2.5 px-3 border-r border-slate-700/80">Nombre de Tienda</th>
+                    <th class="py-2.5 px-3 border-r border-slate-700/80">Zona</th>
+                    <th class="py-2.5 px-3 border-r border-slate-700/80">Tipo</th>
+                    <th class="py-2.5 px-3 border-r border-slate-700/80">Modelo / Medida</th>
+                    <th class="py-2.5 px-3 text-right border-r border-slate-700/80">Piezas</th>
+                    <th class="py-2.5 px-3 text-right text-sky-300">Importe ($)</th>
                   </tr>
                 </thead>
                 <tbody id="dateQueryTableBody" class="divide-y divide-slate-100"></tbody>
@@ -1184,11 +1299,11 @@
       { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v3203';
+    const SESSION_KEY = 'colchoboard_session_v3230';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
-    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3220';
+    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3230';
     const APP_ICON_FALLBACKS = [
-      './ColchoBoard_icon_app_8.png?v=3220',
+      './ColchoBoard_icon_app_8.png?v=3230',
       './ColchoBoard_icon_app_7.png',
       './ColchoBoard_icon_app_6.png',
       './ColchoBoard_icon_app_5.png',
@@ -1994,6 +2109,8 @@
         selPt.innerHTML = `<option value="ALL">Todos los tipos (Colchón, Box, Blancos...)</option>` + productTypes.map(t => `<option value="${t}">${t}</option>`).join('');
         if (productTypes.includes(prevPt)) selPt.value = prevPt;
       }
+
+      syncSellInShareFilterOptions(yList, agents, segments, categories, productTypes);
     }
 
     function getGlobalFilters() {
@@ -2058,7 +2175,10 @@
 
       if (activeModule === 'resumen') renderDashboardExecutive();
       else if (activeModule === 'scorecard') renderScorecardModule();
-      else if (activeModule === 'share') renderShareSlide();
+      else if (activeModule === 'share') {
+        renderShareSlide();
+        renderSellInShareDonut();
+      }
       else if (activeModule === 'matriz') renderPivotModule();
       else if (activeModule === 'clientes') renderClientsModule();
       else if (activeModule === 'modelos') renderModelsZonesModule();
@@ -2482,17 +2602,31 @@
 
     function renderLySameDayTable(currYr, prevYr) {
       const f = getGlobalFilters();
+      const channelSel = document.getElementById('lyCompareChannel')?.value || 'SELL_OUT';
+      const isSellIn = channelSel === 'SELL_IN';
+      const channelLabel = isSellIn ? 'Sell In' : 'Sell Out';
       const mode = document.getElementById('lyCompareMode')?.value || 'mtd';
       const endInput = document.getElementById('lyEndDate');
       const startInput = document.getElementById('lyStartDate');
 
-      const allOutCurr = getFilteredRecords({ year: String(currYr), month: 'ALL' }).filter(r => r.channel === 'SELL_OUT');
+      const hdrBar = document.getElementById('lyCompareHeaderBar');
+      const titleEl = document.getElementById('lyCompareTitle');
+      if (hdrBar) {
+        hdrBar.className = isSellIn
+          ? 'px-5 py-4 bg-gradient-to-r from-[#007D84] to-[#00999E] text-white flex flex-wrap items-center justify-between gap-3 transition-colors'
+          : 'px-5 py-4 bg-[#0B1933] text-white flex flex-wrap items-center justify-between gap-3 transition-colors';
+      }
+      if (titleEl) {
+        titleEl.textContent = `Comparativo ${channelLabel} Mismo Día Año Anterior por Modelo`;
+      }
+
+      const allChannelCurr = getFilteredRecords({ year: String(currYr), month: 'ALL' }).filter(r => r.channel === channelSel);
       let refEnd = lyDateManuallySet ? parseFlexibleDate(endInput?.value) : null;
 
       if (!refEnd) {
         const monthPool = f.month !== 'ALL'
-          ? allOutCurr.filter(r => r.month === Number(f.month))
-          : allOutCurr;
+          ? allChannelCurr.filter(r => r.month === Number(f.month))
+          : allChannelCurr;
         const latestRec = [...monthPool].sort((a, b) => b.date.localeCompare(a.date))[0];
         if (latestRec) {
           refEnd = { year: latestRec.year, month: latestRec.month, day: latestRec.day, dateISO: latestRec.date };
@@ -2505,8 +2639,8 @@
       }
 
       if (!refEnd) {
-        document.getElementById('lyCompareBadge').textContent = 'SIN DATOS SELL OUT';
-        document.getElementById('lyCompareTableBody').innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin ventas Sell Out para los filtros seleccionados en ${currYr}</td></tr>`;
+        document.getElementById('lyCompareBadge').textContent = `SIN DATOS ${channelLabel.toUpperCase()}`;
+        document.getElementById('lyCompareTableBody').innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin ventas ${channelLabel} para los filtros seleccionados en ${currYr}</td></tr>`;
         return;
       }
 
@@ -2523,8 +2657,8 @@
       document.getElementById('thLyAmtPrev').textContent = `Importe ${targetPrevYr}`;
       document.getElementById('thLyAmtCurr').textContent = `Importe ${targetCurrYr}`;
 
-      const currScope = getFilteredRecords({ year: String(targetCurrYr), month: 'ALL' }).filter(r => r.channel === 'SELL_OUT');
-      const prevScope = getFilteredRecords({ year: String(targetPrevYr), month: 'ALL' }).filter(r => r.channel === 'SELL_OUT');
+      const currScope = getFilteredRecords({ year: String(targetCurrYr), month: 'ALL' }).filter(r => r.channel === channelSel);
+      const prevScope = getFilteredRecords({ year: String(targetPrevYr), month: 'ALL' }).filter(r => r.channel === channelSel);
 
       let currCut = [];
       let prevCut = [];
@@ -2535,7 +2669,7 @@
         currCut = currScope.filter(r => r.month === refEnd.month && r.day === refEnd.day);
         prevCut = prevScope.filter(r => r.month === refEnd.month && r.day === refEnd.day);
         badgeText = `${refEnd.day} ${MONTH_SHORT_ES[refEnd.month].toUpperCase()} (${targetPrevYr} VS ${targetCurrYr})`;
-        subText = `Comparativo puntual del día ${refEnd.day} de ${MONTH_NAMES_ES[refEnd.month]} de ${targetCurrYr} vs mismo día de ${targetPrevYr}`;
+        subText = `${channelLabel}: Comparativo puntual del día ${refEnd.day} de ${MONTH_NAMES_ES[refEnd.month]} de ${targetCurrYr} vs mismo día de ${targetPrevYr}`;
       } else if (mode === 'range' && refStart) {
         const sMd = refStart.month * 100 + refStart.day;
         const eMd = refEnd.month * 100 + refEnd.day;
@@ -2546,12 +2680,12 @@
         currCut = currScope.filter(inRange);
         prevCut = prevScope.filter(inRange);
         badgeText = `${refStart.day} ${MONTH_SHORT_ES[refStart.month].toUpperCase()} AL ${refEnd.day} ${MONTH_SHORT_ES[refEnd.month].toUpperCase()} (${targetPrevYr} VS ${targetCurrYr})`;
-        subText = `Comparativo de rango seleccionado (${refStart.dateISO} al ${refEnd.dateISO}) vs mismo periodo ${targetPrevYr}`;
+        subText = `${channelLabel}: Comparativo de rango seleccionado (${refStart.dateISO} al ${refEnd.dateISO}) vs mismo periodo ${targetPrevYr}`;
       } else {
         currCut = currScope.filter(r => r.month === refEnd.month && r.day <= refEnd.day);
         prevCut = prevScope.filter(r => r.month === refEnd.month && r.day <= refEnd.day);
         badgeText = `1-${refEnd.day} ${MONTH_NAMES_ES[refEnd.month].toUpperCase()} (${targetPrevYr} VS ${targetCurrYr})`;
-        subText = `Corte acumulado del 1 al ${refEnd.day} de ${MONTH_NAMES_ES[refEnd.month]} de ${targetCurrYr} contra mismo periodo de ${targetPrevYr}`;
+        subText = `${channelLabel}: Corte acumulado del 1 al ${refEnd.day} de ${MONTH_NAMES_ES[refEnd.month]} de ${targetCurrYr} contra mismo periodo de ${targetPrevYr}`;
       }
 
       document.getElementById('lyCompareBadge').textContent = badgeText;
@@ -2571,7 +2705,7 @@
 
       const rows = [...mMap.entries()].sort((a, b) => b[1].cAmt - a[1].cAmt || b[1].pAmt - a[1].pAmt);
       if (!rows.length) {
-        document.getElementById('lyCompareTableBody').innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin operaciones Sell Out en este corte para los filtros activos</td></tr>`;
+        document.getElementById('lyCompareTableBody').innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin operaciones ${channelLabel} en este corte para los filtros activos</td></tr>`;
         return;
       }
 
@@ -2582,14 +2716,14 @@
         const gP = v.pPcs > 0 ? Math.round(((v.cPcs - v.pPcs) / v.pPcs) * 100) : (v.cPcs > 0 ? 100 : 0);
         const gA = v.pAmt > 0 ? Math.round(((v.cAmt - v.pAmt) / v.pAmt) * 100) : (v.cAmt > 0 ? 100 : 0);
         return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-4 font-extrabold text-navy-900">${mod}</td>
-            <td class="py-2.5 px-3 text-right text-slate-600">${v.pPcs ? fmtInt.format(v.pPcs) : '—'}</td>
-            <td class="py-2.5 px-3 text-right font-extrabold text-navy-900">${v.cPcs ? fmtInt.format(v.cPcs) : '—'}</td>
-            <td class="py-2.5 px-3 text-right font-bold ${gP >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${gP >= 0 ? '▲' : '▼'} ${gP}%</td>
-            <td class="py-2.5 px-3 text-right text-slate-600">${v.pAmt ? fmtMXN.format(v.pAmt) : '—'}</td>
-            <td class="py-2.5 px-3 text-right font-extrabold text-navy-900">${v.cAmt ? fmtMXN.format(v.cAmt) : '—'}</td>
-            <td class="py-2.5 px-4 text-right font-bold ${gA >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${gA >= 0 ? '▲' : '▼'} ${gA}%</td>
+          <tr class="hover:bg-teal-50/30">
+            <td class="py-2.5 px-4 font-extrabold text-navy-900 border-r border-slate-200/75">${mod}</td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 bg-slate-50/45 ${v.pPcs ? 'text-slate-600 font-semibold' : 'text-slate-300'}">${v.pPcs ? fmtInt.format(v.pPcs) : '—'}</td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 ${v.cPcs ? 'font-extrabold text-navy-900' : 'text-slate-300'}">${v.cPcs ? fmtInt.format(v.cPcs) : '—'}</td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 bg-slate-50/45 font-extrabold ${gP >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${gP >= 0 ? '▲' : '▼'} ${gP}%</td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 ${v.pAmt ? 'text-slate-600 font-semibold' : 'text-slate-300'}">${v.pAmt ? fmtMXN.format(v.pAmt) : '—'}</td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 bg-slate-50/45 ${v.cAmt ? 'font-extrabold text-navy-900' : 'text-slate-300'}">${v.cAmt ? fmtMXN.format(v.cAmt) : '—'}</td>
+            <td class="py-2.5 px-4 text-right font-extrabold ${gA >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${gA >= 0 ? '▲' : '▼'} ${gA}%</td>
           </tr>
         `;
       }).join('');
@@ -2599,12 +2733,12 @@
 
       document.getElementById('lyCompareTableBody').innerHTML = htmlRows + `
         <tr class="bg-[#0B1933] text-white font-black">
-          <td class="py-3 px-4">TOTAL GENERAL</td>
-          <td class="py-3 px-3 text-right">${fmtInt.format(totPP)}</td>
-          <td class="py-3 px-3 text-right">${fmtInt.format(totCP)}</td>
-          <td class="py-3 px-3 text-right ${totGP < 0 ? 'text-rose-400' : 'text-teal-300'}">${totGP}%</td>
-          <td class="py-3 px-3 text-right">${fmtMXN.format(totPA)}</td>
-          <td class="py-3 px-3 text-right">${fmtMXN.format(totCA)}</td>
+          <td class="py-3 px-4 border-r border-slate-700/80">TOTAL GENERAL</td>
+          <td class="py-3 px-3 text-right border-r border-slate-700/80">${fmtInt.format(totPP)}</td>
+          <td class="py-3 px-3 text-right border-r border-slate-700/80">${fmtInt.format(totCP)}</td>
+          <td class="py-3 px-3 text-right border-r border-slate-700/80 ${totGP < 0 ? 'text-rose-400' : 'text-teal-300'}">${totGP}%</td>
+          <td class="py-3 px-3 text-right border-r border-slate-700/80">${fmtMXN.format(totPA)}</td>
+          <td class="py-3 px-3 text-right border-r border-slate-700/80">${fmtMXN.format(totCA)}</td>
           <td class="py-3 px-4 text-right ${totGA < 0 ? 'text-rose-400' : 'text-teal-300'}">${totGA}%</td>
         </tr>
       `;
@@ -2713,87 +2847,98 @@
           }).join('');
 
           return `
-            <tr class="border-b border-slate-100 ${rowBg}">
-              <td class="py-1.5 px-2.5 font-extrabold text-navy-900 sticky left-0 z-10 ${rowBg} border-r border-slate-200/90">${yr}</td>
+            <tr class="${rowBg} border-b border-slate-100 hover:bg-teal-50/30">
+              <td class="py-1.5 px-3 font-extrabold text-navy-900 sticky left-0 ${isCurr ? 'bg-slate-50' : 'bg-white'} z-10 border-r border-slate-200/80">${yr}</td>
               ${cells}
-              <td class="py-1.5 px-2 text-right font-bold bg-slate-100 text-navy-900 border-l border-slate-200">${fmt(h1)}</td>
-              <td class="py-1.5 px-2 text-right font-bold bg-slate-100 text-navy-900">${fmt(h2)}</td>
-              <td class="py-1.5 px-2 text-right font-black bg-sky-100 text-navy-950">${fmt(tot)}</td>
-              <td class="py-1.5 px-2.5 text-right font-black bg-lime-200/90 text-navy-950">${fmt(acum)}</td>
+              <td class="py-1.5 px-2 text-right font-extrabold bg-slate-100/90 text-navy-900 border-l border-slate-200">${fmt(h1)}</td>
+              <td class="py-1.5 px-2 text-right font-extrabold bg-slate-100/90 text-navy-900">${fmt(h2)}</td>
+              <td class="py-1.5 px-2 text-right font-black bg-sky-100/90 text-navy-900">${fmt(tot)}</td>
+              <td class="py-1.5 px-2.5 text-right font-black bg-lime-100/90 text-navy-900">${fmt(acum)}</td>
             </tr>
           `;
         }).join('');
 
-        const difCells = [1,2,3,4,5,6,7,8,9,10,11,12].map((m, idx) => {
-          const cV = sumMetric(sec.ch, targetYr, [m], sec.field);
-          const pV = sumMetric(sec.ch, prevYr, [m], sec.field);
+        const currVals = [1,2,3,4,5,6,7,8,9,10,11,12].map(m => sumMetric(sec.ch, targetYr, [m], sec.field));
+        const prevVals = [1,2,3,4,5,6,7,8,9,10,11,12].map(m => sumMetric(sec.ch, prevYr, [m], sec.field));
+        const cH1 = currVals.slice(0, 6).reduce((a, b) => a + b, 0), pH1 = prevVals.slice(0, 6).reduce((a, b) => a + b, 0);
+        const cH2 = currVals.slice(6, 12).reduce((a, b) => a + b, 0), pH2 = prevVals.slice(6, 12).reduce((a, b) => a + b, 0);
+        const cTot = cH1 + cH2, pTot = pH1 + pH2;
+        const cAc = sumMetric(sec.ch, targetYr, ytdMonths, sec.field), pAc = sumMetric(sec.ch, prevYr, ytdMonths, sec.field);
+
+        const difCells = currVals.map((cv, idx) => {
+          const pv = prevVals[idx];
           const guide = getMonthColGuide(idx, false);
-          if (pV === 0 && cV === 0) return `<td class="py-1.5 px-1.5 text-right ${guide} text-slate-300">—</td>`;
-          const pct = pV > 0 ? Math.round(((cV - pV) / pV) * 100) : 100;
-          return `<td class="py-1.5 px-1.5 text-right ${guide} font-extrabold ${pct >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${pct >= 0 ? '+' : ''}${pct}%</td>`;
+          if (cv === 0 && pv === 0) return `<td class="py-1.5 px-1.5 text-right text-slate-300 ${guide}">—</td>`;
+          const pct = pv !== 0 ? Math.round(((cv - pv) / Math.abs(pv)) * 100) : (cv > 0 ? 100 : -100);
+          return `<td class="py-1.5 px-1.5 text-right font-extrabold ${guide} ${pct >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${pct >= 0 ? '+' : ''}${pct}%</td>`;
         }).join('');
 
-        const c1H = sumMetric(sec.ch, targetYr, [1,2,3,4,5,6], sec.field), p1H = sumMetric(sec.ch, prevYr, [1,2,3,4,5,6], sec.field);
-        const c2H = sumMetric(sec.ch, targetYr, [7,8,9,10,11,12], sec.field), p2H = sumMetric(sec.ch, prevYr, [7,8,9,10,11,12], sec.field);
-        const cTot = c1H + c2H, pTot = p1H + p2H;
-        const cAc = sumMetric(sec.ch, targetYr, ytdMonths, sec.field), pAc = sumMetric(sec.ch, prevYr, ytdMonths, sec.field);
-        const fmtPct = (c, p) => p > 0 ? `${Math.round(((c - p) / p) * 100)}%` : '—';
-        const pctColor = (c, p) => p > 0 && c >= p ? 'text-emerald-300' : 'text-rose-300';
+        const fmtDiffDark = (c, p) => {
+          if (c === 0 && p === 0) return '—';
+          const pct = p !== 0 ? Math.round(((c - p) / Math.abs(p)) * 100) : 100;
+          return `<span class="${pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${pct >= 0 ? '+' : ''}${pct}%</span>`;
+        };
 
         let ticketRowHtml = '';
         if (sec.showTicket) {
-          const tCells = [1,2,3,4,5,6,7,8,9,10,11,12].map((m, idx) => {
+          const mTickets = [1,2,3,4,5,6,7,8,9,10,11,12].map((m, idx) => {
             const a = sumMetric(sec.ch, targetYr, [m], 'amount');
             const u = sumMetric(sec.ch, targetYr, [m], 'units');
-            const vLine = idx < 11 ? 'border-r border-slate-200/70' : '';
-            return `<td class="py-1.5 px-1.5 text-right ${vLine} font-bold ${u > 0 ? 'text-slate-700' : 'text-slate-300'}">${u > 0 ? fmtMXN.format(a / u) : '—'}</td>`;
+            const guide = getMonthColGuide(idx, false);
+            return `<td class="py-1.5 px-1.5 text-right text-slate-600 font-semibold ${guide}">${u > 0 ? fmtMXN.format(a / u) : '—'}</td>`;
           }).join('');
-          const u1H = sumMetric(sec.ch, targetYr, [1,2,3,4,5,6], 'units');
-          const u2H = sumMetric(sec.ch, targetYr, [7,8,9,10,11,12], 'units');
-          const uTot = u1H + u2H;
+          const uH1 = sumMetric(sec.ch, targetYr, [1,2,3,4,5,6], 'units');
+          const uH2 = sumMetric(sec.ch, targetYr, [7,8,9,10,11,12], 'units');
+          const uTot = uH1 + uH2;
+          const uAc = sumMetric(sec.ch, targetYr, ytdMonths, 'units');
+
           ticketRowHtml = `
-            <tr class="bg-slate-100 border-t border-slate-200">
-              <td class="py-1.5 px-2.5 font-bold text-slate-600 sticky left-0 z-10 bg-slate-100 border-r border-slate-200">Ticket Prom.</td>
-              ${tCells}
-              <td class="py-1.5 px-2 text-right font-bold border-l border-slate-200">${u1H > 0 ? fmtMXN.format(c1H / u1H) : '—'}</td>
-              <td class="py-1.5 px-2 text-right font-bold">${u2H > 0 ? fmtMXN.format(c2H / u2H) : '—'}</td>
-              <td class="py-1.5 px-2 text-right font-black bg-sky-200">${uTot > 0 ? fmtMXN.format(cTot / uTot) : '—'}</td>
-              <td class="py-1.5 px-2.5 text-right font-black bg-lime-100">${uTot > 0 ? fmtMXN.format(cTot / uTot) : '—'}</td>
+            <tr class="bg-slate-50/90 border-t border-slate-200 text-[10.5px]">
+              <td class="py-1.5 px-3 font-bold text-slate-600 sticky left-0 bg-slate-50 z-10 border-r border-slate-200/80">Ticket Prom.</td>
+              ${mTickets}
+              <td class="py-1.5 px-2 text-right font-bold bg-slate-100 text-slate-700 border-l border-slate-200">${uH1 > 0 ? fmtMXN.format(cH1 / uH1) : '—'}</td>
+              <td class="py-1.5 px-2 text-right font-bold bg-slate-100 text-slate-700">${uH2 > 0 ? fmtMXN.format(cH2 / uH2) : '—'}</td>
+              <td class="py-1.5 px-2 text-right font-extrabold bg-sky-100 text-navy-900">${uTot > 0 ? fmtMXN.format(cTot / uTot) : '—'}</td>
+              <td class="py-1.5 px-2.5 text-right font-extrabold bg-lime-100 text-navy-900">${uAc > 0 ? fmtMXN.format(cAc / uAc) : '—'}</td>
             </tr>
           `;
         }
 
+        const sharedColGroup = `
+          <colgroup>
+            <col style="width:112px" />
+            <col /><col /><col /><col /><col /><col />
+            <col /><col /><col /><col /><col /><col />
+            <col style="width:76px" />
+            <col style="width:76px" />
+            <col style="width:84px" />
+            <col style="width:92px" />
+          </colgroup>
+        `;
+
         return `
-          <div class="rounded-2xl border border-slate-200 overflow-x-auto shadow-2xs">
-            <table class="w-full min-w-[1180px] table-fixed text-[10px] xl:text-[10.5px] border-collapse tabular-nums whitespace-nowrap">
-              <colgroup>
-                <col class="w-[116px]" />
-                <col /><col /><col /><col /><col /><col />
-                <col /><col /><col /><col /><col /><col />
-                <col class="w-[74px]" />
-                <col class="w-[74px]" />
-                <col class="w-[84px]" />
-                <col class="w-[92px]" />
-              </colgroup>
+          <div class="rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+            <table class="w-full min-w-[1160px] table-fixed text-[11px] border-collapse tabular-nums">
+              ${sharedColGroup}
               <thead>
-                <tr class="${hdrBgCls} text-white font-extrabold uppercase tracking-tight">
-                  <th class="py-2 px-2.5 text-left sticky left-0 z-10 ${hdrBgCls} border-r ${hdrBorderCls} overflow-hidden text-ellipsis">${sec.title}</th>
-                  ${MONTH_SHORT_ES.slice(1).map((m, idx) => `<th class="py-2 px-1 text-right ${hdrMonthTextCls} ${idx < 11 ? `border-r ${hdrBorderCls}` : ''}">${m.toUpperCase()}</th>`).join('')}
-                  <th class="py-2 px-1.5 text-right bg-slate-700 border-l border-slate-600">1H</th>
-                  <th class="py-2 px-1.5 text-right bg-slate-700">2H</th>
-                  <th class="py-2 px-1.5 text-right bg-[#0284C7]">TOTAL</th>
-                  <th class="py-2 px-2 text-right bg-[#0B1933]">ACUMULADO</th>
+                <tr class="${hdrBgCls} text-white font-extrabold uppercase text-[10px] tracking-wide">
+                  <th class="py-2 px-3 text-left sticky left-0 ${hdrBgCls} z-20 border-r ${hdrBorderCls} truncate" title="${sec.title}">${sec.title}</th>
+                  ${['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'].map((m, idx) => `<th class="py-2 px-1.5 text-right ${hdrMonthTextCls} ${idx < 11 ? `border-r ${hdrBorderCls}` : ''}">${m}</th>`).join('')}
+                  <th class="py-2 px-2 text-right bg-slate-700 border-l border-slate-600">1H</th>
+                  <th class="py-2 px-2 text-right bg-slate-700">2H</th>
+                  <th class="py-2 px-2 text-right bg-sky-600">TOTAL</th>
+                  <th class="py-2 px-2.5 text-right bg-slate-900">ACUMULADO</th>
                 </tr>
               </thead>
               <tbody>
                 ${yearRowsHtml}
-                <tr class="bg-white font-extrabold border-b border-slate-200">
-                  <td class="py-1.5 px-2.5 text-slate-600 sticky left-0 z-10 bg-white border-r border-slate-200/90">DIF</td>
+                <tr class="bg-white font-bold border-t border-slate-200">
+                  <td class="py-1.5 px-3 font-extrabold text-slate-600 sticky left-0 bg-white z-10 border-r border-slate-200/80">DIF</td>
                   ${difCells}
-                  <td class="py-1.5 px-1.5 text-right bg-[#0B1933] ${pctColor(c1H, p1H)} border-l border-slate-700">${fmtPct(c1H, p1H)}</td>
-                  <td class="py-1.5 px-1.5 text-right bg-[#0B1933] ${pctColor(c2H, p2H)}">${fmtPct(c2H, p2H)}</td>
-                  <td class="py-1.5 px-1.5 text-right bg-[#0B1933] ${pctColor(cTot, pTot)}">${fmtPct(cTot, pTot)}</td>
-                  <td class="py-1.5 px-2 text-right bg-sky-200 font-black ${pAc > 0 && cAc >= pAc ? 'text-emerald-800' : 'text-rose-700'}">${fmtPct(cAc, pAc)}</td>
+                  <td class="py-1.5 px-2 text-right font-extrabold bg-[#0B1933] border-l border-slate-700">${fmtDiffDark(cH1, pH1)}</td>
+                  <td class="py-1.5 px-2 text-right font-extrabold bg-[#0B1933]">${fmtDiffDark(cH2, pH2)}</td>
+                  <td class="py-1.5 px-2 text-right font-extrabold bg-[#0B1933]">${fmtDiffDark(cTot, pTot)}</td>
+                  <td class="py-1.5 px-2.5 text-right font-extrabold bg-sky-100 text-navy-900">${pAc !== 0 ? `${Math.round(((cAc - pAc) / Math.abs(pAc)) * 100)}%` : '—'}</td>
                 </tr>
                 ${ticketRowHtml}
               </tbody>
@@ -2805,296 +2950,167 @@
 
     function exportScorecardToExcel() {
       if (!currentUser || !currentUser.canDownload) return showToast('Tu perfil no tiene permiso de descarga.');
+      if (typeof XLSX === 'undefined') return showToast('Librería Excel no disponible');
+      const targetYr = Number(getGlobalFilters().year);
+      const baseRows = getFilteredRecords({ year: 'ALL', month: 'ALL' });
+      const years = [...new Set(baseRows.map(r => r.year))].sort((a, b) => a - b).slice(-5);
+      if (!years.length) return showToast('Sin datos para exportar');
+
       const wb = XLSX.utils.book_new();
-      document.querySelectorAll('#scorecardTablesContainer table').forEach((tbl, idx) => {
-        const ws = XLSX.utils.table_to_sheet(tbl);
-        XLSX.utils.book_append_sheet(wb, ws, `Scorecard_${idx + 1}`);
+      const blocks = [
+        { name: 'SellIn_Piezas', ch: 'SELL_IN', field: 'units' },
+        { name: 'SellIn_Importes', ch: 'SELL_IN', field: 'amount' },
+        { name: 'SellOut_Piezas', ch: 'SELL_OUT', field: 'units' },
+        { name: 'SellOut_Importes', ch: 'SELL_OUT', field: 'amount' }
+      ];
+      blocks.forEach(b => {
+        const aoa = [['Año', 'ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC', '1H', '2H', 'TOTAL']];
+        years.forEach(yr => {
+          const mVals = [1,2,3,4,5,6,7,8,9,10,11,12].map(m => baseRows.filter(r => r.channel === b.ch && r.year === yr && r.month === m).reduce((s, r) => s + r[b.field], 0));
+          const h1 = mVals.slice(0, 6).reduce((x, y) => x + y, 0);
+          const h2 = mVals.slice(6, 12).reduce((x, y) => x + y, 0);
+          aoa.push([yr, ...mVals, h1, h2, h1 + h2]);
+        });
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), b.name);
       });
-      XLSX.writeFile(wb, `Scorecard_Colchones_America.xlsx`);
+      XLSX.writeFile(wb, `Scorecard_Colchones_America_${targetYr}.xlsx`);
       showToast('Scorecard exportado a Excel');
     }
 
     // ---------------------------------------------------------
-    // 8. MÓDULO 3: SHARE X MARCA Y EXTRACCIÓN DE PESTAÑA LOGOS
+    // 8. MÓDULO 3: SHARE X MARCA MULTI-CLIENTE & LOGOS EMBEDDED
     // ---------------------------------------------------------
     let shareExcelReports = [];
-    let shareUiInitialized = false;
     let customBrandLogosMap = {};
     const processedLogoDataCache = new Map();
-    const EXTRA_BRAND_PALETTE = ['#2563EB', '#EC4899', '#8B5CF6', '#F97316', '#14B8A6', '#6366F1', '#84CC16', '#E11D48'];
+    const EXTRA_BRAND_PALETTE = ['#0D9488', '#EC4899', '#F97316', '#3B82F6', '#84CC16', '#6366F1', '#14B8A6'];
 
-    function isExcludedShareTotalBrand(idOrLabel) {
-      const n = normalizeText(idOrLabel);
-      return n.includes('total') || n.includes('registrado') || n === 'suma';
-    }
-
-    function getAllKnownShareBrands() {
-      const map = new Map();
-      OFFICIAL_SHARE_BRANDS.forEach(b => map.set(b.id, b));
-      shareExcelReports.forEach(rep => {
-        Object.keys(rep.brands || {}).forEach((bId, idx) => {
-          const label = (rep.brandLabels && rep.brandLabels[bId]) || bId.replace(/_/g, ' ').toUpperCase();
-          if (isExcludedShareTotalBrand(bId) || isExcludedShareTotalBrand(label)) return;
-          if (!map.has(bId)) {
-            const color = EXTRA_BRAND_PALETTE[idx % EXTRA_BRAND_PALETTE.length];
-            map.set(bId, {
-              id: bId,
-              name: label,
-              color,
-              textColorOnWhite: color,
-              darkText: false,
-              defaultVal: 0,
-              aliases: [normalizeText(label)]
-            });
-          }
-        });
-      });
-      return [...map.values()];
-    }
-
-    function renderShareInputsGrid() {
-      const grid = document.getElementById('shareBrandInputsGrid');
-      if (!grid) return;
-      const allBrands = getAllKnownShareBrands();
-      grid.innerHTML = allBrands.map(b => `
-        <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-          <span class="w-3.5 h-3.5 rounded shrink-0" style="background:${b.color}"></span>
-          <label for="shareInput_${b.id}" class="text-xs font-extrabold text-navy-900 flex-1 truncate">${b.name}</label>
-          <div class="relative w-36">
-            <span class="absolute left-2.5 top-1.5 text-xs font-bold text-slate-400">$</span>
-            <input type="number" id="shareInput_${b.id}" value="${b.defaultVal || 0}" min="0" step="1" oninput="renderShareSlide()"
-                   class="w-full pl-6 pr-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-extrabold text-right text-navy-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-500" />
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function formatSpanishDateParts(isoStr) {
-      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) {
-        return { short: '30 NOV 2026', long: '30 de noviembre de 2026' };
-      }
-      const [y, m, d] = isoStr.split('-').map(Number);
-      const mShort = (MONTH_SHORT_ES[m] || 'NOV').toUpperCase();
-      const mLong = (MONTH_NAMES_ES[m] || 'noviembre').toLowerCase();
-      return {
-        short: `${String(d).padStart(2, '0')} ${mShort} ${y}`,
-        long: `${d} de ${mLong} de ${y}`
-      };
-    }
-
-    function syncSharePeriodLabels() {
-      const endIso = document.getElementById('shareEndDate')?.value || '2026-11-30';
-      if (/^\d{4}-\d{2}-\d{2}$/.test(endIso)) {
-        const [y, m] = endIso.split('-').map(Number);
-        const inp = document.getElementById('sharePeriodLabel');
-        if (inp) inp.value = `${(MONTH_SHORT_ES[m] || 'NOV').toUpperCase()} ${y}`;
-      }
-      renderShareSlide();
-    }
-
-    function toggleShareEditorPanel() {
-      const panel = document.getElementById('shareEditorPanel');
-      if (panel) panel.classList.toggle('hidden');
-    }
-
-    function clearShareAmounts() {
-      getAllKnownShareBrands().forEach(b => {
-        const inp = document.getElementById(`shareInput_${b.id}`);
-        if (inp) inp.value = 0;
-      });
-      renderShareSlide();
-    }
-
-    function getCurrentShareEntries() {
-      const allBrands = getAllKnownShareBrands();
-      return allBrands.map(b => {
-        const inp = document.getElementById(`shareInput_${b.id}`);
-        const val = inp ? parseNum(inp.value) : (b.defaultVal || 0);
-        return { ...b, sales: val };
-      });
-    }
-
-    function initShareModuleUI() {
-      if (shareUiInitialized) return;
-      shareUiInitialized = true;
-
-      renderShareInputsGrid();
-      refreshShareSelectors();
-
-      if (shareExcelReports.length > 0) {
-        const withData = shareExcelReports.find(r => Object.entries(r.brands || {}).some(([k, v]) => !isExcludedShareTotalBrand(k) && Number(v) > 0)) || shareExcelReports[0];
-        const selC = document.getElementById('shareFilterClient');
-        const selY = document.getElementById('shareFilterYear');
-        const selM = document.getElementById('shareFilterMonth');
-        if (selC && withData.client) selC.value = withData.client;
-        if (selY && withData.year) selY.value = String(withData.year);
-        if (selM && withData.month) selM.value = String(withData.month);
-        applyDynamicShareSelection(true);
-      } else {
-        syncSharePeriodLabels();
-      }
-    }
-
-    function refreshShareSelectors() {
-      const selC = document.getElementById('shareFilterClient');
-      if (selC) {
-        const clientSet = new Set([
-          OFFICIAL_GNC_CLIENT,
-          ...shareExcelReports.map(r => r.client).filter(Boolean),
-          ...(masterCatalog.clients || [])
-        ]);
-        const cList = [...clientSet].sort();
-        const prevC = selC.value;
-        selC.innerHTML = cList.map(c => `<option value="${c}" class="text-navy-900">${c}</option>`).join('');
-        if (cList.includes(prevC)) selC.value = prevC;
-        else if (cList.includes(OFFICIAL_GNC_CLIENT)) selC.value = OFFICIAL_GNC_CLIENT;
-      }
-
-      const selY = document.getElementById('shareFilterYear');
-      if (selY) {
-        const yrs = [...new Set([2026, 2025, ...shareExcelReports.map(r => r.year).filter(Boolean)])].sort((a, b) => b - a);
-        const prev = selY.value;
-        selY.innerHTML = yrs.map(y => `<option value="${y}" class="text-navy-900">${y}</option>`).join('');
-        if (yrs.includes(Number(prev))) selY.value = prev;
-      }
-    }
-
-    function applyDynamicShareSelection(silent = false) {
-      const clientSel = document.getElementById('shareFilterClient')?.value || OFFICIAL_GNC_CLIENT;
-      const yr = Number(document.getElementById('shareFilterYear')?.value || 2026);
-      const mo = document.getElementById('shareFilterMonth')?.value || 'ALL';
-
-      const hdrBadge = document.getElementById('shareHeaderClientBadge');
-      const slideTitle = document.getElementById('slideMainTitle');
-      if (hdrBadge) hdrBadge.textContent = clientSel;
-      if (slideTitle) slideTitle.textContent = `SHARE X MARCA • ${clientSel}`;
-
-      const allBrands = getAllKnownShareBrands();
-
-      if (!shareExcelReports.length) {
-        if (!silent) showToast('Carga un archivo Excel con pestaña Share o usa Captura Rápida');
-        renderShareSlide();
-        return;
-      }
-
-      const clientReports = shareExcelReports.filter(r => (r.client || OFFICIAL_GNC_CLIENT) === clientSel && r.year === yr);
-
-      if (mo === 'ALL') {
-        if (!clientReports.length) {
-          allBrands.forEach(b => {
-            const inp = document.getElementById(`shareInput_${b.id}`);
-            if (inp) inp.value = 0;
-          });
-          document.getElementById('sharePeriodLabel').value = `ACUMULADO ${yr}`;
-          renderShareSlide();
-          return;
-        }
-        const sumMap = {};
-        clientReports.forEach(rep => {
-          Object.entries(rep.brands || {}).forEach(([k, v]) => {
-            if (!isExcludedShareTotalBrand(k)) sumMap[k] = (sumMap[k] || 0) + Number(v || 0);
-          });
-        });
-        allBrands.forEach(b => {
-          const inp = document.getElementById(`shareInput_${b.id}`);
-          if (inp) inp.value = Math.round(sumMap[b.id] || 0);
-        });
-        const sortedEnd = [...clientReports].sort((a, b) => (b.endDate || '').localeCompare(a.endDate || ''));
-        if (sortedEnd[0]?.endDate) document.getElementById('shareEndDate').value = sortedEnd[0].endDate;
-        document.getElementById('shareStartDate').value = `${yr}-01-01`;
-        document.getElementById('sharePeriodLabel').value = `ACUMULADO ANUAL ${yr}`;
-        renderShareSlide();
-        if (!silent) showToast(`Mostrando Acumulado Anual ${yr} de ${clientSel}`);
-      } else {
-        const moNum = Number(mo);
-        const match = clientReports.find(r => r.month === moNum);
-        if (!match) {
-          allBrands.forEach(b => {
-            const inp = document.getElementById(`shareInput_${b.id}`);
-            if (inp) inp.value = 0;
-          });
-          const lastD = new Date(yr, moNum, 0).getDate();
-          document.getElementById('shareStartDate').value = `${yr}-${String(moNum).padStart(2, '0')}-01`;
-          document.getElementById('shareEndDate').value = `${yr}-${String(moNum).padStart(2, '0')}-${String(lastD).padStart(2, '0')}`;
-          document.getElementById('sharePeriodLabel').value = `${MONTH_SHORT_ES[moNum].toUpperCase()} ${yr}`;
-          renderShareSlide();
-          return;
-        }
-        allBrands.forEach(b => {
-          const inp = document.getElementById(`shareInput_${b.id}`);
-          if (inp) inp.value = Math.round((match.brands && match.brands[b.id]) || 0);
-        });
-        document.getElementById('shareStartDate').value = match.startDate;
-        document.getElementById('shareEndDate').value = match.endDate;
-        document.getElementById('sharePeriodLabel').value = match.periodLabel;
-        renderShareSlide();
-        if (!silent) showToast(`Mostrando ${match.periodLabel} • ${clientSel}`);
-      }
+    function isExcludedShareTotalBrand(str) {
+      const n = normalizeText(str);
+      return !n || n === 'total' || n === 'tot' || n.includes('total registrado') || n.includes('total general') || n.includes('subtotal') || n.startsWith('total ');
     }
 
     function processLoadedBrandLogo(imgEl, isAppIcon = false) {
-      try {
-        if (!imgEl || !imgEl.naturalWidth || imgEl.dataset.processed === '1') return;
-        const srcKey = `${isAppIcon ? 'app_' : 'brand_'}${imgEl.src.slice(0, 120)}_${imgEl.src.length}`;
-        if (processedLogoDataCache.has(srcKey)) {
-          imgEl.dataset.processed = '1';
-          imgEl.src = processedLogoDataCache.get(srcKey);
+      if (!imgEl || !imgEl.src || imgEl.dataset.bgCleaned === '1') return;
+      imgEl.dataset.bgCleaned = '1';
+
+      if (isAppIcon) {
+        const cKey = 'APP::' + imgEl.src.slice(0, 140);
+        if (processedLogoDataCache.has(cKey)) {
+          imgEl.src = processedLogoDataCache.get(cKey);
           return;
         }
-        const maxDim = 420;
-        const scale = Math.min(1, maxDim / Math.max(imgEl.naturalWidth, imgEl.naturalHeight));
-        const w = Math.max(1, Math.round(imgEl.naturalWidth * scale));
-        const h = Math.max(1, Math.round(imgEl.naturalHeight * scale));
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        ctx.drawImage(imgEl, 0, 0, w, h);
+        try {
+          const w = imgEl.naturalWidth || 0;
+          const h = imgEl.naturalHeight || 0;
+          if (w < 8 || h < 8) return;
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(imgEl, 0, 0);
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const d = imgData.data;
 
-        const imgData = ctx.getImageData(0, 0, w, h);
+          let minX = w, minY = h, maxX = 0, maxY = 0;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const i = (y * w + x) * 4;
+              const isWhiteBg = d[i + 3] < 20 || (d[i] > 236 && d[i + 1] > 236 && d[i + 2] > 236);
+              if (!isWhiteBg) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          if (maxX > minX + 12 && maxY > minY + 12) {
+            const cw = maxX - minX + 1;
+            const ch = maxY - minY + 1;
+            const out = document.createElement('canvas');
+            out.width = cw;
+            out.height = ch;
+            out.getContext('2d').drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
+            const cleanUrl = out.toDataURL('image/png');
+            processedLogoDataCache.set(cKey, cleanUrl);
+            imgEl.src = cleanUrl;
+          }
+        } catch (err) {}
+        return;
+      }
+
+      const cacheKey = imgEl.src.slice(0, 140);
+      if (processedLogoDataCache.has(cacheKey)) {
+        imgEl.src = processedLogoDataCache.get(cacheKey);
+        return;
+      }
+
+      try {
+        const w = imgEl.naturalWidth || 0;
+        const h = imgEl.naturalHeight || 0;
+        if (w < 8 || h < 8) return;
+
+        const maxDim = 260;
+        const scale = Math.min(1, maxDim / Math.max(w, h));
+        const cw = Math.max(1, Math.round(w * scale));
+        const ch = Math.max(1, Math.round(h * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = cw;
+        canvas.height = ch;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(imgEl, 0, 0, cw, ch);
+
+        const imgData = ctx.getImageData(0, 0, cw, ch);
         const data = imgData.data;
 
-        const isBgPixel = (idx) => {
-          const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
-          if (a < 25) return true;
-          const isWhite = r > 228 && g > 228 && b > 228;
-          const isCheckerGrey = Math.abs(r - g) < 12 && Math.abs(g - b) < 12 && r >= 175 && r <= 235;
-          return isWhite || isCheckerGrey;
-        };
+        const corners = [
+          [0, 0], [cw - 1, 0], [0, ch - 1], [cw - 1, ch - 1],
+          [Math.floor(cw / 2), 0], [0, Math.floor(ch / 2)], [cw - 1, Math.floor(ch / 2)]
+        ];
+        const hasLightOuterBg = corners.some(([x, y]) => {
+          const i = (y * cw + x) * 4;
+          return data[i + 3] > 200 && data[i] > 235 && data[i + 1] > 235 && data[i + 2] > 235;
+        });
 
-        const visited = new Uint8Array(w * h);
-        const queue = new Int32Array(w * h);
-        let head = 0, tail = 0;
+        if (hasLightOuterBg) {
+          const visited = new Uint8Array(cw * ch);
+          const stack = [];
+          const tryPush = (x, y) => {
+            if (x < 0 || y < 0 || x >= cw || y >= ch) return;
+            const idx = y * cw + x;
+            if (visited[idx]) return;
+            const i = idx * 4;
+            if (data[i] > 235 && data[i + 1] > 235 && data[i + 2] > 235) {
+              visited[idx] = 1;
+              stack.push(idx);
+            }
+          };
 
-        const tryEnqueue = (x, y) => {
-          if (x < 0 || x >= w || y < 0 || y >= h) return;
-          const pos = y * w + x;
-          if (visited[pos]) return;
-          visited[pos] = 1;
-          if (isBgPixel(pos * 4)) {
-            queue[tail++] = pos;
+          for (let x = 0; x < cw; x++) { tryPush(x, 0); tryPush(x, ch - 1); }
+          for (let y = 0; y < ch; y++) { tryPush(0, y); tryPush(cw - 1, y); }
+
+          while (stack.length > 0) {
+            const idx = stack.pop();
+            const x = idx % cw;
+            const y = (idx - x) / cw;
+            data[idx * 4 + 3] = 0;
+            tryPush(x + 1, y);
+            tryPush(x - 1, y);
+            tryPush(x, y + 1);
+            tryPush(x, y - 1);
           }
-        };
-
-        for (let x = 0; x < w; x++) { tryEnqueue(x, 0); tryEnqueue(x, h - 1); }
-        for (let y = 0; y < h; y++) { tryEnqueue(0, y); tryEnqueue(w - 1, y); }
-
-        while (head < tail) {
-          const pos = queue[head++];
-          data[pos * 4 + 3] = 0;
-          const x = pos % w;
-          const y = (pos - x) / w;
-          tryEnqueue(x + 1, y);
-          tryEnqueue(x - 1, y);
-          tryEnqueue(x, y + 1);
-          tryEnqueue(x, y - 1);
+          ctx.putImageData(imgData, 0, 0);
         }
 
-        let minX = w, minY = h, maxX = -1, maxY = -1;
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            const idx = (y * w + x) * 4;
-            if (data[idx + 3] > 25) {
+        let minX = cw, minY = ch, maxX = 0, maxY = 0;
+        let hasOpaque = false;
+        for (let y = 0; y < ch; y++) {
+          for (let x = 0; x < cw; x++) {
+            const a = data[(y * cw + x) * 4 + 3];
+            if (a > 24) {
+              hasOpaque = true;
               if (x < minX) minX = x;
               if (x > maxX) maxX = x;
               if (y < minY) minY = y;
@@ -3102,326 +3118,436 @@
             }
           }
         }
-        ctx.putImageData(imgData, 0, 0);
 
-        if (maxX > minX && maxY > minY) {
-          const pad = isAppIcon ? 0 : 2;
-          const cw = Math.min(w, (maxX - minX + 1) + pad * 2);
-          const ch = Math.min(h, (maxY - minY + 1) + pad * 2);
-          const outCanvas = document.createElement('canvas');
-          outCanvas.width = cw;
-          outCanvas.height = ch;
-          outCanvas.getContext('2d').drawImage(canvas, Math.max(0, minX - pad), Math.max(0, minY - pad), cw, ch, 0, 0, cw, ch);
-          const cleanUrl = outCanvas.toDataURL('image/png');
-          processedLogoDataCache.set(srcKey, cleanUrl);
-          imgEl.dataset.processed = '1';
+        if (hasOpaque && maxX > minX && maxY > minY) {
+          const pad = 2;
+          const sx = Math.max(0, minX - pad);
+          const sy = Math.max(0, minY - pad);
+          const sw = Math.min(cw - sx, (maxX - minX + 1) + pad * 2);
+          const sh = Math.min(ch - sy, (maxY - minY + 1) + pad * 2);
+          const trimCanvas = document.createElement('canvas');
+          trimCanvas.width = sw;
+          trimCanvas.height = sh;
+          trimCanvas.getContext('2d').drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+          const cleanUrl = trimCanvas.toDataURL('image/png');
+          processedLogoDataCache.set(cacheKey, cleanUrl);
           imgEl.src = cleanUrl;
         }
-      } catch (e) {}
-    }
-
-    function handleBrandLogoError(imgEl) {
-      if (imgEl && imgEl.parentElement) {
-        imgEl.parentElement.innerHTML = '';
-      }
-    }
-
-    function matchBrandKeyFromText(rawText) {
-      const normName = normalizeText(rawText);
-      if (!normName) return null;
-      if (normName.includes('colchoboard') || normName.includes('colcho board') || normName.includes('icono') || normName.includes('app') || normName.includes('pwa') || normName.includes('sistema')) {
-        return '__app_icon__';
-      }
-      if (normName.includes('spring')) return 'spring_air';
-      if (normName.includes('america') || normName.includes('américa')) return 'america';
-      if (normName.includes('sealy')) return 'sealy';
-      if (normName.includes('restonic') || normName.includes('regiomontana')) return 'restonic';
-      if (normName.includes('therapedic') || normName.includes('terapedic')) return 'therapedic';
-      if (normName.includes('milenium') || normName.includes('millenium')) return 'milenium';
-      if (normName.includes('atlas')) return 'atlas';
-      if (normName.includes('wendy') || normName.includes('serta')) return 'brand_wendy_serta';
-      if (normName.includes('carreiro')) return 'brand_carreiro';
-      if (normName.includes('suecia')) return 'brand_suecia';
-      if (normName.includes('marcas propias') || normName.includes('otros') || normName.includes('generico')) return 'brand_marcas_propias';
-      const extraMatch = getAllKnownShareBrands().find(b => b.aliases && b.aliases.some(al => normName.includes(al)));
-      return extraMatch ? extraMatch.id : null;
+      } catch (err) {}
     }
 
     async function extractEmbeddedLogosFromWorkbook(arrayBuffer, wb) {
-      const resultLogos = {};
+      const extracted = {};
       const logs = [];
-      if (typeof JSZip === 'undefined') return { logos: resultLogos, logs };
+      if (typeof JSZip === 'undefined' || !wb) return { logos: extracted, logs };
 
       try {
         const zip = await JSZip.loadAsync(arrayBuffer);
-        const mediaFiles = Object.keys(zip.files).filter(f => f.startsWith('xl/media/') && !zip.files[f].dir);
-        if (!mediaFiles.length) return { logos: resultLogos, logs };
+        const logoSheetName = wb.SheetNames.find(n => normalizeText(n).includes('logo'));
+        if (!logoSheetName) return { logos: extracted, logs };
 
-        const mediaDataUrls = {};
-        for (const mf of mediaFiles) {
-          const ext = mf.split('.').pop().toLowerCase();
-          const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg'
-            : (ext === 'svg' ? 'image/svg+xml' : (ext === 'webp' ? 'image/webp' : 'image/png'));
-          const b64 = await zip.files[mf].async('base64');
-          mediaDataUrls[mf.replace(/^xl\//, '')] = `data:${mime};base64,${b64}`;
-        }
+        const sheetIdx = wb.SheetNames.indexOf(logoSheetName) + 1;
+        const aoaLogos = XLSX.utils.sheet_to_json(wb.Sheets[logoSheetName], { header: 1, defval: '' });
 
-        const logosSheetIdx = wb.SheetNames.findIndex(n => normalizeText(n).includes('logo'));
-        if (logosSheetIdx < 0) return { logos: resultLogos, logs };
+        const rowLabelMap = new Map();
+        const dispIdToLabel = new Map();
 
-        const logosSheetName = wb.SheetNames[logosSheetIdx];
-        const wsLogos = wb.Sheets[logosSheetName];
-        const aoaLogos = XLSX.utils.sheet_to_json(wsLogos, { header: 1, defval: '' });
-        const parser = new DOMParser();
-
-        if (zip.files['xl/cellimages.xml']) {
-          const ciXml = await zip.files['xl/cellimages.xml'].async('text');
-          const ciRelsXml = await zip.files['xl/_rels/cellimages.xml.rels']?.async('text') || '';
-          const ciDoc = parser.parseFromString(ciXml, 'application/xml');
-          const ciRelsDoc = ciRelsXml ? parser.parseFromString(ciRelsXml, 'application/xml') : null;
-          const ciRelMap = {};
-          if (ciRelsDoc) {
-            [...ciRelsDoc.getElementsByTagName('Relationship')].forEach(el => {
-              ciRelMap[el.getAttribute('Id')] = el.getAttribute('Target').replace(/^\/?xl\//, '').replace(/^\.\.\//, '');
-            });
-          }
-
-          const dispImgToDataUrl = {};
-          const cellImgNodes = [...ciDoc.getElementsByTagName('etc:cellImage'), ...ciDoc.getElementsByTagName('cellImage')];
-          cellImgNodes.forEach(node => {
-            const cNvPr = node.getElementsByTagName('xdr:cNvPr')[0] || node.getElementsByTagName('cNvPr')[0];
-            const blip = node.getElementsByTagName('a:blip')[0] || node.getElementsByTagName('blip')[0];
-            const imgName = cNvPr?.getAttribute('name') || '';
-            const rId = blip?.getAttribute('r:embed') || blip?.getAttribute('embed') || '';
-            const target = ciRelMap[rId];
-            if (imgName && target && mediaDataUrls[target]) {
-              dispImgToDataUrl[imgName] = mediaDataUrls[target];
-            }
+        aoaLogos.forEach((row, rIdx) => {
+          const texts = (row || []).map(c => String(c ?? '').trim()).filter(Boolean);
+          const label = texts.find(t => !/^=/.test(t) && !/^\d+$/.test(t));
+          if (label) rowLabelMap.set(rIdx, label);
+          (row || []).forEach(c => {
+            const m = String(c ?? '').match(/DISPIMG\s*\(\s*"([^"]+)"/i);
+            if (m && label) dispIdToLabel.set(m[1], label);
           });
+        });
 
-          Object.entries(wsLogos).forEach(([cellAddr, cellObj]) => {
-            if (cellAddr.startsWith('!')) return;
-            const formulaStr = String(cellObj?.f || cellObj?.v || '');
-            const m = formulaStr.match(/DISPIMG\s*\(\s*"([^"]+)"/i);
-            if (m && dispImgToDataUrl[m[1]]) {
-              const decoded = XLSX.utils.decode_cell(cellAddr);
-              const rowArr = aoaLogos[decoded.r] || [];
-              for (let c = 0; c < rowArr.length; c++) {
-                if (c === decoded.c) continue;
-                const bk = matchBrandKeyFromText(rowArr[c]);
-                if (bk) {
-                  resultLogos[bk] = dispImgToDataUrl[m[1]];
-                  break;
-                }
-              }
-            }
-          });
-        }
+        const mediaCache = new Map();
+        const loadMediaDataUrl = async (targetPath) => {
+          const cleanPath = targetPath.replace(/^\/+/, '').replace(/^\.\.\//, 'xl/');
+          const fullPath = cleanPath.startsWith('xl/') ? cleanPath : `xl/${cleanPath}`;
+          if (mediaCache.has(fullPath)) return mediaCache.get(fullPath);
+          const entry = zip.file(fullPath);
+          if (!entry) return null;
+          const b64 = await entry.async('base64');
+          const ext = fullPath.split('.').pop().toLowerCase();
+          const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : (ext === 'svg' ? 'image/svg+xml' : 'image/png');
+          const url = `data:${mime};base64,${b64}`;
+          mediaCache.set(fullPath, url);
+          return url;
+        };
 
-        const wbXml = await zip.files['xl/workbook.xml']?.async('text') || '';
-        const wbRelsXml = await zip.files['xl/_rels/workbook.xml.rels']?.async('text') || '';
-
-        let sheetTarget = `worksheets/sheet${logosSheetIdx + 1}.xml`;
-        if (wbXml && wbRelsXml) {
-          const wbDoc = parser.parseFromString(wbXml, 'application/xml');
-          const relsDoc = parser.parseFromString(wbRelsXml, 'application/xml');
-          const sheets = [...wbDoc.getElementsByTagName('sheet')];
-          const targetSheetNode = sheets[logosSheetIdx];
-          const rId = targetSheetNode?.getAttribute('r:id') || targetSheetNode?.getAttribute('id');
-          if (rId) {
-            const relNode = [...relsDoc.getElementsByTagName('Relationship')].find(el => el.getAttribute('Id') === rId);
-            const t = relNode?.getAttribute('Target') || '';
-            if (t) sheetTarget = t.replace(/^\/?xl\//, '');
+        const mapLabelToTargetKey = (rawLabel) => {
+          const n = normalizeText(rawLabel);
+          if (!n) return null;
+          if (n.includes('colchoboard') || n.includes('colcho board') || n.includes('icono app') || n.includes('app icon') || n === 'pwa' || n === 'logo app') {
+            return '__app_icon__';
           }
-        }
+          const bMeta = matchOrCreateBrandMeta(rawLabel, 0);
+          return bMeta ? bMeta.id : null;
+        };
 
-        const sheetRelsPath = `xl/${sheetTarget.replace('worksheets/', 'worksheets/_rels/')}.rels`;
-        const sheetRelsXml = await zip.files[sheetRelsPath]?.async('text') || '';
-        let drawingTarget = '';
-        if (sheetRelsXml) {
-          const sRelsDoc = parser.parseFromString(sheetRelsXml, 'application/xml');
-          const drawRel = [...sRelsDoc.getElementsByTagName('Relationship')].find(el => (el.getAttribute('Type') || '').includes('drawing'));
-          if (drawRel) {
-            drawingTarget = drawRel.getAttribute('Target').replace(/^\/?xl\//, '').replace(/^\.\.\//, '');
-          }
-        }
-
-        if (!drawingTarget) {
-          const allDrawings = Object.keys(zip.files).filter(f => f.startsWith('xl/drawings/drawing') && f.endsWith('.xml'));
-          if (allDrawings.length === 1) drawingTarget = allDrawings[0].replace(/^xl\//, '');
-        }
-
-        if (drawingTarget && zip.files[`xl/${drawingTarget}`]) {
-          const drawXml = await zip.files[`xl/${drawingTarget}`].async('text');
-          const drawRelsPath = `xl/${drawingTarget.replace('drawings/', 'drawings/_rels/')}.rels`;
-          const drawRelsXml = await zip.files[drawRelsPath]?.async('text') || '';
-          const drawDoc = parser.parseFromString(drawXml, 'application/xml');
-          const drawRelsDoc = drawRelsXml ? parser.parseFromString(drawRelsXml, 'application/xml') : null;
+        if (dispIdToLabel.size > 0 && zip.file('xl/cellimages.xml') && zip.file('xl/_rels/cellimages.xml.rels')) {
+          const ciXml = await zip.file('xl/cellimages.xml').async('text');
+          const ciRelsXml = await zip.file('xl/_rels/cellimages.xml.rels').async('text');
+          const doc = new DOMParser().parseFromString(ciXml, 'application/xml');
+          const relDoc = new DOMParser().parseFromString(ciRelsXml, 'application/xml');
 
           const relMap = {};
-          if (drawRelsDoc) {
-            [...drawRelsDoc.getElementsByTagName('Relationship')].forEach(el => {
-              relMap[el.getAttribute('Id')] = el.getAttribute('Target').replace(/^\/?xl\//, '').replace(/^\.\.\//, '');
-            });
+          relDoc.querySelectorAll('Relationship').forEach(rel => {
+            relMap[rel.getAttribute('Id')] = rel.getAttribute('Target');
+          });
+
+          const cellImages = doc.querySelectorAll('cellImage');
+          for (const ci of cellImages) {
+            const cNvPr = ci.querySelector('cNvPr');
+            const blip = ci.querySelector('blip');
+            const nameAttr = cNvPr ? cNvPr.getAttribute('name') : '';
+            const embedId = blip ? (blip.getAttribute('r:embed') || blip.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'embed')) : '';
+            const label = dispIdToLabel.get(nameAttr);
+            const target = relMap[embedId];
+            if (label && target) {
+              const tKey = mapLabelToTargetKey(label);
+              const dUrl = await loadMediaDataUrl(target);
+              if (tKey && dUrl) extracted[tKey] = dUrl;
+            }
           }
+        }
 
-          const anchors = [
-            ...drawDoc.getElementsByTagName('xdr:twoCellAnchor'),
-            ...drawDoc.getElementsByTagName('xdr:oneCellAnchor'),
-            ...drawDoc.getElementsByTagName('twoCellAnchor'),
-            ...drawDoc.getElementsByTagName('oneCellAnchor')
-          ];
-
-          anchors.forEach(anc => {
-            const fromNode = anc.getElementsByTagName('xdr:from')[0] || anc.getElementsByTagName('from')[0];
-            const toNode = anc.getElementsByTagName('xdr:to')[0] || anc.getElementsByTagName('to')[0];
-            const rowFromNode = fromNode?.getElementsByTagName('xdr:row')[0] || fromNode?.getElementsByTagName('row')[0];
-            const rowToNode = toNode?.getElementsByTagName('xdr:row')[0] || toNode?.getElementsByTagName('row')[0];
-            const colNode = fromNode?.getElementsByTagName('xdr:col')[0] || fromNode?.getElementsByTagName('col')[0];
-            const blipNode = anc.getElementsByTagName('a:blip')[0] || anc.getElementsByTagName('blip')[0];
-            const cNvPr = anc.getElementsByTagName('xdr:cNvPr')[0] || anc.getElementsByTagName('cNvPr')[0];
-
-            const rFrom = rowFromNode ? parseInt(rowFromNode.textContent, 10) : -1;
-            const rTo = rowToNode ? parseInt(rowToNode.textContent, 10) : rFrom;
-            const centerRow = rFrom >= 0 ? Math.round((rFrom + rTo) / 2) : -1;
-            const colIdx = colNode ? parseInt(colNode.textContent, 10) : -1;
-            const embedId = blipNode?.getAttribute('r:embed') || blipNode?.getAttribute('embed') || '';
-            const mediaRel = relMap[embedId];
-            const dataUrl = mediaRel ? mediaDataUrls[mediaRel] : '';
-
-            if (dataUrl) {
-              let brandKey = matchBrandKeyFromText(cNvPr?.getAttribute('name') || '') || matchBrandKeyFromText(cNvPr?.getAttribute('descr') || '');
-              if (!brandKey && centerRow >= 0) {
-                const candidateRows = [
-                  aoaLogos[centerRow] || [],
-                  aoaLogos[rFrom] || [],
-                  aoaLogos[rTo] || [],
-                  aoaLogos[rFrom - 1] || [],
-                  aoaLogos[rTo + 1] || []
-                ];
-                for (const rArr of candidateRows) {
-                  for (let c = 0; c < rArr.length; c++) {
-                    const bk = matchBrandKeyFromText(rArr[c]);
-                    if (bk) { brandKey = bk; break; }
-                  }
-                  if (brandKey) break;
-                }
-              }
-              if (!brandKey && colIdx >= 0 && aoaLogos[0] && aoaLogos[0][colIdx]) {
-                brandKey = matchBrandKeyFromText(aoaLogos[0][colIdx]);
-              }
-              if (brandKey) {
-                resultLogos[brandKey] = dataUrl;
-              }
+        const sheetRelsPath = `xl/worksheets/_rels/sheet${sheetIdx}.xml.rels`;
+        if (zip.file(sheetRelsPath)) {
+          const sRelsXml = await zip.file(sheetRelsPath).async('text');
+          const sRelDoc = new DOMParser().parseFromString(sRelsXml, 'application/xml');
+          let drawingTarget = '';
+          sRelDoc.querySelectorAll('Relationship').forEach(rel => {
+            if ((rel.getAttribute('Type') || '').includes('drawing')) {
+              drawingTarget = rel.getAttribute('Target') || '';
             }
           });
-        }
 
-        const orderedNamesInSheet = [];
-        for (let r = 0; r < aoaLogos.length; r++) {
-          for (let c = 0; c < (aoaLogos[r] || []).length; c++) {
-            const bk = matchBrandKeyFromText(aoaLogos[r][c]);
-            if (bk && !orderedNamesInSheet.includes(bk)) orderedNamesInSheet.push(bk);
+          if (drawingTarget) {
+            const drawPath = drawingTarget.replace(/^\.\.\//, 'xl/');
+            const drawRelsPath = drawPath.replace('xl/drawings/', 'xl/drawings/_rels/') + '.rels';
+            if (zip.file(drawPath) && zip.file(drawRelsPath)) {
+              const dXml = await zip.file(drawPath).async('text');
+              const dRelsXml = await zip.file(drawRelsPath).async('text');
+              const dDoc = new DOMParser().parseFromString(dXml, 'application/xml');
+              const dRelDoc = new DOMParser().parseFromString(dRelsXml, 'application/xml');
+
+              const dRelMap = {};
+              dRelDoc.querySelectorAll('Relationship').forEach(rel => {
+                dRelMap[rel.getAttribute('Id')] = rel.getAttribute('Target');
+              });
+
+              const anchors = [...dDoc.querySelectorAll('twoCellAnchor'), ...dDoc.querySelectorAll('oneCellAnchor')];
+              for (const anc of anchors) {
+                const fromRowEl = anc.querySelector('from > row');
+                const toRowEl = anc.querySelector('to > row');
+                const blip = anc.querySelector('blip');
+                if (!fromRowEl || !blip) continue;
+                const rFrom = parseInt(fromRowEl.textContent, 10);
+                const rTo = toRowEl ? parseInt(toRowEl.textContent, 10) : rFrom;
+                const rMid = Math.round((rFrom + rTo) / 2);
+
+                const label = rowLabelMap.get(rFrom) || rowLabelMap.get(rMid) || rowLabelMap.get(rFrom + 1) || rowLabelMap.get(Math.max(0, rFrom - 1));
+                const embedId = blip.getAttribute('r:embed') || blip.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'embed');
+                const target = dRelMap[embedId];
+                if (label && target) {
+                  const tKey = mapLabelToTargetKey(label);
+                  const dUrl = await loadMediaDataUrl(target);
+                  if (tKey && dUrl && !extracted[tKey]) extracted[tKey] = dUrl;
+                }
+              }
+            }
           }
         }
-        if (Object.keys(resultLogos).length === 0 && orderedNamesInSheet.length > 0 && mediaFiles.length >= orderedNamesInSheet.length) {
-          const sortedMedia = [...mediaFiles].sort((a, b) => {
-            const na = parseInt(a.match(/\d+/)?.[0] || '0', 10);
-            const nb = parseInt(b.match(/\d+/)?.[0] || '0', 10);
-            return na - nb;
-          });
-          orderedNamesInSheet.forEach((bk, i) => {
-            const key = sortedMedia[i]?.replace(/^xl\//, '');
-            if (key && mediaDataUrls[key]) resultLogos[bk] = mediaDataUrls[key];
-          });
-        }
 
-        const extractedKeys = Object.keys(resultLogos);
-        if (extractedKeys.length > 0) {
-          const prettyLabels = extractedKeys.map(k => k === '__app_icon__' ? 'ColchoBoard (App/PWA)' : k.toUpperCase());
-          logs.push(`• LOGOS [${logosSheetName}]: ${extractedKeys.length} logotipo(s) extraídos automáticamente → ${prettyLabels.join(', ')}`);
-        } else {
-          logs.push(`• LOGOS [${logosSheetName}]: Pestaña detectada (${mediaFiles.length} imágenes).`);
+        const keysCount = Object.keys(extracted).length;
+        if (keysCount > 0) {
+          logs.push(`• Pestaña [${logoSheetName}]: ${keysCount} logotipo(s) extraído(s) (${extracted['__app_icon__'] ? 'incluye App ColchoBoard' : 'marcas Share'})`);
         }
       } catch (err) {
-        console.warn('Error extrayendo logos embebidos del Excel:', err);
+        console.warn('Error extrayendo logos embebidos:', err);
       }
 
-      return { logos: resultLogos, logs };
+      return { logos: extracted, logs };
     }
 
-    async function handleCustomBrandLogosUpload(event) {
+    function handleCustomBrandLogosUpload(event) {
       const files = [...(event.target.files || [])];
       if (!files.length) return;
-      let matchedCount = 0;
+      let loaded = 0;
 
-      for (const file of files) {
-        const brandKey = matchBrandKeyFromText(file.name);
-        if (brandKey) {
-          const dataUrl = await new Promise((res) => {
-            const r = new FileReader();
-            r.onload = () => res(r.result);
-            r.readAsDataURL(file);
-          });
-          customBrandLogosMap[brandKey] = dataUrl;
-          if (brandKey === '__app_icon__') applyCustomAppIcon(dataUrl);
-          matchedCount++;
-        }
-      }
-
-      if (matchedCount > 0) {
-        await saveCustomLogosToDB(customBrandLogosMap);
-        renderShareSlide();
-        showToast(`${matchedCount} logotipo(s) oficial(es) cargado(s) y guardado(s)`);
-      } else {
-        showToast('Nombra los archivos con la marca (ej. LOGO_AMERICA.png, ColchoBoard.png)');
-      }
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          const fname = normalizeText(file.name.replace(/\.[^.]+$/, ''));
+          if (fname.includes('colchoboard') || fname.includes('icon')) {
+            customBrandLogosMap['__app_icon__'] = e.target.result;
+            applyCustomAppIcon(e.target.result);
+          } else {
+            const bMeta = matchOrCreateBrandMeta(fname, 0);
+            if (bMeta) customBrandLogosMap[bMeta.id] = e.target.result;
+          }
+          loaded++;
+          if (loaded === files.length) {
+            await saveCustomLogosToDB(customBrandLogosMap);
+            renderShareInputsGrid();
+            renderShareSlide();
+            showToast(`${loaded} logotipo(s) guardados`);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
       event.target.value = '';
     }
 
+    function refreshShareSelectors() {
+      const selClient = document.getElementById('shareFilterClient');
+      const selYear = document.getElementById('shareFilterYear');
+      if (!selClient || !selYear) return;
+
+      const prevC = selClient.value;
+      const clientSet = new Set([
+        OFFICIAL_GNC_CLIENT,
+        ...shareExcelReports.map(r => r.client).filter(Boolean),
+        ...(masterCatalog.clients || []),
+        ...Object.keys(masterCatalog.agentByClient || {})
+      ]);
+      const clientList = [...clientSet].sort((a, b) => (a === OFFICIAL_GNC_CLIENT ? -1 : (b === OFFICIAL_GNC_CLIENT ? 1 : a.localeCompare(b))));
+      selClient.innerHTML = clientList.map(c => `<option value="${c}" class="text-navy-900">${c}</option>`).join('');
+      if (clientList.includes(prevC)) selClient.value = prevC;
+      else selClient.value = clientList[0] || OFFICIAL_GNC_CLIENT;
+
+      const prevY = selYear.value;
+      const ySet = new Set([2026, ...shareExcelReports.map(r => Number(r.year)).filter(y => y >= 2018 && y <= 2100)]);
+      const yList = [...ySet].sort((a, b) => b - a);
+      selYear.innerHTML = yList.map(y => `<option value="${y}" class="text-navy-900">${y}</option>`).join('');
+      if (yList.includes(Number(prevY))) selYear.value = prevY;
+      else selYear.value = String(yList[0] || 2026);
+
+      document.getElementById('shareHeaderClientBadge').textContent = selClient.value;
+    }
+
+    function applyDynamicShareSelection(silent = false) {
+      const clientVal = document.getElementById('shareFilterClient')?.value || OFFICIAL_GNC_CLIENT;
+      const yr = Number(document.getElementById('shareFilterYear')?.value || 2026);
+      const moVal = document.getElementById('shareFilterMonth')?.value || 'ALL';
+
+      document.getElementById('shareHeaderClientBadge').textContent = clientVal;
+      document.getElementById('slideMainTitle').textContent = `SHARE X MARCA • ${clientVal}`;
+
+      const clientReports = shareExcelReports.filter(r => (r.client || OFFICIAL_GNC_CLIENT) === clientVal && Number(r.year) === yr);
+      const alertEl = document.getElementById('shareValidationAlert');
+
+      if (!clientReports.length) {
+        if (alertEl) {
+          alertEl.textContent = `Sin datos de Share cargados en el Excel para "${clientVal}" en ${yr}.`;
+          alertEl.classList.remove('hidden');
+        }
+        OFFICIAL_SHARE_BRANDS.forEach(b => {
+          const inp = document.getElementById(`shareInput_${b.id}`);
+          if (inp) inp.value = 0;
+        });
+        document.getElementById('sharePeriodLabel').value = moVal === 'ALL' ? `ACUMULADO ${yr}` : `${MONTH_SHORT_ES[Number(moVal)].toUpperCase()} ${yr}`;
+        renderShareSlide();
+        return;
+      }
+
+      if (moVal === 'ALL') {
+        const sortedReps = [...clientReports].sort((a, b) => (a.endDate || '').localeCompare(b.endDate || ''));
+        const firstRep = sortedReps[0];
+        const lastRep = sortedReps[sortedReps.length - 1];
+        const sumBrands = {};
+        const brandLabels = {};
+
+        clientReports.forEach(rep => {
+          Object.entries(rep.brands || {}).forEach(([bId, val]) => {
+            if (isExcludedShareTotalBrand(bId)) return;
+            sumBrands[bId] = (sumBrands[bId] || 0) + Number(val || 0);
+            if (rep.brandLabels && rep.brandLabels[bId] && !isExcludedShareTotalBrand(rep.brandLabels[bId])) {
+              brandLabels[bId] = rep.brandLabels[bId];
+            }
+          });
+        });
+
+        renderShareInputsGrid(brandLabels);
+        document.querySelectorAll('[id^="shareInput_"]').forEach(inp => {
+          const id = inp.id.replace('shareInput_', '');
+          inp.value = Math.round(sumBrands[id] || 0);
+        });
+        document.getElementById('shareStartDate').value = firstRep.startDate;
+        document.getElementById('shareEndDate').value = lastRep.endDate;
+        document.getElementById('sharePeriodLabel').value = `ACUMULADO ${yr} (${clientReports.length} MESES)`;
+        renderShareSlide();
+        if (!silent) showToast(`Mostrando Acumulado ${yr} de ${clientVal}`);
+      } else {
+        const mNum = Number(moVal);
+        const found = clientReports.find(r => Number(r.month) === mNum);
+        if (!found) {
+          if (alertEl) {
+            alertEl.textContent = `Sin registro de Share para ${MONTH_NAMES_ES[mNum]} ${yr} en "${clientVal}".`;
+            alertEl.classList.remove('hidden');
+          }
+          document.querySelectorAll('[id^="shareInput_"]').forEach(inp => { inp.value = 0; });
+          document.getElementById('sharePeriodLabel').value = `${MONTH_SHORT_ES[mNum].toUpperCase()} ${yr}`;
+          renderShareSlide();
+          return;
+        }
+        renderShareInputsGrid(found.brandLabels || {});
+        document.querySelectorAll('[id^="shareInput_"]').forEach(inp => {
+          const id = inp.id.replace('shareInput_', '');
+          inp.value = Math.round(found.brands[id] || 0);
+        });
+        document.getElementById('shareStartDate').value = found.startDate;
+        document.getElementById('shareEndDate').value = found.endDate;
+        document.getElementById('sharePeriodLabel').value = found.periodLabel;
+        renderShareSlide();
+        if (!silent) showToast(`Mostrando ${found.periodLabel} • ${clientVal}`);
+      }
+    }
+
+    function syncSharePeriodLabels() {
+      const endVal = document.getElementById('shareEndDate').value;
+      const d = parseFlexibleDate(endVal);
+      if (d) {
+        document.getElementById('sharePeriodLabel').value = `${MONTH_SHORT_ES[d.month].toUpperCase()} ${d.year}`;
+      }
+      renderShareSlide();
+    }
+
+    function getCurrentShareEntries() {
+      const inputs = [...document.querySelectorAll('[id^="shareInput_"]')];
+      if (!inputs.length) {
+        return OFFICIAL_SHARE_BRANDS.map(b => ({ ...b, sales: 0 }));
+      }
+      return inputs
+        .filter(inp => {
+          const id = inp.id.replace('shareInput_', '');
+          const label = inp.dataset.brandName || id;
+          return !isExcludedShareTotalBrand(id) && !isExcludedShareTotalBrand(label);
+        })
+        .map((inp, idx) => {
+          const id = inp.id.replace('shareInput_', '');
+          const official = OFFICIAL_SHARE_BRANDS.find(b => b.id === id);
+          const color = official ? official.color : EXTRA_BRAND_PALETTE[idx % EXTRA_BRAND_PALETTE.length];
+          return {
+            id,
+            name: inp.dataset.brandName || (official ? official.name : id.toUpperCase()),
+            color,
+            textColorOnWhite: official ? official.textColorOnWhite : color,
+            darkText: official ? official.darkText : false,
+            sales: Math.max(0, parseNum(inp.value))
+          };
+        });
+    }
+
+    function formatSpanishDateParts(dateStr) {
+      const d = parseFlexibleDate(dateStr) || { year: 2026, month: 11, day: 30 };
+      const mShort = MONTH_SHORT_ES[d.month].toUpperCase();
+      const mFull = MONTH_NAMES_ES[d.month].toLowerCase();
+      return {
+        shortCut: `${d.day} ${mShort} ${d.year}`,
+        long: `${d.day} de ${mFull} de ${d.year}`
+      };
+    }
+
+    function toggleShareEditorPanel() {
+      const p = document.getElementById('shareEditorPanel');
+      p.classList.toggle('hidden');
+    }
+
+    function clearShareAmounts() {
+      document.querySelectorAll('[id^="shareInput_"]').forEach(inp => { inp.value = 0; });
+      renderShareSlide();
+    }
+
+    function renderShareInputsGrid(extraLabelsMap = {}) {
+      const grid = document.getElementById('shareBrandInputsGrid');
+      if (!grid) return;
+
+      const allBrandMeta = new Map();
+      OFFICIAL_SHARE_BRANDS.forEach(b => allBrandMeta.set(b.id, { id: b.id, name: b.name, color: b.color }));
+      Object.entries(extraLabelsMap).forEach(([id, label], idx) => {
+        if (!isExcludedShareTotalBrand(id) && !isExcludedShareTotalBrand(label) && !allBrandMeta.has(id)) {
+          allBrandMeta.set(id, { id, name: label, color: EXTRA_BRAND_PALETTE[idx % EXTRA_BRAND_PALETTE.length] });
+        }
+      });
+
+      grid.innerHTML = [...allBrandMeta.values()].map(b => {
+        const curVal = document.getElementById(`shareInput_${b.id}`)?.value ?? 0;
+        return `
+          <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <span class="flex items-center gap-2 text-xs font-extrabold text-navy-900 truncate">
+              <span class="w-3 h-3 rounded-xs shrink-0" style="background:${b.color}"></span>
+              <span class="truncate">${b.name}</span>
+            </span>
+            <input type="number" id="shareInput_${b.id}" data-brand-name="${b.name}" value="${curVal}" min="0" step="1" oninput="renderShareSlide()"
+                   class="w-32 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-right text-xs font-extrabold text-navy-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderShareSlide() {
-      if (!shareUiInitialized) initShareModuleUI();
+      if (!document.querySelector('[id^="shareInput_"]')) {
+        renderShareInputsGrid();
+      }
 
       const clientSel = document.getElementById('shareFilterClient')?.value || OFFICIAL_GNC_CLIENT;
-      const hdrBadge = document.getElementById('shareHeaderClientBadge');
-      const slideTitle = document.getElementById('slideMainTitle');
-      if (hdrBadge) hdrBadge.textContent = clientSel;
-      if (slideTitle) slideTitle.textContent = `SHARE X MARCA • ${clientSel}`;
+      const periodText = (document.getElementById('sharePeriodLabel').value || 'NOV 2026').trim();
+      const endVal = document.getElementById('shareEndDate').value;
+      const endFmt = formatSpanishDateParts(endVal);
 
-      const rawEntries = getCurrentShareEntries();
-      const activeEntries = rawEntries
+      document.getElementById('slideMainTitle').textContent = `SHARE X MARCA • ${clientSel}`;
+      document.getElementById('slidePeriodSubtitle').textContent = periodText;
+      document.getElementById('slideCutDateText').textContent = endFmt.shortCut;
+
+      const entries = getCurrentShareEntries();
+      const activeBrands = entries
         .filter(e => !isExcludedShareTotalBrand(e.id) && !isExcludedShareTotalBrand(e.name) && e.sales > 0)
         .sort((a, b) => b.sales - a.sales);
-      const totalMarket = activeEntries.reduce((s, e) => s + e.sales, 0);
+      const totalMarket = activeBrands.reduce((s, x) => s + x.sales, 0);
 
-      const periodLabel = (document.getElementById('sharePeriodLabel').value || 'PERIODO').trim().toUpperCase();
-      const endIso = document.getElementById('shareEndDate').value;
-      const endFmt = formatSpanishDateParts(endIso);
-
-      document.getElementById('slidePeriodSubtitle').textContent = periodLabel;
-      document.getElementById('slideCutDateText').textContent = endFmt.short;
-
-      const alertBox = document.getElementById('shareValidationAlert');
+      const alertEl = document.getElementById('shareValidationAlert');
       if (totalMarket <= 0) {
-        alertBox.textContent = `Sin datos de Share mayores a $0 cargados para "${clientSel}" en este periodo.`;
-        alertBox.classList.remove('hidden');
-        document.getElementById('shareRankingTableBody').innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-400 text-xs">Sin datos de participación cargados para esta cuenta</td></tr>`;
+        if (alertEl) {
+          alertEl.textContent = `Sin montos registrados (> $0) para "${clientSel}" en este periodo.`;
+          alertEl.classList.remove('hidden');
+        }
         if (chartInstances['chartShareBrandDonut']) {
           chartInstances['chartShareBrandDonut'].destroy();
           delete chartInstances['chartShareBrandDonut'];
         }
+        document.getElementById('shareRankingTableBody').innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-400">Sin participación de marcas registrada para este cliente/periodo</td></tr>`;
+        document.getElementById('slideLeaderHeadline').textContent = 'SIN DATOS DE SHARE EN ESTE CORTE';
+        document.getElementById('slideLeaderSubtext').textContent = `Selecciona otro mes o carga la pestaña SHARE en el archivo maestro ColchoBoard.`;
         return;
       }
-      alertBox.classList.add('hidden');
 
-      const computed = activeEntries.map(e => {
-        const exactPct = (e.sales / totalMarket) * 100;
-        const roundPct = Math.round(exactPct);
-        return { ...e, exactPct, roundPct };
-      });
+      const rawPcts = activeBrands.map(x => (x.sales / totalMarket) * 100);
+      const floors = rawPcts.map(p => Math.floor(p));
+      let rem = 100 - floors.reduce((a, b) => a + b, 0);
+      const byFrac = rawPcts.map((p, i) => ({ i, frac: p - floors[i] })).sort((a, b) => b.frac - a.frac);
+      for (let k = 0; k < rem && k < byFrac.length; k++) floors[byFrac[k].i]++;
 
-      const darkIndices = [];
-      computed.forEach((c, idx) => { if (c.darkText) darkIndices.push(idx); });
+      const computed = activeBrands.map((b, idx) => ({
+        ...b,
+        exactPct: rawPcts[idx],
+        roundPct: floors[idx]
+      }));
+
+      const sumRounded = computed.reduce((s, c) => s + c.roundPct, 0);
+      if (alertEl) {
+        if (sumRounded !== 100) {
+          alertEl.textContent = `Aviso: La suma de participación es ${sumRounded}%.`;
+          alertEl.classList.remove('hidden');
+        } else {
+          alertEl.classList.add('hidden');
+        }
+      }
+
+      const darkIndices = computed.map((c, i) => c.darkText ? i : -1).filter(i => i >= 0);
 
       renderChart('chartShareBrandDonut', {
         type: 'doughnut',
@@ -3430,21 +3556,21 @@
           datasets: [{
             data: computed.map(c => c.sales),
             backgroundColor: computed.map(c => c.color),
-            borderWidth: 2.5,
+            borderWidth: 3,
             borderColor: '#FFFFFF'
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '55%',
+          cutout: '53%',
           plugins: {
             legend: { display: false },
             tooltip: {
               callbacks: {
                 label: (ctx) => {
                   const item = computed[ctx.dataIndex];
-                  return ` ${item.name}: ${fmtMXN.format(item.sales)} (${item.exactPct.toFixed(2)}%)`;
+                  return ` ${item.name}: ${fmtMXN.format(item.sales)} (${item.roundPct}%)`;
                 }
               }
             },
@@ -3452,7 +3578,7 @@
               enabled: true,
               mode: 'share',
               minPct: 4,
-              fontSize: 13,
+              fontSize: 12,
               darkSliceIndices: darkIndices,
               centerLabel: 'TOTAL MERCADO',
               centerValue: fmtMXN.format(totalMarket)
@@ -3462,16 +3588,16 @@
       });
 
       document.getElementById('shareRankingTableBody').innerHTML = computed.map(c => {
-        const logoSrc = customBrandLogosMap[c.id] || getDefaultBrandLogoFile(c.id, c.name);
+        const embeddedLogo = customBrandLogosMap[c.id];
+        const defaultFile = getDefaultBrandLogoFile(c.id, c.name);
+        const logoSrc = embeddedLogo || (defaultFile ? `./${encodeURI(defaultFile)}` : '');
         const logoHtml = logoSrc
-          ? `<img src="${logoSrc}" alt="${c.name}" class="max-h-11 max-w-[96px] w-auto h-auto object-contain"
-                  onload="processLoadedBrandLogo(this)"
-                  onerror="handleBrandLogoError(this)" />`
-          : '';
+          ? `<img src="${logoSrc}" alt="${c.name}" onload="processLoadedBrandLogo(this)" onerror="this.style.display='none'" class="max-h-10 max-w-[92px] w-auto h-auto object-contain" />`
+          : `<span class="text-[9px] font-black tracking-tight text-slate-400 uppercase text-center leading-tight px-1">${c.name.slice(0, 10)}</span>`;
 
         return `
-          <tr class="hover:bg-slate-50/90 transition">
-            <td class="py-2.5 px-4">
+          <tr class="hover:bg-teal-50/30 transition">
+            <td class="py-2.5 px-4 border-r border-slate-200/75">
               <div class="flex items-center gap-3">
                 <span class="w-4 h-4 rounded-sm shrink-0 shadow-2xs" style="background:${c.color}"></span>
                 <div class="w-24 h-11 rounded-lg bg-white flex items-center justify-center shrink-0 overflow-hidden">
@@ -3480,7 +3606,7 @@
                 <span class="font-black text-navy-900 text-xs sm:text-[13px] tracking-tight">${c.name}</span>
               </div>
             </td>
-            <td class="py-2.5 px-4 text-right font-extrabold text-slate-800 text-xs sm:text-sm">${fmtMXN.format(c.sales)}</td>
+            <td class="py-2.5 px-4 text-right font-extrabold text-navy-900 text-xs sm:text-sm border-r border-slate-200/75 bg-slate-50/45">${fmtMXN.format(c.sales)}</td>
             <td class="py-2.5 px-4 text-right font-black text-base sm:text-lg" style="color:${c.textColorOnWhite}">${c.roundPct}%</td>
           </tr>
         `;
@@ -3499,6 +3625,221 @@
       }
 
       renderSharePrevComparison(computed);
+    }
+
+    // ---------------------------------------------------------
+    // 8B. GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN (DONA GRANDE)
+    // ---------------------------------------------------------
+    let lastSellInShareSummary = null;
+    const PALETTE_SELL_IN_SHARE = [
+      '#007D84', '#00A39B', '#0B1933', '#0284C7', '#10B981',
+      '#6366F1', '#F59E0B', '#EC4899', '#14B8A6', '#3B82F6', '#8B5CF6', '#64748B'
+    ];
+
+    function syncSellInShareFilterOptions(yList, agents, segments, categories, productTypes) {
+      const selY = document.getElementById('siShareYear');
+      if (selY) {
+        const prev = selY.value;
+        selY.innerHTML = yList.map(y => `<option value="${y}">${y}</option>`).join('');
+        if (yList.includes(Number(prev))) selY.value = prev;
+        else selY.value = String(yList[0] || 2026);
+      }
+      const selA = document.getElementById('siShareAgent');
+      if (selA) {
+        const prev = selA.value;
+        selA.innerHTML = `<option value="ALL">Todos los agentes</option>` + agents.map(a => `<option value="${a}">${a}</option>`).join('');
+        if (agents.includes(prev)) selA.value = prev;
+      }
+      const selS = document.getElementById('siShareSegment');
+      if (selS) {
+        const prev = selS.value;
+        selS.innerHTML = `<option value="ALL">Todos (Corp. y Horiz.)</option>` + segments.map(s => `<option value="${s}">${s}</option>`).join('');
+        if (segments.includes(prev)) selS.value = prev;
+      }
+      const selC = document.getElementById('siShareCategory');
+      if (selC) {
+        const prev = selC.value;
+        const combinedOpts = [
+          ...categories.map(c => ({ val: `CAT::${c}`, label: `Cat: ${c}` })),
+          ...productTypes.map(t => ({ val: `TYPE::${t}`, label: `Tipo: ${t}` }))
+        ];
+        selC.innerHTML = `<option value="ALL">Todas las categorías y tipos</option>` + combinedOpts.map(o => `<option value="${o.val}">${o.label}</option>`).join('');
+        if (combinedOpts.some(o => o.val === prev)) selC.value = prev;
+      }
+    }
+
+    function resetSellInShareFilters() {
+      const yrSel = document.getElementById('siShareYear');
+      if (yrSel && yrSel.options.length) yrSel.selectedIndex = 0;
+      document.getElementById('siShareGroupBy').value = 'client';
+      document.getElementById('siShareMetric').value = 'net';
+      document.getElementById('siShareMonth').value = 'ALL';
+      document.getElementById('siShareAgent').value = 'ALL';
+      document.getElementById('siShareSegment').value = 'ALL';
+      document.getElementById('siShareCategory').value = 'ALL';
+      renderSellInShareDonut();
+    }
+
+    function renderSellInShareDonut() {
+      const groupBy = document.getElementById('siShareGroupBy')?.value || 'client';
+      const metric = document.getElementById('siShareMetric')?.value || 'net';
+      const yr = document.getElementById('siShareYear')?.value || '2026';
+      const mo = document.getElementById('siShareMonth')?.value || 'ALL';
+      const ag = document.getElementById('siShareAgent')?.value || 'ALL';
+      const seg = document.getElementById('siShareSegment')?.value || 'ALL';
+      const catOrType = document.getElementById('siShareCategory')?.value || 'ALL';
+      const catalogAgents = masterCatalog.agentByClient || {};
+
+      const groupLabels = {
+        client: 'Cliente / Cadena',
+        agent: 'Agente / Ejecutivo',
+        segment: 'Cuentas Corporativas vs Horizontal',
+        category: 'Categoría (Colchones / Blancos)',
+        productType: 'Tipo de Producto (Colchón, Box...)',
+        model: 'Modelo',
+        zone: 'Zona'
+      };
+      const metricLabels = {
+        net: 'Facturación Neta ($ MXN)',
+        gross: 'Facturación Bruta ($ MXN)',
+        units: 'Volumen (Piezas)'
+      };
+
+      const mText = mo === 'ALL' ? `Todo el año ${yr}` : `${MONTH_NAMES_ES[Number(mo)]} ${yr}`;
+      const titleEl = document.getElementById('sellInShareDynamicTitle');
+      const subEl = document.getElementById('sellInShareDynamicSub');
+      const thEnt = document.getElementById('thSiShareEntity');
+      const thAmt = document.getElementById('thSiShareAmount');
+
+      if (titleEl) titleEl.textContent = `Participación Sell In por ${groupLabels[groupBy] || 'Cliente'}`;
+      if (subEl) subEl.textContent = `${metricLabels[metric]} • ${mText}${ag !== 'ALL' ? ` • Agente: ${ag}` : ''}${seg !== 'ALL' ? ` • ${seg}` : ''}`;
+      if (thEnt) thEnt.textContent = groupLabels[groupBy] || 'Concepto';
+      if (thAmt) thAmt.textContent = metric === 'gross' ? 'Facturación Bruta' : (metric === 'units' ? 'Importe Neto' : 'Facturación Neta');
+
+      const filtered = allRecords.filter(r => {
+        if (r.channel !== 'SELL_IN') return false;
+        if (yr !== 'ALL' && String(r.year) !== String(yr)) return false;
+        if (mo !== 'ALL' && String(r.month) !== String(mo)) return false;
+        const effAgent = r.agent || catalogAgents[r.client] || 'SIN AGENTE';
+        if (ag !== 'ALL' && effAgent !== ag) return false;
+        if (seg !== 'ALL' && (r.segment || 'Canal Horizontal') !== seg) return false;
+        if (catOrType !== 'ALL') {
+          if (catOrType.startsWith('CAT::') && (r.category || 'COLCHONES') !== catOrType.slice(5)) return false;
+          if (catOrType.startsWith('TYPE::') && (r.productType || 'COLCHÓN') !== catOrType.slice(6)) return false;
+        }
+        return true;
+      });
+
+      const aggMap = new Map();
+      filtered.forEach(r => {
+        const effAgent = r.agent || catalogAgents[r.client] || 'SIN AGENTE';
+        let key = r.client || 'SIN CLIENTE';
+        if (groupBy === 'agent') key = effAgent;
+        else if (groupBy === 'segment') key = r.segment || 'Canal Horizontal';
+        else if (groupBy === 'category') key = r.category || 'COLCHONES';
+        else if (groupBy === 'productType') key = r.productType || 'COLCHÓN';
+        else if (groupBy === 'model') key = r.model || 'SIN MODELO';
+        else if (groupBy === 'zone') key = r.zone || 'CORPORATIVO';
+
+        const prev = aggMap.get(key) || { net: 0, gross: 0, units: 0 };
+        prev.net += r.amount;
+        prev.gross += (r.grossAmount !== undefined ? r.grossAmount : r.amount);
+        prev.units += r.units;
+        aggMap.set(key, prev);
+      });
+
+      const getVal = (obj) => metric === 'gross' ? obj.gross : (metric === 'units' ? obj.units : obj.net);
+      const sorted = [...aggMap.entries()]
+        .map(([name, vals]) => ({ name, ...vals, primaryVal: Math.max(0, getVal(vals)) }))
+        .filter(x => x.primaryVal > 0 || x.net !== 0 || x.units !== 0)
+        .sort((a, b) => b.primaryVal - a.primaryVal);
+
+      const totalVal = sorted.reduce((s, x) => s + x.primaryVal, 0);
+      lastSellInShareSummary = { groupLabel: groupLabels[groupBy], period: mText, totalVal, metric, top: sorted.slice(0, 5) };
+
+      if (!sorted.length || totalVal <= 0) {
+        if (chartInstances['chartSellInShareDynamicDonut']) {
+          chartInstances['chartSellInShareDynamicDonut'].destroy();
+          delete chartInstances['chartSellInShareDynamicDonut'];
+        }
+        document.getElementById('sellInShareTableBody').innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">Sin facturación Sell In para los filtros seleccionados</td></tr>`;
+        return;
+      }
+
+      const topSlices = sorted.slice(0, 10);
+      const restSlices = sorted.slice(10);
+      const chartItems = [...topSlices];
+      if (restSlices.length > 0) {
+        const restSum = restSlices.reduce((s, x) => s + x.primaryVal, 0);
+        if (restSum > 0) chartItems.push({ name: `OTROS (${restSlices.length})`, primaryVal: restSum });
+      }
+
+      const centerStr = metric === 'units' ? `${fmtInt.format(totalVal)} pcs` : fmtMXN.format(totalVal);
+
+      renderChart('chartSellInShareDynamicDonut', {
+        type: 'doughnut',
+        data: {
+          labels: chartItems.map(x => x.name),
+          datasets: [{
+            data: chartItems.map(x => x.primaryVal),
+            backgroundColor: chartItems.map((_, i) => PALETTE_SELL_IN_SHARE[i % PALETTE_SELL_IN_SHARE.length]),
+            borderWidth: 2.5,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '54%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const val = Number(ctx.raw || 0);
+                  const pct = totalVal > 0 ? ((val / totalVal) * 100).toFixed(1) : '0.0';
+                  const formatted = metric === 'units' ? `${fmtInt.format(val)} pcs` : fmtMXN.format(val);
+                  return ` ${ctx.label}: ${formatted} (${pct}%)`;
+                }
+              }
+            },
+            donutPercentPlugin: {
+              enabled: true,
+              minPct: 4,
+              fontSize: 12,
+              centerLabel: 'TOTAL SELL IN',
+              centerValue: centerStr,
+              centerValColor: '#007D84'
+            }
+          }
+        }
+      });
+
+      document.getElementById('sellInShareTableBody').innerHTML = sorted.map((item, idx) => {
+        const pct = totalVal > 0 ? ((item.primaryVal / totalVal) * 100) : 0;
+        const color = PALETTE_SELL_IN_SHARE[idx % PALETTE_SELL_IN_SHARE.length];
+        const moneyShown = metric === 'gross' ? item.gross : item.net;
+        return `
+          <tr class="hover:bg-teal-50/35">
+            <td class="py-2.5 px-4 border-r border-slate-200/75 font-extrabold text-navy-900">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-xs shrink-0" style="background:${color}"></span>
+                <span class="leading-snug">${item.name}</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 bg-slate-50/45 font-semibold text-slate-600">${fmtInt.format(item.units)}</td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 font-extrabold ${moneyShown < 0 ? 'text-rose-600' : 'text-navy-900'}">${fmtMXN.format(moneyShown)}</td>
+            <td class="py-2.5 px-4 text-right font-black text-teal-700">${pct.toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join('') + `
+        <tr class="bg-[#0B1933] text-white font-black sticky bottom-0">
+          <td class="py-2.5 px-4 border-r border-slate-700/80">TOTAL SELL IN</td>
+          <td class="py-2.5 px-3 text-right border-r border-slate-700/80">${fmtInt.format(sorted.reduce((s, x) => s + x.units, 0))}</td>
+          <td class="py-2.5 px-3 text-right border-r border-slate-700/80">${fmtMXN.format(sorted.reduce((s, x) => s + (metric === 'gross' ? x.gross : x.net), 0))}</td>
+          <td class="py-2.5 px-4 text-right text-teal-300">100.0%</td>
+        </tr>
+      `;
     }
 
     function renderSharePrevComparison(currentComputed) {
@@ -4205,12 +4546,12 @@
           const st = v.inU > 0 ? `${((v.outU / v.inU) * 100).toFixed(1)}%` : '—';
           const comercialTag = name === OFFICIAL_GNC_CLIENT ? '<span class="block text-[10px] font-semibold text-teal-700">Super Colchones</span>' : '';
           return `
-            <tr class="hover:bg-slate-50">
-              <td class="py-2.5 px-4 font-extrabold text-navy-900">${name}${comercialTag}</td>
-              <td class="py-2.5 px-3 text-[11px] font-bold text-slate-600">${v.agent || '—'}</td>
-              <td class="py-2.5 px-3 text-right font-bold text-teal-700">${fmtMXN.format(v.inA)}</td>
-              <td class="py-2.5 px-3 text-right font-bold text-navy-900">${fmtMXN.format(v.outA)}</td>
-              <td class="py-2.5 px-4 text-right font-extrabold text-slate-700">${st}</td>
+            <tr class="hover:bg-teal-50/30">
+              <td class="py-2.5 px-4 font-extrabold text-navy-900 border-r border-slate-200/75">${name}${comercialTag}</td>
+              <td class="py-2.5 px-3 text-[11px] font-bold border-r border-slate-200/75 bg-slate-50/45 ${v.agent ? 'text-slate-600' : 'text-slate-300'}">${v.agent || '—'}</td>
+              <td class="py-2.5 px-3 text-right border-r border-slate-200/75 font-extrabold ${v.inA === 0 ? 'text-slate-300' : (v.inA < 0 ? 'text-rose-600' : 'text-teal-700')}">${v.inA === 0 ? '—' : fmtMXN.format(v.inA)}</td>
+              <td class="py-2.5 px-3 text-right border-r border-slate-200/75 bg-slate-50/45 font-extrabold ${v.outA === 0 ? 'text-slate-300' : 'text-navy-900'}">${v.outA === 0 ? '—' : fmtMXN.format(v.outA)}</td>
+              <td class="py-2.5 px-4 text-right font-extrabold ${st === '—' ? 'text-slate-300' : 'text-slate-700'}">${st}</td>
             </tr>
           `;
         }).join('') || `<tr><td colspan="5" class="py-6 text-center text-slate-400">Sin datos</td></tr>`;
@@ -4219,12 +4560,12 @@
         .sort((a, b) => b.amount - a.amount)
         .slice(0, 120)
         .map(s => `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-3 font-mono font-extrabold text-teal-700">${s.storeId}</td>
-            <td class="py-2.5 px-3 font-extrabold text-navy-900">${s.storeName}</td>
-            <td class="py-2.5 px-3 text-[11px] text-slate-500">${s.zone}</td>
-            <td class="py-2.5 px-3 text-right font-semibold">${fmtInt.format(s.units)}</td>
-            <td class="py-2.5 px-4 text-right font-extrabold text-navy-900">${fmtMXN.format(s.amount)}</td>
+          <tr class="hover:bg-teal-50/30">
+            <td class="py-2.5 px-3 font-mono font-extrabold text-teal-700 border-r border-slate-200/75">${s.storeId}</td>
+            <td class="py-2.5 px-3 font-extrabold text-navy-900 border-r border-slate-200/75 bg-slate-50/45">${s.storeName}</td>
+            <td class="py-2.5 px-3 text-[11px] text-slate-500 border-r border-slate-200/75">${s.zone}</td>
+            <td class="py-2.5 px-3 text-right font-semibold border-r border-slate-200/75 bg-slate-50/45 ${s.units === 0 ? 'text-slate-300' : 'text-slate-700'}">${s.units === 0 ? '—' : fmtInt.format(s.units)}</td>
+            <td class="py-2.5 px-4 text-right font-extrabold ${s.amount === 0 ? 'text-slate-300' : 'text-navy-900'}">${s.amount === 0 ? '—' : fmtMXN.format(s.amount)}</td>
           </tr>
         `).join('') || `<tr><td colspan="5" class="py-6 text-center text-slate-400">Sin sucursales de Sell Out</td></tr>`;
     }
@@ -4251,23 +4592,23 @@
       document.getElementById('modelsFullBody').innerHTML = [...mMap.entries()]
         .sort((a, b) => (b[1].outA + b[1].inA) - (a[1].outA + a[1].inA))
         .map(([name, v]) => `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-4 font-extrabold text-navy-900">${name}</td>
-            <td class="py-2.5 px-3 text-right text-slate-600">${fmtInt.format(v.inU)}</td>
-            <td class="py-2.5 px-3 text-right font-bold text-teal-700">${fmtMXN.format(v.inA)}</td>
-            <td class="py-2.5 px-3 text-right text-slate-600">${fmtInt.format(v.outU)}</td>
-            <td class="py-2.5 px-4 text-right font-extrabold text-navy-900">${fmtMXN.format(v.outA)}</td>
+          <tr class="hover:bg-teal-50/30">
+            <td class="py-2.5 px-4 font-extrabold text-navy-900 border-r border-slate-200/75">${name}</td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 bg-slate-50/45 ${v.inU === 0 ? 'text-slate-300' : (v.inU < 0 ? 'text-rose-600 font-bold' : 'text-slate-700 font-semibold')}">${v.inU === 0 ? '—' : fmtInt.format(v.inU)}</td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 font-extrabold ${v.inA === 0 ? 'text-slate-300' : (v.inA < 0 ? 'text-rose-600' : 'text-teal-700')}">${v.inA === 0 ? '—' : fmtMXN.format(v.inA)}</td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 bg-slate-50/45 ${v.outU === 0 ? 'text-slate-300' : 'text-slate-700 font-semibold'}">${v.outU === 0 ? '—' : fmtInt.format(v.outU)}</td>
+            <td class="py-2.5 px-4 text-right font-extrabold ${v.outA === 0 ? 'text-slate-300' : 'text-navy-900'}">${v.outA === 0 ? '—' : fmtMXN.format(v.outA)}</td>
           </tr>
         `).join('') || `<tr><td colspan="5" class="py-6 text-center text-slate-400">Sin datos</td></tr>`;
 
       document.getElementById('zonesFullBody').innerHTML = [...zMap.entries()]
         .sort((a, b) => (b[1].outA + b[1].inA) - (a[1].outA + a[1].inA))
         .map(([name, v]) => `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-4 font-extrabold text-navy-900">${name}</td>
-            <td class="py-2.5 px-3 text-right font-bold text-teal-700">${fmtMXN.format(v.inA)}</td>
-            <td class="py-2.5 px-3 text-right text-slate-600">${fmtInt.format(v.outU)}</td>
-            <td class="py-2.5 px-4 text-right font-extrabold text-navy-900">${fmtMXN.format(v.outA)}</td>
+          <tr class="hover:bg-teal-50/30">
+            <td class="py-2.5 px-4 font-extrabold text-navy-900 border-r border-slate-200/75">${name}</td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 bg-slate-50/45 font-extrabold ${v.inA === 0 ? 'text-slate-300' : (v.inA < 0 ? 'text-rose-600' : 'text-teal-700')}">${v.inA === 0 ? '—' : fmtMXN.format(v.inA)}</td>
+            <td class="py-2.5 px-3 text-right border-r border-slate-200/75 ${v.outU === 0 ? 'text-slate-300' : 'text-slate-700 font-semibold'}">${v.outU === 0 ? '—' : fmtInt.format(v.outU)}</td>
+            <td class="py-2.5 px-4 text-right font-extrabold ${v.outA === 0 ? 'text-slate-300' : 'text-navy-900'}">${v.outA === 0 ? '—' : fmtMXN.format(v.outA)}</td>
           </tr>
         `).join('') || `<tr><td colspan="4" class="py-6 text-center text-slate-400">Sin zonas</td></tr>`;
     }
@@ -4331,22 +4672,22 @@
       document.getElementById('dateQueryTableBody').innerHTML = rows.slice(0, 500).map(r => {
         const effAgent = r.agent || catalogAgents[r.client] || '—';
         return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2 px-3 font-mono text-slate-600">${r.date}</td>
-            <td class="py-2 px-3">
+          <tr class="hover:bg-teal-50/30">
+            <td class="py-2 px-3 font-mono text-slate-600 border-r border-slate-200/75">${r.date}</td>
+            <td class="py-2 px-3 border-r border-slate-200/75 bg-slate-50/45">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.channel === 'SELL_IN' ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
                 ${r.channel === 'SELL_IN' ? 'Sell In' : 'Sell Out'}
               </span>
             </td>
-            <td class="py-2 px-3 font-bold text-navy-900">${r.client}</td>
-            <td class="py-2 px-3 text-[11px] font-semibold text-slate-600">${effAgent}</td>
-            <td class="py-2 px-3 font-mono font-extrabold text-teal-700">${r.storeId || '—'}</td>
-            <td class="py-2 px-3 font-bold text-slate-800">${r.storeName || '—'}</td>
-            <td class="py-2 px-3 text-slate-600">${r.zone || '—'}</td>
-            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${r.productType || 'COLCHÓN'}</span></td>
-            <td class="py-2 px-3"><strong>${r.model}</strong> <span class="text-slate-400">${r.size}</span></td>
-            <td class="py-2 px-3 text-right font-bold">${fmtInt.format(r.units)}</td>
-            <td class="py-2 px-3 text-right font-extrabold text-navy-900">${fmtMXN.format(r.amount)}</td>
+            <td class="py-2 px-3 font-bold text-navy-900 border-r border-slate-200/75">${r.client}</td>
+            <td class="py-2 px-3 text-[11px] font-semibold border-r border-slate-200/75 bg-slate-50/45 ${effAgent === '—' ? 'text-slate-300' : 'text-slate-600'}">${effAgent}</td>
+            <td class="py-2 px-3 font-mono font-extrabold border-r border-slate-200/75 ${r.storeId ? 'text-teal-700' : 'text-slate-300'}">${r.storeId || '—'}</td>
+            <td class="py-2 px-3 font-bold border-r border-slate-200/75 bg-slate-50/45 ${r.storeName ? 'text-slate-800' : 'text-slate-300'}">${r.storeName || '—'}</td>
+            <td class="py-2 px-3 border-r border-slate-200/75 ${r.zone ? 'text-slate-600' : 'text-slate-300'}">${r.zone || '—'}</td>
+            <td class="py-2 px-3 border-r border-slate-200/75 bg-slate-50/45"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${r.productType || 'COLCHÓN'}</span></td>
+            <td class="py-2 px-3 border-r border-slate-200/75"><strong>${r.model}</strong> <span class="text-slate-400">${r.size}</span></td>
+            <td class="py-2 px-3 text-right font-bold border-r border-slate-200/75 bg-slate-50/45 ${r.units < 0 ? 'text-rose-600' : 'text-navy-900'}">${fmtInt.format(r.units)}</td>
+            <td class="py-2 px-3 text-right font-extrabold ${r.amount < 0 ? 'text-rose-600' : 'text-navy-900'}">${fmtMXN.format(r.amount)}</td>
           </tr>
         `;
       }).join('') || `<tr><td colspan="11" class="py-6 text-center text-slate-400">Sin coincidencias</td></tr>`;
@@ -4652,6 +4993,10 @@
               ['neto', 'suma de neto', 'importe neto', 'venta neta', 'importe', 'total', 'monto'],
               ['neto', 'importe', 'venta', 'monto']
             );
+            const grossColIdx = findColByHeader(
+              ['bruto', 'suma de bruto', 'importe bruto', 'subtotal', 'venta bruta'],
+              ['bruto', 'subtotal']
+            );
 
             let cnt = 0, totPcs = 0, totAmt = 0;
             const uniqueClientsIn = new Set();
@@ -4716,6 +5061,10 @@
                 ? parseNum(rawArr[amountColIdx])
                 : (rawArr.length > 19 ? parseNum(rawArr[19]) : 0);
 
+              const grossAmount = grossColIdx >= 0
+                ? parseNum(rawArr[grossColIdx])
+                : amount;
+
               const rawUen = getSmartCell(r, ['Nombre UEN', 'Zona', 'Plaza', 'UEN'], ['zona', 'plaza']);
               const resolvedZ = resolveZone(rawUen, null, true);
 
@@ -4732,7 +5081,8 @@
                 agent: rawAgent, category, productType,
                 storeId: '', storeName: '', zone: resolvedZ,
                 model, size, units,
-                amount: Math.round(amount * 100) / 100
+                amount: Math.round(amount * 100) / 100,
+                grossAmount: Math.round(grossAmount * 100) / 100
               });
               cnt++;
             });
@@ -4994,12 +5344,21 @@
           .sort((a, b) => b.sales - a.sales);
         const total = entries.reduce((s, e) => s + e.sales, 0);
         const period = document.getElementById('sharePeriodLabel').value;
-        return [
+        const lines = [
           `*SHARE X MARCA • ${clientSel}*`,
           `Periodo: *${period}*`,
           `Total Mercado: *${fmtMXN.format(total)}*`,
           ...entries.slice(0, 5).map((e, i) => `${i + 1}. *${e.name}:* ${fmtMXN.format(e.sales)} (${total > 0 ? Math.round((e.sales / total) * 100) : 0}%)`)
-        ].join('\n');
+        ];
+        if (lastSellInShareSummary && lastSellInShareSummary.totalVal > 0 && lastSellInShareSummary.top.length) {
+          lines.push('', `*PARTICIPACIÓN SELL IN (${lastSellInShareSummary.groupLabel}) • ${lastSellInShareSummary.period}*`);
+          lastSellInShareSummary.top.slice(0, 4).forEach((item, idx) => {
+            const pct = ((item.primaryVal / lastSellInShareSummary.totalVal) * 100).toFixed(1);
+            const vStr = lastSellInShareSummary.metric === 'units' ? `${fmtInt.format(item.primaryVal)} pzas` : fmtMXN.format(item.primaryVal);
+            lines.push(`${idx + 1}. *${item.name}:* ${vStr} (${pct}%)`);
+          });
+        }
+        return lines.join('\n');
       }
 
       const f = getGlobalFilters();
@@ -5040,7 +5399,7 @@
       copyTextToClipboard(summaryText);
 
       const targetEl = activeModule === 'share'
-        ? document.getElementById('shareSlideExportArea')
+        ? (document.getElementById('module-share') || document.getElementById('shareSlideExportArea'))
         : (document.getElementById(`module-${activeModule}`) || document.getElementById('captureTargetMain'));
 
       const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 1024;
