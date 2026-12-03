@@ -7,16 +7,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.24.2 | Colchones América</title>
+  <title>ColchoBoard v3.25.0 | Colchones América</title>
 
-  <link rel="manifest" href="./manifest.json?v=3242" />
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3242" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3242" />
+  <link rel="manifest" href="./manifest.json?v=3250" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3250" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3250" />
 
   <script>
     // Manejadores tempranos del icono de app para evitar ReferenceError antes de cargar el cuerpo
     window.APP_ICON_FALLBACKS = [
-      './ColchoBoard_icon_app_8.png?v=3242',
+      './ColchoBoard_icon_app_8.png?v=3250',
       './ColchoBoard_icon_app_7.png',
       './ColchoBoard_icon_app_6.png',
       './ColchoBoard_icon_app_5.png',
@@ -119,17 +119,15 @@
 </head>
 <body class="antialiased selection:bg-teal-600 selection:text-white">
 
-  <!-- ========================================================= -->
-  <!-- PANTALLA DE LOGIN CORPORATIVO                             -->
-  <!-- ========================================================= -->
+  <!-- PANTALLA DE LOGIN CORPORATIVO -->
   <div id="loginScreen" class="fixed inset-0 z-50 bg-[#070C14] flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div class="app-icon-frame w-20 h-20 mx-auto rounded-2xl shadow-lg border border-slate-700/70 mb-3.5">
-          <img id="loginAppIconImg" src="./ColchoBoard_icon_app_8.png?v=3242" alt="ColchoBoard" onerror="handleAppIconFallback(this)" />
+          <img id="loginAppIconImg" src="./ColchoBoard_icon_app_8.png?v=3250" alt="ColchoBoard" onerror="handleAppIconFallback(this)" />
         </div>
         <h1 class="text-2xl font-extrabold text-white tracking-tight">
-          ColchoBoard <span class="text-emerald-400 text-base font-bold">v3.24.2</span>
+          ColchoBoard <span class="text-emerald-400 text-base font-bold">v3.25.0</span>
         </h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
@@ -169,7 +167,7 @@
   </div>
 
   <!-- Modal Guía Instalación iOS / Safari -->
-  <div id="iosInstallModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="iosInstallModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-navy-900">Instalar ColchoBoard en iPhone / iPad</h3>
@@ -200,32 +198,26 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- SHELL PRINCIPAL DE LA APLICACIÓN                          -->
-  <!-- ========================================================= -->
+  <!-- SHELL PRINCIPAL DE LA APLICACIÓN -->
   <div id="appShell" class="hidden min-h-screen flex-col lg:flex-row">
-
-    <!-- Overlay móvil -->
     <div id="sidebarOverlay" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 bg-slate-950/60 z-30 lg:hidden"></div>
 
     <!-- SIDEBAR OSCURO -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-[#0B1117] text-white flex flex-col justify-between border-r border-slate-800/80 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
       <div class="p-4 space-y-4 overflow-y-auto">
-        <!-- Marca ColchoBoard -->
         <div class="flex items-center gap-3 px-1 pt-1">
           <div class="app-icon-frame w-11 h-11 rounded-xl border border-slate-700/80 shrink-0">
-            <img id="sidebarAppIconImg" src="./ColchoBoard_icon_app_8.png?v=3242" alt="ColchoBoard" onerror="handleAppIconFallback(this)" />
+            <img id="sidebarAppIconImg" src="./ColchoBoard_icon_app_8.png?v=3250" alt="ColchoBoard" onerror="handleAppIconFallback(this)" />
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-base font-extrabold tracking-tight text-white">ColchoBoard</span>
-              <span class="text-[11px] font-extrabold text-emerald-400">v3.24.2</span>
+              <span class="text-[11px] font-extrabold text-emerald-400">v3.25.0</span>
             </div>
             <p class="text-[10px] font-bold tracking-widest text-sky-400 uppercase">COLCHONES AMÉRICA</p>
           </div>
         </div>
 
-        <!-- Tarjeta Usuario Activo -->
         <div class="bg-[#121A24] rounded-2xl p-3 border border-slate-800 space-y-1">
           <div class="flex items-center justify-between">
             <span id="sidebarRoleBadge" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-blue-500/20 text-sky-300 border border-sky-500/30">ADMINISTRADOR</span>
@@ -235,7 +227,6 @@
           <p id="sidebarUserCode" class="text-[10px] font-mono text-slate-400 truncate">ADMIN1.MOSS</p>
         </div>
 
-        <!-- Navegación Principal -->
         <nav id="sidebarNavList" class="space-y-1">
           <button id="nav-dashboard" onclick="switchModule('dashboard')" class="nav-btn active">
             <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -313,7 +304,6 @@
         </nav>
       </div>
 
-      <!-- Pie Sidebar -->
       <div class="p-4 border-t border-slate-800/80 space-y-2 bg-[#080D12]">
         <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
           <span>Registros reales:</span>
@@ -330,15 +320,13 @@
 
     <!-- ÁREA DE CONTENIDO PRINCIPAL -->
     <div class="flex-1 flex flex-col min-w-0">
-
-      <!-- Barra Móvil -->
       <div id="mobileHeader" class="lg:hidden sticky top-0 z-20 bg-[#0B1117] text-white px-4 py-2.5 flex items-center justify-between border-b border-slate-800">
         <button onclick="toggleMobileSidebar(true)" class="p-2 rounded-xl bg-slate-800/80 text-white">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
-        <span class="text-sm font-extrabold">ColchoBoard <span class="text-emerald-400 text-xs">v3.24.2</span></span>
+        <span class="text-sm font-extrabold">ColchoBoard <span class="text-emerald-400 text-xs">v3.25.0</span></span>
         <button onclick="triggerPwaInstall()" class="px-2.5 py-1 rounded-lg bg-teal-600 text-[11px] font-extrabold">+ App</button>
       </div>
 
@@ -353,9 +341,7 @@
             <p id="mainHeaderSubtitle" class="text-xs text-slate-500">Consulta Real Sell In y Sell Out • MXN</p>
           </div>
 
-          <!-- Botones de Acción (Adaptables en iPad/Tablet/Móvil) -->
           <div class="no-capture flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <!-- Control de Zoom Global -->
             <div class="flex items-center bg-slate-100 rounded-xl px-2 py-1 border border-slate-200">
               <span class="text-[10px] font-bold text-slate-500 mr-1">Zoom:</span>
               <select id="globalZoomSelect" onchange="applyGlobalZoom(this.value)" class="bg-transparent text-xs font-extrabold text-navy-900 focus:outline-none">
@@ -372,7 +358,7 @@
               </select>
             </div>
 
-            <button id="topBtnUploadExcel" onclick="switchModule('excel')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition">
+            <button id="topBtnUploadExcel" onclick="switchModule('excel')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold flex items-center gap-1.5 transition">
               <span>↑ Cargar Excel</span>
             </button>
 
@@ -380,7 +366,7 @@
               Modo Captura
             </button>
 
-            <button onclick="shareCurrentViewWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition">
+            <button onclick="shareCurrentViewWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 transition">
               <span>WhatsApp</span>
             </button>
           </div>
@@ -419,7 +405,6 @@
             <option value="HORIZONTAL">Mercado Horizontal</option>
           </select>
 
-          <!-- Buscador Cliente con Datalist -->
           <div class="relative">
             <input id="filterClientInput" list="clientsDatalist" onchange="onGlobalFilterChange()" placeholder="Cliente: Todos"
                    class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-navy-900 placeholder:text-navy-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
@@ -436,7 +421,6 @@
             <option value="BLANCOS">Blancos & Accesorios</option>
           </select>
 
-          <!-- Buscador Agente con Datalist -->
           <div class="relative">
             <input id="filterAgentInput" list="agentsDatalist" onchange="onGlobalFilterChange()" placeholder="Agente: Todos"
                    class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-navy-900 placeholder:text-navy-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
@@ -453,12 +437,636 @@
       <main id="zoomableWorkspace" class="flex-1 p-4 sm:p-5 max-w-[1640px] w-full mx-auto space-y-5 origin-top-left">
 
         <!-- ========================================================= -->
+        <!-- MÓDULO 1: DASHBOARD EJECUTIVO                             -->
+        <!-- ========================================================= -->
+        <section id="module-dashboard" class="module-section space-y-5">
+          <!-- Cuadrícula Superior Simétrica de 3 Columnas -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 items-stretch">
+
+            <!-- COLUMNA 1: SELL IN -->
+            <div class="flex flex-col gap-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-[#007D84] text-white rounded-2xl p-4 shadow-xs">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-teal-100">Ventas Totales Sell In MXN</p>
+                  <p id="dashSellInMxn" class="text-xl sm:text-2xl font-black tracking-tight mt-1">$0</p>
+                </div>
+                <div class="bg-[#00969E] text-white rounded-2xl p-4 shadow-xs">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-teal-100">Ventas Totales Piezas</p>
+                  <p id="dashSellInPcs" class="text-xl sm:text-2xl font-black tracking-tight mt-1">0</p>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-4 border-2 border-emerald-200/80 shadow-xs flex flex-col justify-between xl:h-[296px]">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-extrabold uppercase text-teal-700">Sell In × Modelo ($)</h3>
+                  <span id="dashSellInBarLabel" class="text-[11px] font-bold text-slate-400">2025 vs 2026</span>
+                </div>
+                <div class="relative flex-1 min-h-[210px]">
+                  <canvas id="chartDashSellInModels"></canvas>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-4 border-2 border-emerald-200/80 shadow-xs flex flex-col justify-between xl:h-[292px]">
+                <h3 class="text-xs font-extrabold uppercase text-teal-700 mb-2">Sell In Share × Modelo (Pcs)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center flex-1">
+                  <div class="sm:col-span-6 relative h-[210px]">
+                    <canvas id="chartDashSellInDonut"></canvas>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                      <span class="text-[9px] font-extrabold uppercase text-slate-400">SELL IN</span>
+                      <span id="dashSellInDonutCenter" class="text-xs font-black text-teal-700">0 pcs</span>
+                    </div>
+                  </div>
+                  <div id="dashSellInDonutLegend" class="sm:col-span-6 space-y-1.5 text-xs"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COLUMNA 2: SELL OUT -->
+            <div class="flex flex-col gap-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-[#0B1933] text-white rounded-2xl p-4 shadow-xs">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Ventas Totales Sell Out MXN</p>
+                  <p id="dashSellOutMxn" class="text-xl sm:text-2xl font-black tracking-tight mt-1">$0</p>
+                </div>
+                <div class="bg-[#13294B] text-white rounded-2xl p-4 shadow-xs">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Ventas Totales Piezas</p>
+                  <p id="dashSellOutPcs" class="text-xl sm:text-2xl font-black tracking-tight mt-1">0</p>
+                </div>
+              </div>
+
+              <div class="bg-[#0B1933] text-white rounded-2xl p-4 shadow-xs flex flex-col justify-between xl:h-[296px]">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-extrabold uppercase text-sky-300">Sell Out × Modelo ($)</h3>
+                  <span id="dashSellOutBarLabel" class="text-[11px] font-bold text-slate-400">2025 vs 2026</span>
+                </div>
+                <div class="relative flex-1 min-h-[210px]">
+                  <canvas id="chartDashSellOutModels"></canvas>
+                </div>
+              </div>
+
+              <div class="bg-[#0B1933] text-white rounded-2xl p-4 shadow-xs flex flex-col justify-between xl:h-[292px]">
+                <h3 class="text-xs font-extrabold uppercase text-sky-300 mb-2">Sell Out Share × Modelo (Pcs)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center flex-1">
+                  <div class="sm:col-span-6 relative h-[210px]">
+                    <canvas id="chartDashSellOutDonut"></canvas>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                      <span class="text-[9px] font-extrabold uppercase text-slate-400">SELL OUT</span>
+                      <span id="dashSellOutDonutCenter" class="text-xs font-black text-white">0 pcs</span>
+                    </div>
+                  </div>
+                  <div id="dashSellOutDonutLegend" class="sm:col-span-6 space-y-1.5 text-xs"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COLUMNA 3: ACUMULADOS ANUALES YOY + DESEMPEÑO POR ZONA -->
+            <div class="flex flex-col gap-3">
+              <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-col justify-between xl:h-[388px]">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-extrabold uppercase text-navy-900 tracking-wide">Acumulados Anuales YoY</h3>
+                  <span id="dashYoYBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">2025 vs 2026</span>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-extrabold">
+                    <span class="text-teal-700 uppercase">Sell In Acumulado</span>
+                    <span id="dashYoYSellInDiff">+0% MXN · +0% PCS</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-[#008F96] text-white rounded-xl p-3">
+                      <p id="dashPrevYearInLabel" class="text-[10px] font-bold text-teal-100">Sell In 2025</p>
+                      <p id="dashPrevYearInMxn" class="text-base sm:text-lg font-black mt-0.5">$0</p>
+                      <p id="dashPrevYearInPcs" class="text-[11px] text-teal-100">0 pzas</p>
+                    </div>
+                    <div class="bg-[#007D84] text-white rounded-xl p-3">
+                      <p id="dashCurrYearInLabel" class="text-[10px] font-bold text-teal-100">Sell In 2026</p>
+                      <p id="dashCurrYearInMxn" class="text-base sm:text-lg font-black mt-0.5">$0</p>
+                      <p id="dashCurrYearInPcs" class="text-[11px] text-teal-100">0 pzas</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                  <div class="flex items-center justify-between text-[11px] font-extrabold">
+                    <span class="text-navy-900 uppercase">Sell Out Acumulado</span>
+                    <span id="dashYoYSellOutDiff">+0% MXN · +0% PCS</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-[#0B1933] text-white rounded-xl p-3">
+                      <p id="dashPrevYearOutLabel" class="text-[10px] font-bold text-sky-300">Sell Out 2025</p>
+                      <p id="dashPrevYearOutMxn" class="text-base sm:text-lg font-black mt-0.5">$0</p>
+                      <p id="dashPrevYearOutPcs" class="text-[11px] text-slate-300">0 pzas</p>
+                    </div>
+                    <div class="bg-[#13294B] text-white rounded-xl p-3">
+                      <p id="dashCurrYearOutLabel" class="text-[10px] font-bold text-sky-300">Sell Out 2026</p>
+                      <p id="dashCurrYearOutMxn" class="text-base sm:text-lg font-black mt-0.5">$0</p>
+                      <p id="dashCurrYearOutPcs" class="text-[11px] text-slate-300">0 pzas</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-col justify-between xl:h-[292px]">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-extrabold uppercase text-navy-900">Desempeño por Zona (Pcs)</h3>
+                  <span id="dashZoneLeaderBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-teal-700 border border-emerald-200">Líder: —</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center flex-1">
+                  <div class="sm:col-span-6 relative h-[210px]">
+                    <canvas id="chartDashZoneDonut"></canvas>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                      <span class="text-[9px] font-extrabold uppercase text-slate-400">SELL OUT</span>
+                      <span id="dashZoneDonutCenter" class="text-xs font-black text-navy-900">0 pcs</span>
+                    </div>
+                  </div>
+                  <div id="dashZoneDonutLegend" class="sm:col-span-6 space-y-1 text-xs"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparativo Mismo Día Año Anterior (Sell Out / Sell In) -->
+          <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+            <div id="sameDayHeaderBar" class="bg-[#0B1933] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 id="sameDayTitle" class="text-sm sm:text-base font-extrabold">Comparativo Sell Out Mismo Día Año Anterior por Modelo</h3>
+                <p id="sameDaySubtitle" class="text-xs text-sky-300">Corte acumulado contra mismo periodo del año anterior</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="sameDayChannelSelect" onchange="renderSameDayComparison()" class="bg-slate-800 text-white border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-extrabold">
+                  <option value="SELL_OUT" selected>Canal: Sell Out</option>
+                  <option value="SELL_IN">Canal: Sell In</option>
+                </select>
+                <select id="sameDayModeSelect" onchange="renderSameDayComparison()" class="bg-slate-800 text-white border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-bold">
+                  <option value="MTD" selected>Acumulado 1 al día</option>
+                  <option value="EXACT">Día exacto</option>
+                </select>
+                <input id="sameDayDateInput" type="date" onchange="renderSameDayComparison()" class="bg-slate-800 text-white border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-bold" />
+                <button onclick="resetSameDayToLatest()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">Último corte</button>
+                <span id="sameDayRangeBadge" class="px-3 py-1.5 rounded-full bg-amber-400 text-navy-950 text-xs font-black">1-30 NOV (2025 VS 2026)</span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-600 uppercase text-[10px] border-b border-slate-200">
+                    <th class="py-2.5 px-4 text-left border-r border-slate-200/75">Modelo</th>
+                    <th id="thSameDayPrevPcs" class="py-2.5 px-3 text-right border-r border-slate-200/75">Pzas 2025</th>
+                    <th id="thSameDayCurrPcs" class="py-2.5 px-3 text-right border-r border-slate-200/75">Pzas 2026</th>
+                    <th class="py-2.5 px-3 text-right border-r border-slate-200/75">Crec. Pzas</th>
+                    <th id="thSameDayPrevAmt" class="py-2.5 px-3 text-right border-r border-slate-200/75">Importe 2025</th>
+                    <th id="thSameDayCurrAmt" class="py-2.5 px-3 text-right border-r border-slate-200/75">Importe 2026</th>
+                    <th class="py-2.5 px-4 text-right">Crec. $</th>
+                  </tr>
+                </thead>
+                <tbody id="sameDayTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MÓDULO 2: SCORECARD COMERCIAL                             -->
+        <!-- ========================================================= -->
+        <section id="module-scorecard" class="module-section hidden space-y-5">
+          <div class="bg-[#0B1933] text-white rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 id="scorecardBannerTitle" class="text-base sm:text-lg font-extrabold">SCORECARD COMERCIAL</h3>
+                <span id="scorecardYearsPill" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-lime-400 text-navy-950">2022 - 2026 (Últimos 5 años)</span>
+              </div>
+              <p id="scorecardContextSubtitle" class="text-xs text-sky-300 mt-1">Agente: Todos • Cliente(s): Todos</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-300">Meta Crec.:</span>
+              <input id="scorecardGoalPct" type="number" value="25" onchange="renderScorecardModule()" class="w-16 px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs font-extrabold text-center" />
+              <span class="text-xs font-bold">%</span>
+              <button onclick="exportScorecardExcel()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 text-xs font-extrabold">Exportar (.xlsx)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+            <div class="bg-[#8CE62E] text-navy-950 rounded-2xl p-3.5 text-center">
+              <p id="scGoalMxnTitle" class="text-[10px] font-extrabold uppercase">OBJETIVO MXN (+25%)</p>
+              <p id="scGoalMxnVal" class="text-lg font-black mt-1">$0</p>
+              <p id="scGoalMxnBase" class="text-[10px] font-bold opacity-80">Base: $0</p>
+            </div>
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 text-center">
+              <p class="text-[10px] font-extrabold uppercase text-slate-500">AVANCE MXN</p>
+              <p id="scGoalMxnPct" class="text-lg font-black text-navy-900 mt-1">0%</p>
+              <p id="scGoalMxnReal" class="text-[10px] font-bold text-slate-500">Real: $0</p>
+            </div>
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 text-center">
+              <p class="text-[10px] font-extrabold uppercase text-slate-500">DIF VS META ($)</p>
+              <p id="scGoalMxnDiff" class="text-lg font-black text-navy-900 mt-1">$0</p>
+            </div>
+            <div class="bg-[#18B87E] text-white rounded-2xl p-3.5 text-center">
+              <p id="scGoalPcsTitle" class="text-[10px] font-extrabold uppercase">OBJETIVO PCS (+25%)</p>
+              <p id="scGoalPcsVal" class="text-lg font-black mt-1">0</p>
+              <p id="scGoalPcsBase" class="text-[10px] font-bold opacity-90">Base: 0 pzas</p>
+            </div>
+            <div class="bg-teal-50/70 border border-teal-200 rounded-2xl p-3.5 text-center">
+              <p class="text-[10px] font-extrabold uppercase text-slate-500">AVANCE PCS</p>
+              <p id="scGoalPcsPct" class="text-lg font-black text-navy-900 mt-1">0%</p>
+              <p id="scGoalPcsReal" class="text-[10px] font-bold text-slate-500">Real: 0 pzas</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center">
+              <p class="text-[10px] font-extrabold uppercase text-slate-500">DIF VS META (PCS)</p>
+              <p id="scGoalPcsDiff" class="text-lg font-black text-navy-900 mt-1">0</p>
+            </div>
+          </div>
+
+          <div id="scorecardTablesContainer" class="space-y-4"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MÓDULO 3: SHARE X MARCA & PARTICIPACIÓN SELL IN           -->
+        <!-- ========================================================= -->
+        <section id="module-share" class="module-section hidden space-y-5">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-wrap items-center gap-3">
+            <select id="shareClientSelect" onchange="renderShareModule()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-extrabold text-navy-900"></select>
+            <select id="shareYearSelect" onchange="renderShareModule()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-navy-900">
+              <option value="2026" selected>2026</option>
+              <option value="2025">2025</option>
+            </select>
+            <select id="shareMonthSelect" onchange="renderShareModule()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-navy-900">
+              <option value="ALL">Acumulado del Año</option>
+              <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+              <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+              <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+              <option value="10">Octubre</option><option value="11" selected>Noviembre</option><option value="12">Diciembre</option>
+            </select>
+          </div>
+
+          <!-- Filmina Share x Marca -->
+          <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="bg-[#0B1933] text-white px-6 py-5 border-b-4 border-teal-500 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-widest text-teal-400">Colchones América • Inteligencia de Mercado</p>
+                <h3 id="shareSlideTitle" class="text-lg sm:text-xl font-black mt-0.5">SHARE X MARCA • 314116 GRUPO NACIONAL COLCHONERO</h3>
+                <p id="shareSlidePeriod" class="text-xs font-extrabold text-sky-400 mt-0.5">NOV 2026</p>
+              </div>
+              <div class="bg-slate-900/90 border border-slate-700 rounded-2xl px-4 py-2 text-right">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Corte</p>
+                <p id="shareSlideCutoff" class="text-sm font-black text-white">30 NOV 2026</p>
+              </div>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-5 relative h-72">
+                <canvas id="chartShareBrandDonut"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span class="text-[10px] font-extrabold uppercase text-slate-400">TOTAL MERCADO</span>
+                  <span id="shareDonutTotalText" class="text-lg font-black text-navy-900">$0</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 rounded-2xl border border-slate-200 overflow-hidden">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#0B1933] text-white uppercase text-[10px]">
+                      <th class="py-2.5 px-4 text-left">Marca</th>
+                      <th class="py-2.5 px-4 text-right">Ventas ($)</th>
+                      <th class="py-2.5 px-4 text-right">Share (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="shareBrandTableBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span id="shareLeaderFootnote" class="font-extrabold text-navy-900">—</span>
+              <span class="text-slate-400">Sell out en precios público sin IVA</span>
+            </div>
+          </div>
+
+          <!-- Nueva Gráfica Dinámica: Participación Sell In -->
+          <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="bg-[#007D84] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-extrabold">Participación Sell In • Análisis Dinámico de Facturación</h3>
+                <p class="text-xs text-teal-100">Desglose por cliente, agente, segmento, categoría, tipo o modelo</p>
+              </div>
+              <span id="sellInShareBadge" class="px-3 py-1 rounded-full bg-teal-950/60 text-xs font-extrabold">Total Sell In: $0</span>
+            </div>
+
+            <div class="p-4 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              <select id="siShareGroupBy" onchange="renderSellInShareChart()" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-navy-900">
+                <option value="client" selected>Agrupar: Cliente / Cadena</option>
+                <option value="agent">Agrupar: Agente</option>
+                <option value="segment">Agrupar: Corporativas vs Horizontal</option>
+                <option value="category">Agrupar: Colchones vs Blancos</option>
+                <option value="type">Agrupar: Tipo (Colchón, Box...)</option>
+                <option value="model">Agrupar: Modelo</option>
+                <option value="zone">Agrupar: Zona</option>
+              </select>
+
+              <select id="siShareYear" onchange="renderSellInShareChart()" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-navy-900">
+                <option value="2026" selected>Año: 2026</option>
+                <option value="2025">Año: 2025</option>
+                <option value="ALL">Todos los años</option>
+              </select>
+
+              <select id="siShareMonth" onchange="renderSellInShareChart()" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-navy-900">
+                <option value="ALL" selected>Mes: Todos</option>
+                <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+                <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+                <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+                <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+              </select>
+
+              <select id="siShareAgent" onchange="renderSellInShareChart()" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-navy-900">
+                <option value="ALL">Todos los agentes</option>
+              </select>
+
+              <select id="siShareSegment" onchange="renderSellInShareChart()" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-navy-900">
+                <option value="ALL" selected>Segmento: Todos</option>
+                <option value="CORPORATIVO">Cuentas Corporativas</option>
+                <option value="HORIZONTAL">Mercado Horizontal</option>
+              </select>
+
+              <select id="siShareMetric" onchange="renderSellInShareChart()" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-teal-700">
+                <option value="amount" selected>Facturación Neta ($)</option>
+                <option value="gross">Facturación Bruta ($)</option>
+                <option value="units">Volumen (Piezas)</option>
+              </select>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-5 relative h-72">
+                <canvas id="chartSellInShareDonut"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span class="text-[10px] font-extrabold uppercase text-slate-400">SELL IN</span>
+                  <span id="siShareDonutCenter" class="text-sm font-black text-teal-700">$0</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 max-h-80 overflow-y-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-xs border-collapse">
+                  <thead class="sticky top-0 bg-[#0B1933] text-white uppercase text-[10px]">
+                    <tr>
+                      <th class="py-2.5 px-4 text-left">Concepto</th>
+                      <th class="py-2.5 px-3 text-right">Piezas</th>
+                      <th class="py-2.5 px-3 text-right">Importe ($)</th>
+                      <th class="py-2.5 px-4 text-right">Share (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="siShareTableBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MÓDULO 4: MATRIZ DINÁMICA BI                              -->
+        <!-- ========================================================= -->
+        <section id="module-matriz" class="module-section hidden space-y-4">
+          <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-navy-900">Tabla Dinámica Interactiva (Estilo Excel Pivot)</h3>
+                <p class="text-xs text-slate-500">Cruza filas, columnas y canales en tiempo real</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="swapPivotAxes()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-extrabold">⇄ Invertir Ejes</button>
+                <button onclick="exportPivotCsv()" class="px-3.5 py-1.5 rounded-xl bg-[#0B1933] text-white text-xs font-extrabold">Exportar Matriz (.xlsx)</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-teal-700 mb-1">Año en Matriz</label>
+                <select id="pivotYearFilter" onchange="renderPivotMatrix()" class="w-full bg-white border border-teal-200 rounded-xl px-3 py-1.5 text-xs font-bold text-navy-900">
+                  <option value="2026" selected>Año 2026</option>
+                  <option value="2025">Año 2025</option>
+                  <option value="2024">Año 2024</option>
+                  <option value="ALL">Todos los años</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-teal-700 mb-1">Mes en Matriz</label>
+                <select id="pivotMonthFilter" onchange="renderPivotMatrix()" class="w-full bg-white border border-teal-200 rounded-xl px-3 py-1.5 text-xs font-bold text-navy-900">
+                  <option value="ALL" selected>Todos los meses</option>
+                  <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+                  <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+                  <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+                  <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-teal-700 mb-1">Tipo de Producto</label>
+                <select id="pivotTypeFilter" onchange="renderPivotMatrix()" class="w-full bg-white border border-teal-200 rounded-xl px-3 py-1.5 text-xs font-bold text-navy-900">
+                  <option value="ALL">Todos los tipos</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100">
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Filas (Agrupar por)</label>
+                <select id="pivotRowDim" onchange="renderPivotMatrix()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-extrabold text-navy-900">
+                  <option value="model" selected>Modelo</option>
+                  <option value="agent">Agente / Vendedor</option>
+                  <option value="client">Cliente / Cadena</option>
+                  <option value="zone">Zona</option>
+                  <option value="store">Sucursal / Tienda</option>
+                  <option value="category">Categoría</option>
+                  <option value="type">Tipo de Producto</option>
+                  <option value="size">Medida</option>
+                  <option value="month">Mes</option>
+                  <option value="year">Año</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Columnas (Cruzar contra)</label>
+                <select id="pivotColDim" onchange="renderPivotMatrix()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-extrabold text-navy-900">
+                  <option value="month" selected>Mes</option>
+                  <option value="model">Modelo</option>
+                  <option value="agent">Agente / Vendedor</option>
+                  <option value="client">Cliente / Cadena</option>
+                  <option value="zone">Zona</option>
+                  <option value="store">Sucursal / Tienda</option>
+                  <option value="category">Categoría</option>
+                  <option value="type">Tipo de Producto</option>
+                  <option value="size">Medida</option>
+                  <option value="year">Año</option>
+                  <option value="NONE">Sin columnas (Solo Total)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Flujo Comercial</label>
+                <select id="pivotChannel" onchange="renderPivotMatrix()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-extrabold text-navy-900">
+                  <option value="SELL_OUT" selected>Sell Out (Desplazamiento POS)</option>
+                  <option value="SELL_IN">Sell In (Facturación)</option>
+                  <option value="BOTH">Sell In & Sell Out (Ambos)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Valor / Métrica</label>
+                <select id="pivotMetric" onchange="renderPivotMatrix()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-extrabold text-blue-700">
+                  <option value="units" selected>Volumen (Piezas)</option>
+                  <option value="amount">Importe Neto ($ MXN)</option>
+                  <option value="BOTH">Importe ($) & Piezas (Ambos)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs">
+              <span id="pivotDimensionsSummary" class="font-extrabold text-navy-900">0 fila(s) × 0 columna(s)</span>
+              <span class="text-slate-400">Desliza horizontalmente para ver todas las columnas →</span>
+            </div>
+            <div class="overflow-x-auto max-h-[620px]">
+              <table id="pivotResultTable" class="w-full border-collapse"></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MÓDULO 5: CLIENTES & TIENDAS                              -->
+        <!-- ========================================================= -->
+        <section id="module-clientes" class="module-section hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="bg-[#007D84] text-white px-5 py-3.5 flex items-center justify-between">
+              <h3 class="text-sm font-extrabold">Clientes Corporativos & Cadenas</h3>
+              <span id="clientsCountBadge" class="text-xs font-bold bg-teal-900 px-2.5 py-0.5 rounded-full">0 cliente(s)</span>
+            </div>
+            <div class="overflow-x-auto max-h-[580px]">
+              <table class="w-full text-xs border-collapse">
+                <thead class="sticky top-0 bg-slate-100 text-slate-600 uppercase text-[10px]">
+                  <tr>
+                    <th class="py-2.5 px-3 text-left">Cliente</th>
+                    <th class="py-2.5 px-3 text-left">Agente</th>
+                    <th class="py-2.5 px-3 text-right">Sell In ($)</th>
+                    <th class="py-2.5 px-3 text-right">Sell Out ($)</th>
+                    <th class="py-2.5 px-3 text-right">S/T</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="bg-[#0B1933] text-white px-5 py-3.5 flex items-center justify-between">
+              <h3 class="text-sm font-extrabold">Directorio de Sucursales & Puntos de Venta</h3>
+              <span id="storesCountBadge" class="text-xs font-bold bg-slate-800 px-2.5 py-0.5 rounded-full">0 tienda(s)</span>
+            </div>
+            <div class="overflow-x-auto max-h-[580px]">
+              <table class="w-full text-xs border-collapse">
+                <thead class="sticky top-0 bg-slate-100 text-slate-600 uppercase text-[10px]">
+                  <tr>
+                    <th class="py-2.5 px-3 text-left"># Suc</th>
+                    <th class="py-2.5 px-3 text-left">Tienda</th>
+                    <th class="py-2.5 px-3 text-left">Zona</th>
+                    <th class="py-2.5 px-2 text-right">Piezas</th>
+                    <th class="py-2.5 px-3 text-right">Sell Out ($)</th>
+                  </tr>
+                </thead>
+                <tbody id="storesTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MÓDULO 6: MODELOS & ZONAS                                 -->
+        <!-- ========================================================= -->
+        <section id="module-modelos" class="module-section hidden bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="bg-[#0B1933] text-white px-5 py-4">
+            <h3 class="text-sm font-extrabold">Desempeño Integral por Modelo (Sell In vs Sell Out)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 uppercase text-[10px]">
+                  <th class="py-2.5 px-4 text-left">Modelo</th>
+                  <th class="py-2.5 px-3 text-right">Sell In Pzas</th>
+                  <th class="py-2.5 px-3 text-right">Sell In MXN</th>
+                  <th class="py-2.5 px-3 text-right">Sell Out Pzas</th>
+                  <th class="py-2.5 px-4 text-right">Sell Out MXN</th>
+                </tr>
+              </thead>
+              <tbody id="modelsPerfTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MÓDULO 7: CONSULTA POR FECHA / PERIODO                    -->
+        <!-- ========================================================= -->
+        <section id="module-fechas" class="module-section hidden space-y-4">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 grid grid-cols-2 sm:grid-cols-6 gap-2.5 items-end">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Fecha Inicio</label>
+              <input id="dateFromInput" type="date" onchange="renderDateQueryModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Fecha Fin</label>
+              <input id="dateToInput" type="date" onchange="renderDateQueryModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Flujo</label>
+              <select id="dateFlowSelect" onchange="renderDateQueryModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold">
+                <option value="ALL">Todos</option>
+                <option value="SELL_IN">Sell In</option>
+                <option value="SELL_OUT">Sell Out</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Tipo</label>
+              <select id="dateTypeSelect" onchange="renderDateQueryModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold">
+                <option value="ALL">Todos los tipos</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Buscar</label>
+              <input id="dateSearchText" oninput="renderDateQueryModule()" placeholder="Modelo, tienda, cliente..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold" />
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="clearDateQueryFilters()" class="flex-1 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Limpiar</button>
+              <button onclick="exportDateQueryCsv()" class="flex-1 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Excel</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs">
+              <span id="dateQueryCountLabel" class="font-extrabold text-navy-900">0 registros encontrados</span>
+            </div>
+            <div class="overflow-x-auto max-h-[560px]">
+              <table class="w-full text-xs border-collapse">
+                <thead class="sticky top-0 bg-[#0B1933] text-white uppercase text-[10px]">
+                  <tr>
+                    <th class="py-2 px-3 text-left">Fecha</th>
+                    <th class="py-2 px-3 text-left">Flujo</th>
+                    <th class="py-2 px-3 text-left">Cliente</th>
+                    <th class="py-2 px-3 text-left">Agente</th>
+                    <th class="py-2 px-3 text-left"># Suc</th>
+                    <th class="py-2 px-3 text-left">Tienda</th>
+                    <th class="py-2 px-3 text-left">Zona</th>
+                    <th class="py-2 px-3 text-left">Tipo</th>
+                    <th class="py-2 px-3 text-left">Modelo</th>
+                    <th class="py-2 px-3 text-right">Piezas</th>
+                    <th class="py-2 px-3 text-right">Importe ($)</th>
+                  </tr>
+                </thead>
+                <tbody id="dateQueryBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
         <!-- MÓDULO 0: EXCLUSIVO SUPERVISORES (SELL OUT GNC)           -->
         <!-- ========================================================= -->
         <section id="module-supervisores" class="module-section hidden space-y-5">
-          <div class="bg-[#0B1933] text-white rounded-3xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="bg-[#0B1933] text-white rounded-3xl p-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30">Portal Supervisores POS</span>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">314116 Grupo Nacional Colchonero</span>
               </div>
@@ -467,57 +1075,62 @@
             <div class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700/70">
               <button data-suptab="resumen" onclick="setSupervisorTab('resumen')" class="sup-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-navy-950">Resumen & Modelos</button>
               <button data-suptab="share" onclick="setSupervisorTab('share')" class="sup-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white">Share x Marca</button>
-              <button data-suptab="tiendas" onclick="setSupervisorTab('tiendas')" class="sup-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white">Tiendas × Modelo</button>
-              <button data-suptab="vendedores" onclick="setSupervisorTab('vendedores')" class="sup-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white">Vendedores POS</button>
+              <button data-suptab="tiendas" onclick="setSupervisorTab('tiendas')" class="sup-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white">Tiendas & Crecimiento</button>
+              <button data-suptab="vendedores" onclick="setSupervisorTab('vendedores')" class="sup-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white">Vendedores GNC</button>
               <button data-suptab="zonas" onclick="setSupervisorTab('zonas')" class="sup-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white">Zonas</button>
               <button data-suptab="detalle" onclick="setSupervisorTab('detalle')" class="sup-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white">Sell Out a Detalle</button>
             </div>
           </div>
 
-          <!-- KPIs Sell Out Supervisores -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div class="bg-[#0B1933] text-white rounded-2xl p-4 shadow-xs">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Venta Sell Out MXN</span>
-              <p id="supKpiAmt" class="text-xl sm:text-2xl font-extrabold mt-1">$0</p>
-              <span id="supKpiAmtYoY" class="text-[11px] font-bold text-emerald-400">+0% vs año ant.</span>
+          <!-- KPIs Supervisores -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-[#0B1933] text-white rounded-2xl p-4">
+              <p class="text-[10px] font-extrabold uppercase text-sky-300">Venta Sell Out MXN</p>
+              <p id="supKpiAmt" class="text-xl sm:text-2xl font-black mt-1">$0</p>
+              <p id="supKpiAmtYoY" class="text-[11px] font-bold text-emerald-400 mt-0.5">+0% vs año ant.</p>
             </div>
-            <div class="bg-[#0B1933] text-white rounded-2xl p-4 shadow-xs">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Desplazamiento Piezas</span>
-              <p id="supKpiPcs" class="text-xl sm:text-2xl font-extrabold mt-1">0</p>
-              <span id="supKpiPcsYoY" class="text-[11px] font-bold text-emerald-400">+0% vs año ant.</span>
+            <div class="bg-[#13294B] text-white rounded-2xl p-4">
+              <p class="text-[10px] font-extrabold uppercase text-sky-300">Desplazamiento Piezas</p>
+              <p id="supKpiPcs" class="text-xl sm:text-2xl font-black mt-1">0</p>
+              <p id="supKpiPcsYoY" class="text-[11px] font-bold text-emerald-400 mt-0.5">+0% vs año ant.</p>
             </div>
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ticket Promedio POS</span>
-              <p id="supKpiTicket" class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-1">$0</p>
-              <span class="text-[11px] text-slate-500">Precio público sin IVA</span>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200">
+              <p class="text-[10px] font-extrabold uppercase text-slate-400">Ticket Promedio POS</p>
+              <p id="supKpiTicket" class="text-xl sm:text-2xl font-black text-navy-900 mt-1">$0</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Precio público sin IVA</p>
             </div>
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sucursales Activas</span>
-              <p id="supKpiStores" class="text-xl sm:text-2xl font-extrabold text-teal-700 mt-1">0</p>
-              <span id="supKpiTopZone" class="text-[11px] font-bold text-slate-600">Zona líder: —</span>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200">
+              <p class="text-[10px] font-extrabold uppercase text-slate-400">Sucursales Activas</p>
+              <p id="supKpiStores" class="text-xl sm:text-2xl font-black text-teal-700 mt-1">0</p>
+              <p id="supKpiTopZone" class="text-[11px] font-bold text-slate-500 mt-0.5">Zona líder: —</p>
             </div>
           </div>
 
           <!-- Subvista 1: Resumen & Modelos -->
-          <div id="suptab-resumen" class="sup-subview space-y-5">
-            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div id="suptab-resumen" class="sup-subview space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
                 <div class="flex items-center justify-between mb-3">
-                  <h4 class="text-xs font-extrabold uppercase text-navy-900">Share × Modelo (Piezas POS)</h4>
+                  <h4 class="text-xs font-extrabold uppercase text-navy-900">Share × Modelo (Piezas PCS)</h4>
                   <span id="supModPcsTotalBadge" class="text-xs font-extrabold text-teal-700">0 pcs</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-                  <div class="h-48"><canvas id="chartSupModelPcs"></canvas></div>
+                  <div class="relative h-52">
+                    <canvas id="chartSupModelPcs"></canvas>
+                  </div>
                   <div id="supModelPcsLegend" class="space-y-1.5 text-xs"></div>
                 </div>
               </div>
+
               <div class="bg-[#0B1933] text-white rounded-2xl p-5 shadow-xs">
                 <div class="flex items-center justify-between mb-3">
                   <h4 class="text-xs font-extrabold uppercase text-sky-300">Share × Modelo (Importe MXN)</h4>
                   <span id="supModMxnTotalBadge" class="text-xs font-extrabold text-emerald-400">$0</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-                  <div class="h-48"><canvas id="chartSupModelMxn"></canvas></div>
+                  <div class="relative h-52">
+                    <canvas id="chartSupModelMxn"></canvas>
+                  </div>
                   <div id="supModelMxnLegend" class="space-y-1.5 text-xs"></div>
                 </div>
               </div>
@@ -583,55 +1196,139 @@
             <div id="supShareContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-4"></div>
           </div>
 
-          <!-- Subvista 3: Tiendas x Modelo -->
-          <div id="suptab-tiendas" class="sup-subview hidden bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-            <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-extrabold text-navy-900">Matriz Sucursal / Tienda × Modelo</h4>
-              <div class="flex items-center gap-2">
-                <input id="supStoreSearch" oninput="renderSupervisoresModule()" placeholder="Buscar tienda o #..." class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold" />
-                <select id="supStoreMetric" onchange="renderSupervisoresModule()" class="bg-slate-100 rounded-xl px-3 py-1.5 text-xs font-bold">
+          <!-- Subvista 3: Tiendas & Crecimiento YoY + Matriz Sucursal x Modelo -->
+          <div id="suptab-tiendas" class="sup-subview hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+              <div class="bg-[#0B1933] text-white px-4 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
+                <div>
+                  <h4 class="text-sm font-extrabold">Ranking de Tiendas & Crecimiento YoY (2025 vs 2026)</h4>
+                  <p class="text-[11px] text-sky-300">Comparativo por sucursal del periodo seleccionado • Semáforo de desempeño y supervisor asignado</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <select id="supStoreYoYMetric" onchange="renderSupervisoresModule()" class="bg-slate-800 text-white border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-extrabold">
+                    <option value="units" selected>Métrica: Piezas (PCS)</option>
+                    <option value="amount">Métrica: Importe ($ MXN)</option>
+                  </select>
+                  <select id="supStoreSupervisorFilter" onchange="renderSupervisoresModule()" class="bg-slate-800 text-white border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-bold">
+                    <option value="ALL" selected>Supervisor: Todos</option>
+                    <option value="ISRAEL SOLANO">Israel Solano</option>
+                    <option value="JONATHAN MORALES">Jonathan Morales</option>
+                  </select>
+                  <input id="supStoreSearch" oninput="renderSupervisoresModule()" placeholder="Buscar tienda o #..." class="bg-slate-800 text-white placeholder:text-slate-400 border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-semibold" />
+                </div>
+              </div>
+
+              <div id="supStoreGrowthSummaryBar" class="grid grid-cols-2 sm:grid-cols-5 bg-slate-50 border-b border-slate-200 text-xs divide-x divide-slate-200"></div>
+
+              <div class="overflow-x-auto max-h-[520px]">
+                <table class="w-full text-xs border-collapse">
+                  <thead id="supStoreYoYHead" class="sticky top-0 z-10 bg-slate-100 text-slate-700 uppercase text-[10px] border-b border-slate-200"></thead>
+                  <tbody id="supStoreYoYBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+              <div class="bg-[#007D84] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-xs font-extrabold uppercase">Matriz Detallada: Sucursal / Tienda × Modelo</h4>
+                <select id="supStoreMetric" onchange="renderSupervisoresModule()" class="bg-teal-900 text-white rounded-xl px-3 py-1 text-xs font-bold">
                   <option value="units" selected>Piezas (PCS)</option>
                   <option value="amount">Importe ($ MXN)</option>
                 </select>
               </div>
-            </div>
-            <div class="overflow-x-auto max-h-[560px]">
-              <table class="w-full text-[11px] border-collapse">
-                <thead id="supStoreMatrixHead" class="bg-[#0B1933] text-white uppercase sticky top-0 z-10"></thead>
-                <tbody id="supStoreMatrixBody" class="divide-y divide-slate-100"></tbody>
-              </table>
+              <div class="overflow-x-auto max-h-[520px]">
+                <table class="w-full text-[11px] border-collapse">
+                  <thead id="supStoreMatrixHead" class="bg-[#0B1933] text-white uppercase sticky top-0 z-10"></thead>
+                  <tbody id="supStoreMatrixBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
             </div>
           </div>
 
           <!-- Subvista 4: Vendedores POS -->
-          <div id="suptab-vendedores" class="sup-subview hidden bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-            <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-extrabold text-navy-900">Matriz Vendedor POS × Modelo</h4>
-              <select id="supSellerMetric" onchange="renderSupervisoresModule()" class="bg-slate-100 rounded-xl px-3 py-1.5 text-xs font-bold">
-                <option value="units" selected>Piezas (PCS)</option>
-                <option value="amount">Importe ($ MXN)</option>
-              </select>
+          <div id="suptab-vendedores" class="sup-subview hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+              <div class="bg-[#0B1933] text-white px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-extrabold">Ranking de Vendedores POS • Super Colchones (GNC)</h4>
+                  <p class="text-[11px] text-sky-300">Número y nombre de vendedor de piso con participación en Piezas y MXN</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="supSellerSearch" oninput="renderSupervisoresModule()" placeholder="Buscar # o nombre vendedor..." class="bg-slate-800 text-white placeholder:text-slate-400 border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-semibold" />
+                  <select id="supSellerMetric" onchange="renderSupervisoresModule()" class="bg-slate-800 text-white border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-bold">
+                    <option value="units" selected>Matriz: Piezas (PCS)</option>
+                    <option value="amount">Matriz: Importe ($ MXN)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="overflow-x-auto max-h-[380px]">
+                <table class="w-full text-xs border-collapse">
+                  <thead class="sticky top-0 z-10 bg-slate-100 text-slate-700 uppercase text-[10px] border-b border-slate-200">
+                    <tr>
+                      <th class="py-2.5 px-3 text-left">#</th>
+                      <th class="py-2.5 px-3 text-left">Vendedor POS (Número y Nombre)</th>
+                      <th class="py-2.5 px-3 text-left">Sucursal / Zona</th>
+                      <th class="py-2.5 px-3 text-right">Piezas (PCS)</th>
+                      <th class="py-2.5 px-3 text-right">Importe ($ MXN)</th>
+                      <th class="py-2.5 px-4 text-right">Share (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="supSellerRankingBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
             </div>
-            <div class="overflow-x-auto max-h-[560px]">
-              <table class="w-full text-[11px] border-collapse">
-                <thead id="supSellerMatrixHead" class="bg-[#0B1933] text-white uppercase sticky top-0 z-10"></thead>
-                <tbody id="supSellerMatrixBody" class="divide-y divide-slate-100"></tbody>
-              </table>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+              <div class="bg-[#007D84] text-white px-4 py-3">
+                <h4 class="text-xs font-extrabold uppercase">Desglose Vendedor POS × Modelo</h4>
+              </div>
+              <div class="overflow-x-auto max-h-[520px]">
+                <table class="w-full text-[11px] border-collapse">
+                  <thead id="supSellerMatrixHead" class="bg-[#0B1933] text-white uppercase sticky top-0 z-10"></thead>
+                  <tbody id="supSellerMatrixBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
             </div>
           </div>
 
-          <!-- Subvista 5: Zonas -->
+          <!-- Subvista 5: Zonas (Gráficas de Dona Simétricas) -->
           <div id="suptab-zonas" class="sup-subview hidden space-y-4">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
-                <h4 class="text-xs font-extrabold uppercase text-navy-900 mb-3">Share América × Zona (Piezas)</h4>
-                <div class="h-56"><canvas id="chartSupZonePcs"></canvas></div>
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-xs font-extrabold uppercase text-navy-900">Share América × Zona (Piezas)</h4>
+                  <span id="supZonePcsBadge" class="text-xs font-extrabold text-teal-700">0 pcs</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                  <div class="relative h-52">
+                    <canvas id="chartSupZonePcs"></canvas>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                      <span class="text-[9px] font-extrabold uppercase text-slate-400">PIEZAS</span>
+                      <span id="supZonePcsCenter" class="text-xs font-black text-navy-900">0</span>
+                    </div>
+                  </div>
+                  <div id="supZonePcsLegend" class="space-y-1.5 text-xs"></div>
+                </div>
               </div>
+
               <div class="bg-[#0B1933] text-white rounded-2xl p-5 shadow-xs">
-                <h4 class="text-xs font-extrabold uppercase text-sky-300 mb-3">Share América × Zona (Importe MXN)</h4>
-                <div class="h-56"><canvas id="chartSupZoneMxn"></canvas></div>
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-xs font-extrabold uppercase text-sky-300">Share América × Zona (Importe MXN)</h4>
+                  <span id="supZoneMxnBadge" class="text-xs font-extrabold text-emerald-400">$0</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                  <div class="relative h-52">
+                    <canvas id="chartSupZoneMxn"></canvas>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                      <span class="text-[9px] font-extrabold uppercase text-slate-400">IMPORTE</span>
+                      <span id="supZoneMxnCenter" class="text-xs font-black text-white">$0</span>
+                    </div>
+                  </div>
+                  <div id="supZoneMxnLegend" class="space-y-1.5 text-xs"></div>
+                </div>
               </div>
             </div>
+
             <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
               <table class="w-full text-xs border-collapse">
                 <thead>
@@ -677,696 +1374,32 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- MÓDULO 1: DASHBOARD EJECUTIVO                             -->
+        <!-- MÓDULO 8: CARGA DE EXCEL MAESTRO                          -->
         <!-- ========================================================= -->
-        <section id="module-dashboard" class="module-section space-y-5">
-          <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 items-stretch">
-
-            <!-- COLUMNA 1: SELL IN -->
-            <div class="flex flex-col gap-4">
-              <div class="grid grid-cols-2 gap-3">
-                <div class="bg-[#007D84] text-white rounded-2xl p-4 shadow-xs">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-teal-100">Ventas Totales Sell In MXN</span>
-                  <p id="dashSellInMxn" class="text-xl sm:text-2xl font-extrabold mt-1 tracking-tight">$0</p>
-                </div>
-                <div class="bg-[#008F96] text-white rounded-2xl p-4 shadow-xs">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-teal-100">Ventas Totales Piezas</span>
-                  <p id="dashSellInPcs" class="text-xl sm:text-2xl font-extrabold mt-1 tracking-tight">0</p>
-                </div>
-              </div>
-
-              <div class="bg-white rounded-2xl p-4 border border-emerald-200/90 shadow-xs flex-1 flex flex-col justify-between min-h-[285px]">
-                <div class="flex items-center justify-between mb-2">
-                  <h3 class="text-xs font-extrabold uppercase text-[#007D84]">Sell In × Modelo ($)</h3>
-                  <span id="dashSellInBarLabel" class="text-[11px] font-bold text-slate-400">2025 vs 2026</span>
-                </div>
-                <div class="relative h-56 w-full">
-                  <canvas id="chartDashSellInModels"></canvas>
-                </div>
-              </div>
-
-              <div class="bg-white rounded-2xl p-4 border border-emerald-200/90 shadow-xs min-h-[275px] flex flex-col justify-between">
-                <h3 class="text-xs font-extrabold uppercase text-[#007D84] mb-2">Sell In Share × Modelo (PCS)</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center my-auto">
-                  <div class="relative h-48">
-                    <canvas id="chartDashSellInDonut"></canvas>
-                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span class="text-[9px] font-extrabold uppercase text-slate-400">SELL IN</span>
-                      <span id="dashSellInDonutCenter" class="text-xs font-black text-[#007D84]">0 pcs</span>
-                    </div>
-                  </div>
-                  <div id="dashSellInDonutLegend" class="space-y-1.5 text-[11px]"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- COLUMNA 2: SELL OUT -->
-            <div class="flex flex-col gap-4">
-              <div class="grid grid-cols-2 gap-3">
-                <div class="bg-[#0B1933] text-white rounded-2xl p-4 shadow-xs">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-300">Ventas Totales Sell Out MXN</span>
-                  <p id="dashSellOutMxn" class="text-xl sm:text-2xl font-extrabold mt-1 tracking-tight">$0</p>
-                </div>
-                <div class="bg-[#0E2244] text-white rounded-2xl p-4 shadow-xs">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-300">Ventas Totales Piezas</span>
-                  <p id="dashSellOutPcs" class="text-xl sm:text-2xl font-extrabold mt-1 tracking-tight">0</p>
-                </div>
-              </div>
-
-              <div class="bg-[#0B1933] text-white rounded-2xl p-4 shadow-xs flex-1 flex flex-col justify-between min-h-[285px]">
-                <div class="flex items-center justify-between mb-2">
-                  <h3 class="text-xs font-extrabold uppercase text-sky-300">Sell Out × Modelo ($)</h3>
-                  <span id="dashSellOutBarLabel" class="text-[11px] font-bold text-slate-400">2025 vs 2026</span>
-                </div>
-                <div class="relative h-56 w-full">
-                  <canvas id="chartDashSellOutModels"></canvas>
-                </div>
-              </div>
-
-              <div class="bg-[#0B1933] text-white rounded-2xl p-4 shadow-xs min-h-[275px] flex flex-col justify-between">
-                <h3 class="text-xs font-extrabold uppercase text-sky-300 mb-2">Sell Out Share × Modelo (PCS)</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center my-auto">
-                  <div class="relative h-48">
-                    <canvas id="chartDashSellOutDonut"></canvas>
-                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span class="text-[9px] font-extrabold uppercase text-slate-400">SELL OUT</span>
-                      <span id="dashSellOutDonutCenter" class="text-xs font-black text-white">0 pcs</span>
-                    </div>
-                  </div>
-                  <div id="dashSellOutDonutLegend" class="space-y-1.5 text-[11px]"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- COLUMNA 3: ACUMULADOS YOY + DESEMPEÑO POR ZONA -->
-            <div class="flex flex-col gap-4">
-              <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex-1 flex flex-col justify-between min-h-[388px]">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-xs font-extrabold uppercase text-navy-900">Acumulados Anuales YoY</h3>
-                  <span id="dashYoYBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">2025 vs 2026</span>
-                </div>
-
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between text-[11px] font-extrabold">
-                    <span class="text-[#007D84]">SELL IN ACUMULADO</span>
-                    <span id="dashYoYSellInDiff">+0% MXN · +0% PCS</span>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2.5">
-                    <div class="bg-[#007D84] text-white rounded-xl p-3">
-                      <span id="dashPrevYearInLabel" class="text-[10px] text-teal-100 font-bold">Sell In 2025</span>
-                      <p id="dashPrevYearInMxn" class="text-base sm:text-lg font-extrabold mt-0.5">$0</p>
-                      <span id="dashPrevYearInPcs" class="text-[11px] text-teal-100">0 pzas</span>
-                    </div>
-                    <div class="bg-[#007D84] text-white rounded-xl p-3">
-                      <span id="dashCurrYearInLabel" class="text-[10px] text-teal-100 font-bold">Sell In 2026</span>
-                      <p id="dashCurrYearInMxn" class="text-base sm:text-lg font-extrabold mt-0.5">$0</p>
-                      <span id="dashCurrYearInPcs" class="text-[11px] text-teal-100">0 pzas</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="space-y-2 pt-2 border-t border-slate-100">
-                  <div class="flex items-center justify-between text-[11px] font-extrabold">
-                    <span class="text-navy-900">SELL OUT ACUMULADO</span>
-                    <span id="dashYoYSellOutDiff">+0% MXN · +0% PCS</span>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2.5">
-                    <div class="bg-[#0B1933] text-white rounded-xl p-3">
-                      <span id="dashPrevYearOutLabel" class="text-[10px] text-sky-300 font-bold">Sell Out 2025</span>
-                      <p id="dashPrevYearOutMxn" class="text-base sm:text-lg font-extrabold mt-0.5">$0</p>
-                      <span id="dashPrevYearOutPcs" class="text-[11px] text-slate-300">0 pzas</span>
-                    </div>
-                    <div class="bg-[#0B1933] text-white rounded-xl p-3">
-                      <span id="dashCurrYearOutLabel" class="text-[10px] text-sky-300 font-bold">Sell Out 2026</span>
-                      <p id="dashCurrYearOutMxn" class="text-base sm:text-lg font-extrabold mt-0.5">$0</p>
-                      <span id="dashCurrYearOutPcs" class="text-[11px] text-slate-300">0 pzas</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs min-h-[275px] flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-2">
-                  <h3 class="text-xs font-extrabold uppercase text-navy-900">Desempeño por Zona (PCS)</h3>
-                  <span id="dashZoneLeaderBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">Líder: —</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center my-auto">
-                  <div class="relative h-48">
-                    <canvas id="chartDashZoneDonut"></canvas>
-                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span class="text-[9px] font-extrabold uppercase text-slate-400">SELL OUT</span>
-                      <span id="dashZoneDonutCenter" class="text-xs font-black text-navy-900">0 pcs</span>
-                    </div>
-                  </div>
-                  <div id="dashZoneDonutLegend" class="space-y-1 text-[10px]"></div>
-                </div>
-              </div>
-            </div>
+        <section id="module-excel" class="module-section hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
+            <h3 class="text-base font-extrabold text-navy-900">1. Cargar Libro Maestro ColchoBoard (.xlsx)</h3>
+            <p class="text-xs text-slate-500">Importa simultáneamente las pestañas <strong>BD SELL IN</strong>, <strong>BD SELL OUT</strong>, <strong>DIRECTORIO</strong>, <strong>AGENTES</strong> y <strong>SHARE</strong>.</p>
+            <label class="block border-2 border-dashed border-blue-300 hover:border-blue-500 bg-blue-50/40 rounded-2xl p-8 text-center cursor-pointer transition">
+              <input type="file" accept=".xlsx,.xls" onchange="handleMasterExcelUpload(event)" class="hidden" />
+              <p class="text-sm font-extrabold text-blue-700">Seleccionar archivo ColchoBoard (.xlsx)</p>
+              <p class="text-xs text-slate-400 mt-1">Se guardará automáticamente en la memoria offline del dispositivo</p>
+            </label>
+            <div id="excelUploadStatusBox" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1"></div>
           </div>
 
-          <!-- Comparativo Mismo Día Año Anterior (Ancho Completo) -->
-          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div id="sameDayHeaderBar" class="bg-[#0B1933] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 id="sameDayTitle" class="text-sm sm:text-base font-extrabold">Comparativo Sell Out Mismo Día Año Anterior por Modelo</h3>
-                <p id="sameDaySubtitle" class="text-xs text-sky-300">Corte acumulado contra mismo periodo del año anterior</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <select id="sameDayChannelSelect" onchange="renderSameDayComparison()" class="bg-slate-800/90 text-white border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-extrabold">
-                  <option value="SELL_OUT" selected>Canal: Sell Out</option>
-                  <option value="SELL_IN">Canal: Sell In</option>
-                </select>
-                <select id="sameDayModeSelect" onchange="renderSameDayComparison()" class="bg-slate-800/90 text-white border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-bold">
-                  <option value="MTD" selected>Acumulado 1 al día</option>
-                  <option value="DAY">Día puntual</option>
-                </select>
-                <input type="date" id="sameDayDateInput" onchange="renderSameDayComparison()" class="bg-slate-800/90 text-white border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-bold" />
-                <button onclick="resetSameDayToLatest()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold">Último corte</button>
-                <span id="sameDayRangeBadge" class="px-3 py-1.5 rounded-full bg-amber-400 text-navy-950 text-xs font-black">1-30 NOV (2025 VS 2026)</span>
-              </div>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-xs border-collapse">
-                <thead>
-                  <tr class="bg-slate-50 text-slate-600 uppercase text-[10px] border-b border-slate-200">
-                    <th class="py-2.5 px-4 text-left border-r border-slate-200/75">Modelo</th>
-                    <th id="thSameDayPrevPcs" class="py-2.5 px-3 text-right border-r border-slate-200/75">Pzas 2025</th>
-                    <th id="thSameDayCurrPcs" class="py-2.5 px-3 text-right border-r border-slate-200/75">Pzas 2026</th>
-                    <th class="py-2.5 px-3 text-right border-r border-slate-200/75">Crec. Pzas</th>
-                    <th id="thSameDayPrevAmt" class="py-2.5 px-3 text-right border-r border-slate-200/75">Importe 2025</th>
-                    <th id="thSameDayCurrAmt" class="py-2.5 px-3 text-right border-r border-slate-200/75">Importe 2026</th>
-                    <th class="py-2.5 px-4 text-right">Crec. $</th>
-                  </tr>
-                </thead>
-                <tbody id="sameDayTableBody" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- MÓDULO 2: SCORECARD COMERCIAL                             -->
-        <!-- ========================================================= -->
-        <section id="module-scorecard" class="module-section hidden space-y-4">
-          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div class="bg-[#0B1933] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 id="scorecardBannerTitle" class="text-sm sm:text-base font-extrabold uppercase">SCORECARD COMERCIAL</h3>
-                  <span id="scorecardYearsPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">2022 - 2026 (Últimos 5 años)</span>
-                </div>
-                <p id="scorecardContextSubtitle" class="text-xs text-sky-300 mt-0.5">Agente: Todos • Cliente(s): Todos • Zona: Todas</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="text-xs font-bold text-slate-300">Meta Crec.:</label>
-                <input id="scorecardGoalPct" type="number" value="25" onchange="renderScorecardModule()" class="w-16 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-600 text-white text-xs font-extrabold text-center" />
-                <span class="text-xs font-bold text-slate-300">%</span>
-                <button onclick="switchModule('excel')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-extrabold">Actualizar Excel</button>
-                <button onclick="exportScorecardExcel()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-extrabold">Exportar (.xlsx)</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-b border-slate-200 text-center">
-              <div class="bg-[#9AE62E] p-3">
-                <span id="scGoalMxnTitle" class="block text-[10px] font-extrabold uppercase text-navy-950">OBJETIVO 2026 MXN (+25%)</span>
-                <p id="scGoalMxnVal" class="text-lg sm:text-xl font-black text-navy-950 mt-0.5">$0</p>
-                <span id="scGoalMxnBase" class="text-[10px] font-bold text-navy-900/80">Base 2025: $0</span>
-              </div>
-              <div class="bg-lime-50/70 p-3 border-r border-slate-200">
-                <span class="block text-[10px] font-extrabold uppercase text-slate-500">AVANCE MXN</span>
-                <p id="scGoalMxnPct" class="text-lg sm:text-xl font-black text-navy-900 mt-0.5">0%</p>
-                <span id="scGoalMxnReal" class="text-[10px] font-semibold text-slate-500">Real: $0</span>
-              </div>
-              <div class="bg-amber-50/60 p-3 border-r border-slate-200">
-                <span class="block text-[10px] font-extrabold uppercase text-slate-500">DIF VS META ($)</span>
-                <p id="scGoalMxnDiff" class="text-lg sm:text-xl font-black text-navy-900 mt-0.5">$0</p>
-              </div>
-              <div class="bg-[#18B87A] text-white p-3">
-                <span id="scGoalPcsTitle" class="block text-[10px] font-extrabold uppercase text-emerald-50">OBJETIVO 2026 PCS (+25%)</span>
-                <p id="scGoalPcsVal" class="text-lg sm:text-xl font-black mt-0.5">0</p>
-                <span id="scGoalPcsBase" class="text-[10px] font-bold text-emerald-100">Base 2025: 0</span>
-              </div>
-              <div class="bg-emerald-50/70 p-3 border-r border-slate-200">
-                <span class="block text-[10px] font-extrabold uppercase text-slate-500">AVANCE PCS</span>
-                <p id="scGoalPcsPct" class="text-lg sm:text-xl font-black text-navy-900 mt-0.5">0%</p>
-                <span id="scGoalPcsReal" class="text-[10px] font-semibold text-slate-500">Real: 0</span>
-              </div>
-              <div class="bg-slate-50 p-3">
-                <span class="block text-[10px] font-extrabold uppercase text-slate-500">DIF VS META (PCS)</span>
-                <p id="scGoalPcsDiff" class="text-lg sm:text-xl font-black text-navy-900 mt-0.5">0</p>
-              </div>
-            </div>
-
-            <div id="scorecardTablesContainer" class="p-4 space-y-4"></div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- MÓDULO 3: SHARE X MARCA + PARTICIPACIÓN SELL IN           -->
-        <!-- ========================================================= -->
-        <section id="module-share" class="module-section hidden space-y-5">
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-wrap items-center gap-3">
-            <div class="flex-1 min-w-[200px]">
-              <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Cliente Reporte Share</label>
-              <select id="shareClientSelect" onchange="renderShareModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900"></select>
-            </div>
-            <div>
-              <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Año</label>
-              <select id="shareYearSelect" onchange="renderShareModule()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900">
-                <option value="2026" selected>2026</option>
-                <option value="2025">2025</option>
-                <option value="2024">2024</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Mes</label>
-              <select id="shareMonthSelect" onchange="renderShareModule()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900">
-                <option value="ALL">Acumulado Anual</option>
-                <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
-                <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
-                <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
-                <option value="10">Octubre</option><option value="11" selected>Noviembre</option><option value="12">Diciembre</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Filmina Ejecutiva Share x Marca -->
-          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="bg-[#0B1933] text-white px-6 py-4 border-b-4 border-teal-500 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span class="block text-[10px] font-extrabold tracking-widest uppercase text-emerald-400">COLCHONES AMÉRICA • INTELIGENCIA DE MERCADO</span>
-                <h3 id="shareSlideTitle" class="text-base sm:text-xl font-black mt-0.5">SHARE X MARCA • 314116 GRUPO NACIONAL COLCHONERO</h3>
-                <span id="shareSlidePeriod" class="text-xs font-extrabold text-sky-400">NOV 2026</span>
-              </div>
-              <div class="bg-slate-800/80 border border-slate-700 rounded-2xl px-4 py-2 text-right">
-                <span class="block text-[10px] font-bold uppercase text-slate-400">CORTE</span>
-                <span id="shareSlideCutoff" class="text-sm font-black text-white">30 NOV 2026</span>
-              </div>
-            </div>
-
-            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div class="lg:col-span-5 relative h-72">
-                <canvas id="chartShareBrandDonut"></canvas>
-                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span class="text-[10px] font-extrabold uppercase text-slate-400">TOTAL MERCADO</span>
-                  <span id="shareDonutTotalText" class="text-lg font-black text-navy-900">$0</span>
-                  <span class="text-[10px] font-bold text-slate-400">100%</span>
-                </div>
-              </div>
-
-              <div class="lg:col-span-7 rounded-2xl border border-slate-200 overflow-hidden">
-                <table class="w-full text-xs border-collapse">
-                  <thead>
-                    <tr class="bg-[#0B1933] text-white uppercase text-[10px]">
-                      <th class="py-3 px-4 text-left">Marca</th>
-                      <th class="py-3 px-4 text-right">Ventas ($)</th>
-                      <th class="py-3 px-4 text-right">Share (%)</th>
-                    </tr>
-                  </thead>
-                  <tbody id="shareBrandTableBody" class="divide-y divide-slate-100"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="mx-6 mb-5 px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between text-xs">
-              <span id="shareLeaderFootnote" class="font-extrabold text-navy-900">Participación de mercado por marca</span>
-              <span class="text-slate-400">Sell out en precios público sin IVA</span>
-            </div>
-          </div>
-
-          <!-- Nueva Gráfica Dinámica: Participación Sell In -->
-          <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-            <div class="bg-[#007D84] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-extrabold">Participación Sell In • Análisis Dinámico de Facturación</h3>
-                <p class="text-xs text-teal-100">Desglose por cliente, agente, segmento, categoría, tipo o zona</p>
-              </div>
-              <span id="sellInShareBadge" class="px-3 py-1 rounded-full bg-teal-950/60 text-white text-xs font-extrabold">Total Sell In: $0</span>
-            </div>
-
-            <div class="p-4 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Agrupar por</label>
-                <select id="siShareGroupBy" onchange="renderSellInShareChart()" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold">
-                  <option value="client" selected>Cliente / Cadena</option>
-                  <option value="agent">Agente / Vendedor</option>
-                  <option value="segment">Corporativas vs Horizontal</option>
-                  <option value="category">Categoría (Colchones/Blancos)</option>
-                  <option value="type">Tipo (Colchón, Box...)</option>
-                  <option value="model">Modelo</option>
-                  <option value="zone">Zona</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Año</label>
-                <select id="siShareYear" onchange="renderSellInShareChart()" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold">
-                  <option value="2026" selected>2026</option>
-                  <option value="2025">2025</option>
-                  <option value="2024">2024</option>
-                  <option value="ALL">Todos</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Mes</label>
-                <select id="siShareMonth" onchange="renderSellInShareChart()" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold">
-                  <option value="ALL" selected>Todos</option>
-                  <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
-                  <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
-                  <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
-                  <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Agente</label>
-                <select id="siShareAgent" onchange="renderSellInShareChart()" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold">
-                  <option value="ALL" selected>Todos los agentes</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Segmento</label>
-                <select id="siShareSegment" onchange="renderSellInShareChart()" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold">
-                  <option value="ALL" selected>Todos</option>
-                  <option value="CORPORATIVO">Corporativas</option>
-                  <option value="HORIZONTAL">Horizontal</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Métrica</label>
-                <select id="siShareMetric" onchange="renderSellInShareChart()" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold">
-                  <option value="net" selected>Facturación Neta ($)</option>
-                  <option value="gross">Facturación Bruta ($)</option>
-                  <option value="units">Volumen (Piezas)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div class="lg:col-span-5 relative h-72">
-                <canvas id="chartSellInShareDonut"></canvas>
-                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span class="text-[10px] font-extrabold uppercase text-slate-400">TOTAL SELL IN</span>
-                  <span id="siShareDonutCenter" class="text-base font-black text-teal-700">$0</span>
-                </div>
-              </div>
-              <div class="lg:col-span-7 max-h-80 overflow-y-auto rounded-2xl border border-slate-200">
-                <table class="w-full text-xs border-collapse">
-                  <thead class="sticky top-0 bg-[#0B1933] text-white uppercase text-[10px]">
-                    <tr>
-                      <th class="py-2.5 px-4 text-left">Concepto</th>
-                      <th class="py-2.5 px-3 text-right">Piezas</th>
-                      <th class="py-2.5 px-3 text-right">Importe ($)</th>
-                      <th class="py-2.5 px-4 text-right">Share (%)</th>
-                    </tr>
-                  </thead>
-                  <tbody id="siShareTableBody" class="divide-y divide-slate-100"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- MÓDULO 4: MATRIZ DINÁMICA BI                              -->
-        <!-- ========================================================= -->
-        <section id="module-matriz" class="module-section hidden space-y-4">
-          <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-extrabold text-navy-900">Tabla Dinámica Interactiva (Estilo Excel Pivot)</h3>
-                <p class="text-xs text-slate-500">Cruza cualquier dimensión en filas y columnas con desplazamiento mes con mes</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <button onclick="swapPivotAxes()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-extrabold">⇄ Intercambiar Ejes</button>
-                <button onclick="exportPivotCsv()" class="px-3.5 py-2 rounded-xl bg-[#0B1933] hover:bg-navy-800 text-white text-xs font-extrabold">Exportar Matriz (.xlsx)</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-teal-700 mb-1">Año en Matriz</label>
-                <select id="pivotYearFilter" onchange="renderPivotMatrix()" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900">
-                  <option value="2026" selected>Año 2026</option>
-                  <option value="2025">Año 2025</option>
-                  <option value="2024">Año 2024</option>
-                  <option value="2023">Año 2023</option>
-                  <option value="ALL">Todos los años</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-teal-700 mb-1">Mes en Matriz</label>
-                <select id="pivotMonthFilter" onchange="renderPivotMatrix()" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900">
-                  <option value="ALL" selected>Todos los meses (Ene - Dic)</option>
-                  <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
-                  <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
-                  <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
-                  <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-teal-700 mb-1">Tipo de Producto (Colchón, Box, etc.)</label>
-                <select id="pivotTypeFilter" onchange="renderPivotMatrix()" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900">
-                  <option value="ALL" selected>Todos los tipos</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Filas (Agrupar por)</label>
-                <select id="pivotRowDim" onchange="renderPivotMatrix()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900">
-                  <option value="model" selected>Modelo</option>
-                  <option value="agent">Agente / Vendedor</option>
-                  <option value="client">Cliente / Cadena</option>
-                  <option value="zone">Zona</option>
-                  <option value="store">Sucursal / Tienda</option>
-                  <option value="category">Categoría</option>
-                  <option value="type">Tipo de Producto</option>
-                  <option value="size">Tamaño / Medida</option>
-                  <option value="month">Mes</option>
-                  <option value="year">Año</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Columnas (Cruzar contra)</label>
-                <select id="pivotColDim" onchange="renderPivotMatrix()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900">
-                  <option value="month" selected>Mes</option>
-                  <option value="model">Modelo</option>
-                  <option value="agent">Agente / Vendedor</option>
-                  <option value="client">Cliente / Cadena</option>
-                  <option value="zone">Zona</option>
-                  <option value="store">Sucursal / Tienda</option>
-                  <option value="category">Categoría</option>
-                  <option value="type">Tipo de Producto</option>
-                  <option value="size">Tamaño / Medida</option>
-                  <option value="year">Año</option>
-                  <option value="NONE">Sin columnas (Solo Total)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Flujo Comercial</label>
-                <select id="pivotChannel" onchange="renderPivotMatrix()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900">
-                  <option value="SELL_OUT" selected>Sell Out (Desplazamiento POS)</option>
-                  <option value="SELL_IN">Sell In (Facturación)</option>
-                  <option value="BOTH">Sell In & Sell Out (Ambos)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Valor / Métrica</label>
-                <select id="pivotMetric" onchange="renderPivotMatrix()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900">
-                  <option value="units" selected>Volumen (Piezas)</option>
-                  <option value="amount">Importe Neto ($ MXN)</option>
-                  <option value="BOTH">Importe ($) & Piezas (Ambos)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-            <div class="px-5 py-2.5 border-b border-slate-100 flex items-center justify-between text-xs">
-              <span id="pivotDimensionsSummary" class="font-extrabold text-navy-900">0 fila(s) × 0 columna(s)</span>
-              <span class="text-slate-400">Desliza horizontalmente para ver todas las columnas →</span>
-            </div>
-            <div class="overflow-x-auto max-h-[620px]">
-              <table id="pivotResultTable" class="w-full border-collapse"></table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- MÓDULO 5: CLIENTES & TIENDAS                              -->
-        <!-- ========================================================= -->
-        <section id="module-clientes" class="module-section hidden space-y-4">
-          <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-              <div class="bg-[#007D84] text-white px-4 py-3 flex items-center justify-between">
-                <h3 class="text-xs font-extrabold uppercase">Clientes & Ejecutivo Asignado</h3>
-                <span id="clientsCountBadge" class="text-[11px] font-bold bg-teal-900/60 px-2.5 py-0.5 rounded-full">0 cliente(s)</span>
-              </div>
-              <div class="overflow-x-auto max-h-[540px]">
-                <table class="w-full text-xs border-collapse">
-                  <thead class="sticky top-0 bg-slate-100 text-slate-600 uppercase text-[10px]">
-                    <tr>
-                      <th class="py-2.5 px-3 text-left">Cliente</th>
-                      <th class="py-2.5 px-3 text-left">Agente</th>
-                      <th class="py-2.5 px-3 text-right">Sell In ($)</th>
-                      <th class="py-2.5 px-3 text-right">Sell Out ($)</th>
-                      <th class="py-2.5 px-3 text-right">ST %</th>
-                    </tr>
-                  </thead>
-                  <tbody id="clientsTableBody" class="divide-y divide-slate-100"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-              <div class="bg-[#0B1933] text-white px-4 py-3 flex items-center justify-between">
-                <h3 class="text-xs font-extrabold uppercase">Ranking de Sucursales / Tiendas (Sell Out)</h3>
-                <span id="storesCountBadge" class="text-[11px] font-bold bg-slate-800 px-2.5 py-0.5 rounded-full">0 tienda(s)</span>
-              </div>
-              <div class="overflow-x-auto max-h-[540px]">
-                <table class="w-full text-xs border-collapse">
-                  <thead class="sticky top-0 bg-slate-100 text-slate-600 uppercase text-[10px]">
-                    <tr>
-                      <th class="py-2.5 px-3 text-left"># Suc.</th>
-                      <th class="py-2.5 px-3 text-left">Nombre de Tienda</th>
-                      <th class="py-2.5 px-3 text-left">Zona</th>
-                      <th class="py-2.5 px-2 text-right">Pzas</th>
-                      <th class="py-2.5 px-3 text-right">Sell Out ($)</th>
-                    </tr>
-                  </thead>
-                  <tbody id="storesTableBody" class="divide-y divide-slate-100"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- MÓDULO 6: MODELOS & ZONAS                                 -->
-        <!-- ========================================================= -->
-        <section id="module-modelos" class="module-section hidden space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-            <div class="bg-[#0B1933] text-white px-5 py-3.5">
-              <h3 class="text-sm font-extrabold uppercase">Desempeño Integral por Modelo (Sell In vs Sell Out)</h3>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-xs border-collapse">
-                <thead>
-                  <tr class="bg-slate-100 text-slate-600 uppercase text-[10px]">
-                    <th class="py-2.5 px-4 text-left">Modelo</th>
-                    <th class="py-2.5 px-3 text-right">Sell In Pzas</th>
-                    <th class="py-2.5 px-3 text-right">Sell In ($)</th>
-                    <th class="py-2.5 px-3 text-right">Sell Out Pzas</th>
-                    <th class="py-2.5 px-4 text-right">Sell Out ($)</th>
-                  </tr>
-                </thead>
-                <tbody id="modelsPerfTableBody" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- MÓDULO 7: CONSULTA POR FECHA / PERIODO                    -->
-        <!-- ========================================================= -->
-        <section id="module-fechas" class="module-section hidden space-y-4">
-          <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="text-base font-extrabold text-navy-900">Búsqueda Puntual por Fecha, Periodo, Sucursal, Tipo o Modelo</h3>
-                <p class="text-xs text-slate-500">Consulta un día exacto o selecciona un rango (Desde – Hasta)</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <button onclick="clearDateQueryFilters()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Limpiar Fechas</button>
-                <button onclick="exportDateQueryCsv()" class="px-3.5 py-1.5 rounded-xl bg-[#0B1933] text-white text-xs font-extrabold">Exportar (.xlsx)</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Fecha Exacta / Desde</label>
-                <input type="date" id="dateFromInput" onchange="renderDateQueryModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Hasta (Opcional Periodo)</label>
-                <input type="date" id="dateToInput" onchange="renderDateQueryModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Flujo</label>
-                <select id="dateFlowSelect" onchange="renderDateQueryModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
-                  <option value="ALL" selected>Sell In & Sell Out</option>
-                  <option value="SELL_IN">Solo Sell In</option>
-                  <option value="SELL_OUT">Solo Sell Out</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Tipo de Producto</label>
-                <select id="dateTypeSelect" onchange="renderDateQueryModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
-                  <option value="ALL" selected>Todos los tipos</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Buscar (# Sucursal, Tienda, Modelo)</label>
-                <input type="text" id="dateSearchText" oninput="renderDateQueryModule()" placeholder="Ej. 48, Plaza Caracol, Derby..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold" />
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-            <div class="overflow-x-auto max-h-[540px]">
-              <table class="w-full text-xs border-collapse">
-                <thead class="sticky top-0 bg-slate-100 text-slate-600 uppercase text-[10px]">
-                  <tr>
-                    <th class="py-2.5 px-3 text-left">Fecha</th>
-                    <th class="py-2.5 px-3 text-left">Flujo</th>
-                    <th class="py-2.5 px-3 text-left">Cliente</th>
-                    <th class="py-2.5 px-3 text-left">Agente</th>
-                    <th class="py-2.5 px-3 text-left"># Suc.</th>
-                    <th class="py-2.5 px-3 text-left">Nombre de Tienda</th>
-                    <th class="py-2.5 px-3 text-left">Zona</th>
-                    <th class="py-2.5 px-3 text-left">Tipo</th>
-                    <th class="py-2.5 px-3 text-left">Modelo / Medida</th>
-                    <th class="py-2.5 px-3 text-right">Piezas</th>
-                    <th class="py-2.5 px-3 text-right">Importe ($)</th>
-                  </tr>
-                </thead>
-                <tbody id="dateQueryBody" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-            <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-              <span id="dateQueryCountLabel" class="font-bold">0 registros encontrados</span>
-              <span>Mostrando hasta 400 registros recientes</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- MÓDULO 8: CARGA DE EXCEL (.XLSX)                          -->
-        <!-- ========================================================= -->
-        <section id="module-excel" class="module-section hidden space-y-5">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
-              <h3 class="text-base font-extrabold text-navy-900">1. Cargar Libro Maestro ColchoBoard (.xlsx)</h3>
-              <p class="text-xs text-slate-500">Importa simultáneamente las pestañas <strong>BD SELL IN</strong>, <strong>BD SELL OUT</strong>, <strong>DIRECTORIO</strong>, <strong>AGENTES</strong> y <strong>SHARE</strong>.</p>
-              <label class="block border-2 border-dashed border-blue-300 hover:border-blue-500 rounded-2xl p-8 text-center cursor-pointer bg-blue-50/40 transition">
-                <input type="file" accept=".xlsx,.xls" onchange="handleMasterExcelUpload(event)" class="hidden" />
-                <span class="block text-sm font-extrabold text-blue-700">Seleccionar archivo ColchoBoard (.xlsx)</span>
-                <span class="block text-xs text-slate-500 mt-1">Se guardará automáticamente en la memoria offline del dispositivo</span>
-              </label>
-              <div id="excelUploadStatusBox" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 space-y-1"></div>
-            </div>
-
-            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
-              <h3 class="text-base font-extrabold text-navy-900">2. Catálogo Auxiliar y Mantenimiento</h3>
-              <p class="text-xs text-slate-500">Actualiza catálogos de sucursales/ejecutivos o depura la memoria local.</p>
-              <label class="block border-2 border-dashed border-slate-300 hover:border-teal-500 rounded-2xl p-6 text-center cursor-pointer bg-slate-50 transition">
-                <input type="file" accept=".xlsx,.xls" onchange="handleCatalogExcelUpload(event)" class="hidden" />
-                <span class="block text-xs font-extrabold text-navy-900">Cargar Catálogo Agentes / Tiendas (.xlsx)</span>
-              </label>
-              <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
-                <span class="text-xs text-slate-500">Reiniciar base local IndexedDB:</span>
-                <button onclick="purgeAllStoredData()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold">Limpiar Caché Local</button>
-              </div>
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
+            <h3 class="text-base font-extrabold text-navy-900">2. Catálogo Auxiliar y Mantenimiento</h3>
+            <p class="text-xs text-slate-500">Actualiza catálogos de sucursales/ejecutivos o depura la memoria local.</p>
+            <label class="block border-2 border-dashed border-slate-300 hover:border-slate-400 bg-slate-50 rounded-2xl p-6 text-center cursor-pointer transition">
+              <input type="file" accept=".xlsx,.xls" onchange="handleCatalogExcelUpload(event)" class="hidden" />
+              <p class="text-xs font-extrabold text-navy-900">Cargar Catálogo Agentes / Tiendas (.xlsx)</p>
+            </label>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs text-slate-500">Reiniciar base local IndexedDB:</span>
+              <button onclick="purgeAllStoredData()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold border border-rose-200">
+                Limpiar Caché Local
+              </button>
             </div>
           </div>
         </section>
@@ -1375,16 +1408,16 @@
     </div>
   </div>
 
-  <!-- Aviso Flotante Toast -->
+  <!-- Notificación Toast Flotante -->
   <div id="toastNotice" class="hidden fixed bottom-5 right-5 z-50 bg-[#0B1933] text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs font-extrabold"></div>
 
   <!-- ========================================================= -->
-  <!-- MOTOR JAVASCRIPT COMPLETO (v3.24.2)                       -->
+  <!-- MOTOR JAVASCRIPT COMPLETO (v3.25.0)                       -->
   <!-- ========================================================= -->
   <script>
-    const SESSION_KEY = 'colchoboard_session_v3242';
+    const SESSION_KEY = 'colchoboard_session_v3250';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
-    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3242';
+    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3250';
 
     const AUTHORIZED_USERS = [
       { user: 'VENTAS1.MOSS',  pass: 'America.24$',   role: 'Ejecutivo',     cred: '3001', name: 'MOSSES EZEQUIEL',  canUpload: true,  supervisorOnly: false },
@@ -1443,7 +1476,7 @@
     let customLogosMap = {};
 
     // =========================================================
-    // INDEXEDDB OFFLINE PERSISTENCE
+    // INDEXEDDB OFFLINE STORAGE
     // =========================================================
     function openColchoDB() {
       return new Promise((resolve, reject) => {
@@ -1753,17 +1786,17 @@
     }
 
     // =========================================================
-    // FILTROS GLOBALES Y RELLENO DE SELECTORES
+    // FILTROS GLOBALES Y RELLENO DE SELECTORES (CON NULL-CHECKS)
     // =========================================================
     function getGlobalFilters() {
       return {
-        year: document.getElementById('filterYear').value,
-        month: document.getElementById('filterMonth').value,
-        segment: document.getElementById('filterSegment').value,
-        client: document.getElementById('filterClientInput').value.trim(),
-        zone: document.getElementById('filterZone').value,
-        category: document.getElementById('filterCategory').value,
-        agent: document.getElementById('filterAgentInput').value.trim()
+        year: document.getElementById('filterYear')?.value || '2026',
+        month: document.getElementById('filterMonth')?.value || 'ALL',
+        segment: document.getElementById('filterSegment')?.value || 'ALL',
+        client: document.getElementById('filterClientInput')?.value.trim() || '',
+        zone: document.getElementById('filterZone')?.value || 'ALL',
+        category: document.getElementById('filterCategory')?.value || 'ALL',
+        agent: document.getElementById('filterAgentInput')?.value.trim() || ''
       };
     }
 
@@ -1805,7 +1838,8 @@
       const f = getGlobalFilters();
       const yText = f.year === 'ALL' ? 'Todos los años' : `Año ${f.year}`;
       const mText = f.month === 'ALL' ? 'Todo el año' : MONTH_NAMES[Number(f.month)];
-      document.getElementById('mainPeriodPill').textContent = `${mText} • ${yText}`;
+      const pill = document.getElementById('mainPeriodPill');
+      if (pill) pill.textContent = `${mText} • ${yText}`;
       renderActiveModule();
     }
 
@@ -1824,7 +1858,8 @@
     }
 
     function populateFilterOptions() {
-      document.getElementById('sidebarTotalRecords').textContent = fmtInt.format(salesRecords.length);
+      const totalBadge = document.getElementById('sidebarTotalRecords');
+      if (totalBadge) totalBadge.textContent = fmtInt.format(salesRecords.length);
 
       const clientsSet = new Set([OFFICIAL_GNC_CLIENT, ...Object.keys(clientAgentMap)]);
       const zonesSet = new Set();
@@ -1838,22 +1873,31 @@
         if (r.type) typesSet.add(normalizeText(r.type));
       });
 
-      document.getElementById('clientsDatalist').innerHTML = [...clientsSet].sort().map(c => `<option value="${c}"></option>`).join('');
-      document.getElementById('agentsDatalist').innerHTML = [...agentsSet].sort().map(a => `<option value="${a}"></option>`).join('');
+      const clientsDl = document.getElementById('clientsDatalist');
+      if (clientsDl) clientsDl.innerHTML = [...clientsSet].sort().map(c => `<option value="${c}"></option>`).join('');
+
+      const agentsDl = document.getElementById('agentsDatalist');
+      if (agentsDl) agentsDl.innerHTML = [...agentsSet].sort().map(a => `<option value="${a}"></option>`).join('');
 
       const zSel = document.getElementById('filterZone');
-      zSel.innerHTML = `<option value="ALL">Zona: Todas</option>` + [...zonesSet].sort().map(z => `<option value="${z}">${z}</option>`).join('');
+      if (zSel) zSel.innerHTML = `<option value="ALL">Zona: Todas</option>` + [...zonesSet].sort().map(z => `<option value="${z}">${z}</option>`).join('');
 
       const typeOpts = `<option value="ALL">Todos los tipos</option>` + [...typesSet].sort().map(t => `<option value="${t}">${t}</option>`).join('');
-      document.getElementById('pivotTypeFilter').innerHTML = typeOpts;
-      document.getElementById('dateTypeSelect').innerHTML = typeOpts;
+      const pivotTypeSel = document.getElementById('pivotTypeFilter');
+      if (pivotTypeSel) pivotTypeSel.innerHTML = typeOpts;
 
-      document.getElementById('siShareAgent').innerHTML = `<option value="ALL">Todos los agentes</option>` +
-        [...agentsSet].sort().map(a => `<option value="${normalizeText(a)}">${a}</option>`).join('');
+      const dateTypeSel = document.getElementById('dateTypeSelect');
+      if (dateTypeSel) dateTypeSel.innerHTML = typeOpts;
+
+      const siAgentSel = document.getElementById('siShareAgent');
+      if (siAgentSel) {
+        siAgentSel.innerHTML = `<option value="ALL">Todos los agentes</option>` +
+          [...agentsSet].sort().map(a => `<option value="${normalizeText(a)}">${a}</option>`).join('');
+      }
 
       const shareClients = new Set([OFFICIAL_GNC_CLIENT, ...shareReportsData.map(s => canonicalClientName(s.client))]);
       const scSel = document.getElementById('shareClientSelect');
-      scSel.innerHTML = [...shareClients].sort().map(c => `<option value="${c}">${c}</option>`).join('');
+      if (scSel) scSel.innerHTML = [...shareClients].sort().map(c => `<option value="${c}">${c}</option>`).join('');
     }
 
     function renderActiveModule() {
@@ -1868,7 +1912,7 @@
     }
 
     // =========================================================
-    // IMPORTADOR EXCEL MAESTRO (.XLSX)
+    // IMPORTADOR EXCEL MAESTRO (.XLSX) - ROBUSTO Y TOLERANTE
     // =========================================================
     function findColumnValue(row, candidates) {
       const keys = Object.keys(row);
@@ -1885,180 +1929,249 @@
       return '';
     }
 
+    function detectColIndex(headers, candidates, fallbackIdx = -1) {
+      for (const cand of candidates) {
+        const nc = normalizeText(cand);
+        const exact = headers.findIndex(h => h === nc);
+        if (exact >= 0) return exact;
+      }
+      for (const cand of candidates) {
+        const nc = normalizeText(cand);
+        const partial = headers.findIndex(h => h.includes(nc));
+        if (partial >= 0) return partial;
+      }
+      return fallbackIdx;
+    }
+
     async function handleMasterExcelUpload(event) {
       const file = event.target.files?.[0];
-      if (!file || !window.XLSX) return;
-
-      showToast('Procesando archivo Excel maestro...');
-      const buffer = await file.arrayBuffer();
-      const wb = XLSX.read(buffer, { type: 'array', cellDates: true });
-
-      const newSales = [];
-      const newDirs = { ...storeDirectoryMap };
-      const newAgents = { ...clientAgentMap };
-      const newShares = [];
-
-      // 1. Directorio de Tiendas
-      const dirSheetName = wb.SheetNames.find(n => normalizeText(n).includes('DIRECTORIO'));
-      if (dirSheetName) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[dirSheetName], { header: 'A', defval: '' });
-        rows.slice(1).forEach(r => {
-          const code = String(r.C || r.B || '').trim();
-          const name = String(r.D || r.C || '').trim();
-          const zone = String(r.E || r.F || '').trim();
-          if (code && name && !normalizeText(code).includes('SUCURSAL')) {
-            newDirs[code] = { name, zone };
-          }
-        });
+      if (!file) return;
+      if (!window.XLSX) {
+        showToast('Error: librería XLSX no cargada. Verifica tu conexión a internet.');
+        return;
       }
 
-      // 2. Catálogo Agentes
-      const agSheetName = wb.SheetNames.find(n => normalizeText(n).includes('AGENTE'));
-      if (agSheetName) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[agSheetName], { defval: '' });
-        rows.forEach(r => {
-          const cl = canonicalClientName(findColumnValue(r, ['CLIENTE', 'CADENA', 'RAZON SOCIAL']));
-          const ag = String(findColumnValue(r, ['AGENTE', 'EJECUTIVO', 'VENDEDOR'])).trim();
-          if (cl !== 'SIN CLIENTE' && ag && !/^\d+$/.test(ag)) {
-            newAgents[cl] = ag;
+      try {
+        showToast('Leyendo libro Excel maestro...');
+        const buffer = await file.arrayBuffer();
+        const wb = XLSX.read(buffer, { type: 'array', cellDates: true });
+
+        const newSales = [];
+        const newDirs = { ...storeDirectoryMap };
+        const newAgents = { ...clientAgentMap };
+        const newShares = [];
+
+        // 1. Directorio de Tiendas
+        const dirSheetName = wb.SheetNames.find(n => normalizeText(n).includes('DIRECTORIO') || normalizeText(n).includes('TIENDA'));
+        if (dirSheetName) {
+          const aoaDir = XLSX.utils.sheet_to_json(wb.Sheets[dirSheetName], { header: 1, defval: '' });
+          const dHeaders = (aoaDir[0] || []).map(h => normalizeText(h));
+          const idxCode = detectColIndex(dHeaders, ['# SUCURSAL', 'SUCURSAL', 'NO SUC', 'CLAVE', 'ID'], 2);
+          const idxName = detectColIndex(dHeaders, ['NOMBRE SUCURSAL', 'NOMBRE DE LA SUCURSAL', 'NOMBRE TIENDA', 'TIENDA', 'SUCURSAL NOMBRE'], 3);
+          const idxZone = detectColIndex(dHeaders, ['ZONA', 'PLAZA', 'REGION'], 4);
+          const idxSup = detectColIndex(dHeaders, ['SUPERVISOR', 'SUPERVISOR POS', 'ENCARGADO'], -1);
+
+          for (let i = 1; i < aoaDir.length; i++) {
+            const r = aoaDir[i];
+            if (!r || !r.length) continue;
+            const code = String(r[idxCode] || r[2] || r[1] || '').trim();
+            const name = String(r[idxName] || r[3] || r[2] || '').trim();
+            const zone = String(r[idxZone] || r[4] || '').trim().toUpperCase();
+            let sup = idxSup >= 0 ? String(r[idxSup] || '').trim().toUpperCase() : '';
+            if (!sup) {
+              const rowJoined = normalizeText(r.join(' '));
+              if (rowJoined.includes('ISRAEL')) sup = 'ISRAEL SOLANO';
+              else if (rowJoined.includes('JONATHAN') || rowJoined.includes('JONA')) sup = 'JONATHAN MORALES';
+            }
+            if (code && name && !normalizeText(code).includes('SUCURSAL') && !normalizeText(code).includes('ETIQUETA')) {
+              newDirs[code] = { name, zone: zone || 'GUADALAJARA', supervisor: sup };
+            }
           }
-        });
-      }
+        }
 
-      // 3. BD SELL IN (Columna B = Agente, Columna C = Cliente, Columna N = Piezas, Columna S = Importe Neto)
-      const siSheetName = wb.SheetNames.find(n => normalizeText(n).includes('SELL IN'));
-      if (siSheetName) {
-        const aoa = XLSX.utils.sheet_to_json(wb.Sheets[siSheetName], { header: 1, defval: '' });
-        const headers = (aoa[0] || []).map(h => normalizeText(h));
-        const idxFecha = headers.findIndex(h => h.includes('FECHA'));
-        const idxMod = headers.findIndex(h => h.includes('MODELO') || h.includes('DESCRIP'));
-        const idxMed = headers.findIndex(h => h.includes('MEDIDA') || h.includes('TAMANO'));
-        const idxTipo = headers.findIndex(h => h.includes('TIPO') || h.includes('LINEA'));
-        const idxZona = headers.findIndex(h => h.includes('ZONA') || h.includes('PLAZA'));
-        const idxBruto = headers.findIndex(h => h.includes('BRUTO'));
-
-        for (let i = 1; i < aoa.length; i++) {
-          const row = aoa[i];
-          if (!row || !row.length) continue;
-          const dt = parseExcelDate(row[idxFecha >= 0 ? idxFecha : 0]);
-          if (!dt) continue;
-
-          const rawAg = String(row[1] || '').trim();
-          const rawCl = canonicalClientName(row[2]);
-          const units = parseNumericValue(row[13]); // Columna N
-          const netAmt = parseNumericValue(row[18]); // Columna S
-          const grossAmt = idxBruto >= 0 ? parseNumericValue(row[idxBruto]) : netAmt;
-
-          const agClean = rawAg && !/^\d+$/.test(rawAg) ? rawAg : (newAgents[rawCl] || '');
-          if (rawCl !== 'SIN CLIENTE' && agClean) newAgents[rawCl] = agClean;
-
-          newSales.push({
-            channel: 'SELL_IN',
-            date: dt.iso,
-            year: dt.y,
-            month: dt.m,
-            day: dt.d,
-            client: rawCl,
-            agent: agClean,
-            zone: String(idxZona >= 0 ? row[idxZona] : '').trim() || 'GENERAL',
-            type: String(idxTipo >= 0 ? row[idxTipo] : 'COLCHON').trim().toUpperCase(),
-            model: String(idxMod >= 0 ? row[idxMod] : 'MODELO').trim().toUpperCase(),
-            size: String(idxMed >= 0 ? row[idxMed] : 'STD').trim().toUpperCase(),
-            units,
-            amount: netAmt,
-            grossAmount: grossAmt
+        // 2. Catálogo Agentes Corporativos
+        const agSheetName = wb.SheetNames.find(n => normalizeText(n).includes('AGENTE'));
+        if (agSheetName) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[agSheetName], { defval: '' });
+          rows.forEach(r => {
+            const cl = canonicalClientName(findColumnValue(r, ['CLIENTE', 'CADENA', 'RAZON SOCIAL']));
+            const ag = String(findColumnValue(r, ['AGENTE', 'EJECUTIVO', 'VENDEDOR'])).trim();
+            if (cl !== 'SIN CLIENTE' && ag && !/^\d+$/.test(ag)) {
+              newAgents[cl] = ag;
+            }
           });
         }
-      }
 
-      // 4. BD SELL OUT
-      const soSheetName = wb.SheetNames.find(n => normalizeText(n).includes('SELL OUT'));
-      if (soSheetName) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[soSheetName], { defval: '' });
-        rows.forEach(r => {
-          const dt = parseExcelDate(findColumnValue(r, ['FECHA', 'DATE', 'DIA']));
-          if (!dt) return;
-          const rawClient = findColumnValue(r, ['CADENA', 'CLIENTE']) || OFFICIAL_GNC_CLIENT;
-          const cl = canonicalClientName(rawClient);
-          const scode = String(findColumnValue(r, ['# SUCURSAL', 'SUCURSAL', 'NO SUC', 'TIENDA ID'])).trim();
-          const dirInfo = newDirs[scode] || {};
-          const sname = String(findColumnValue(r, ['NOMBRE SUCURSAL', 'NOMBRE TIENDA', 'TIENDA']) || dirInfo.name || '').trim();
-          const zone = String(findColumnValue(r, ['ZONA', 'PLAZA', 'REGION']) || dirInfo.zone || 'GUADALAJARA').trim().toUpperCase();
-          const model = String(findColumnValue(r, ['MODELO', 'PRODUCTO', 'ARTICULO']) || 'MODELO').trim().toUpperCase();
-          const size = String(findColumnValue(r, ['MEDIDA', 'TAMANO']) || 'STD').trim().toUpperCase();
-          const type = String(findColumnValue(r, ['TIPO', 'CATEGORIA']) || 'COLCHON').trim().toUpperCase();
-          const posSeller = String(findColumnValue(r, ['VENDEDOR', 'ASESOR', 'EJECUTIVO POS'])).trim();
-          const units = parseNumericValue(findColumnValue(r, ['CANTIDAD', 'PIEZAS', 'PZAS', 'UNIDADES']));
-          const amount = parseNumericValue(findColumnValue(r, ['IMPORTE', 'VENTA', 'TOTAL', 'MONTO']));
-
-          newSales.push({
-            channel: 'SELL_OUT',
-            date: dt.iso,
-            year: dt.y,
-            month: dt.m,
-            day: dt.d,
-            client: cl,
-            agent: newAgents[cl] || '',
-            posSeller,
-            storeCode: scode,
-            storeName: sname,
-            zone,
-            type,
-            model,
-            size,
-            units,
-            amount
-          });
-        });
-      }
-
-      // 5. Pestaña SHARE
-      const shSheetName = wb.SheetNames.find(n => normalizeText(n).includes('SHARE'));
-      if (shSheetName) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[shSheetName], { defval: '' });
-        const grouped = {};
-        rows.forEach(r => {
-          const cl = canonicalClientName(findColumnValue(r, ['CLIENTE', 'CADENA']) || OFFICIAL_GNC_CLIENT);
-          const yr = Number(findColumnValue(r, ['ANO', 'AÑO', 'YEAR']) || 2026);
-          const rawMo = findColumnValue(r, ['MES', 'MONTH']);
-          let mo = Number(rawMo);
-          if (!mo) {
-            const idx = MONTH_NAMES.findIndex(m => normalizeText(m) === normalizeText(rawMo)) ||
-                        MONTH_SHORT.findIndex(m => m === normalizeText(rawMo));
-            mo = idx > 0 ? idx : 11;
+        // 3. BD SELL IN
+        const siSheetName = wb.SheetNames.find(n => normalizeText(n).includes('SELL IN') || normalizeText(n).includes('SELLIN'));
+        if (siSheetName) {
+          const aoa = XLSX.utils.sheet_to_json(wb.Sheets[siSheetName], { header: 1, defval: '' });
+          let headerRowIdx = 0;
+          for (let h = 0; h < Math.min(5, aoa.length); h++) {
+            const joined = normalizeText((aoa[h] || []).join(' '));
+            if (joined.includes('FECHA') || joined.includes('CLIENTE') || joined.includes('MODELO')) {
+              headerRowIdx = h;
+              break;
+            }
           }
-          const brand = normalizeText(findColumnValue(r, ['MARCA', 'BRAND', 'PROVEEDOR']));
-          const val = parseNumericValue(findColumnValue(r, ['VENTA', 'IMPORTE', 'MONTO', 'SELL OUT']));
-          if (!brand || brand.includes('TOTAL')) return;
-          const k = `${cl}|${yr}|${mo}`;
-          grouped[k] = grouped[k] || { client: cl, year: yr, month: mo, brands: {} };
-          grouped[k].brands[brand] = (grouped[k].brands[brand] || 0) + val;
-        });
-        Object.values(grouped).forEach(b => newShares.push(b));
+          const headers = (aoa[headerRowIdx] || []).map(h => normalizeText(h));
+          const idxFecha = detectColIndex(headers, ['FECHA', 'DATE', 'DIA'], 0);
+          const idxAg = detectColIndex(headers, ['AGENTE', 'EJECUTIVO', 'VENDEDOR'], 1);
+          const idxCl = detectColIndex(headers, ['CLIENTE', 'RAZON SOCIAL', 'CADENA'], 2);
+          const idxMod = detectColIndex(headers, ['MODELO', 'DESCRIPCION', 'PRODUCTO', 'ARTICULO'], -1);
+          const idxMed = detectColIndex(headers, ['MEDIDA', 'TAMANO', 'TAMAÑO'], -1);
+          const idxTipo = detectColIndex(headers, ['TIPO', 'LINEA', 'CATEGORIA'], -1);
+          const idxZona = detectColIndex(headers, ['ZONA', 'PLAZA', 'REGION'], -1);
+          const idxUnits = detectColIndex(headers, ['PIEZAS', 'PZAS', 'CANTIDAD', 'UNIDADES', 'VOLUMEN'], 13);
+          const idxNet = detectColIndex(headers, ['IMPORTE NETO', 'NETO', 'IMPORTE', 'VENTA', 'TOTAL', 'MONTO'], 18);
+          const idxBruto = detectColIndex(headers, ['IMPORTE BRUTO', 'BRUTO'], -1);
+
+          for (let i = headerRowIdx + 1; i < aoa.length; i++) {
+            const row = aoa[i];
+            if (!row || !row.length) continue;
+            const dt = parseExcelDate(row[idxFecha]);
+            if (!dt) continue;
+
+            const rawAg = String(row[idxAg] ?? '').trim();
+            const rawCl = canonicalClientName(row[idxCl]);
+            const units = parseNumericValue(row[idxUnits]);
+            const netAmt = parseNumericValue(row[idxNet]);
+            const grossAmt = idxBruto >= 0 ? parseNumericValue(row[idxBruto]) : netAmt;
+
+            const agClean = rawAg && !/^\d+$/.test(rawAg) ? rawAg : (newAgents[rawCl] || '');
+            if (rawCl !== 'SIN CLIENTE' && agClean) newAgents[rawCl] = agClean;
+
+            newSales.push({
+              channel: 'SELL_IN',
+              date: dt.iso,
+              year: dt.y,
+              month: dt.m,
+              day: dt.d,
+              client: rawCl,
+              agent: agClean,
+              zone: String(idxZona >= 0 ? row[idxZona] : '').trim().toUpperCase() || 'GENERAL',
+              type: String(idxTipo >= 0 ? row[idxTipo] : 'COLCHON').trim().toUpperCase() || 'COLCHON',
+              model: String(idxMod >= 0 ? row[idxMod] : 'MODELO').trim().toUpperCase() || 'MODELO',
+              size: String(idxMed >= 0 ? row[idxMed] : 'STD').trim().toUpperCase() || 'STD',
+              units,
+              amount: netAmt,
+              grossAmount: grossAmt
+            });
+          }
+        }
+
+        // 4. BD SELL OUT
+        const soSheetName = wb.SheetNames.find(n => normalizeText(n).includes('SELL OUT') || normalizeText(n).includes('SELLOUT'));
+        if (soSheetName) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[soSheetName], { defval: '' });
+          rows.forEach(r => {
+            const dt = parseExcelDate(findColumnValue(r, ['FECHA', 'DATE', 'DIA']));
+            if (!dt) return;
+            const rawClient = findColumnValue(r, ['CADENA', 'CLIENTE']) || OFFICIAL_GNC_CLIENT;
+            const cl = canonicalClientName(rawClient);
+            const scode = String(findColumnValue(r, ['# SUCURSAL', 'SUCURSAL', 'NO SUC', 'TIENDA ID', 'SUC'])).trim();
+            const dirInfo = newDirs[scode] || {};
+            const sname = String(findColumnValue(r, ['NOMBRE SUCURSAL', 'NOMBRE TIENDA', 'TIENDA', 'SUCURSAL NOMBRE']) || dirInfo.name || '').trim();
+            const zone = String(findColumnValue(r, ['ZONA', 'PLAZA', 'REGION']) || dirInfo.zone || 'GUADALAJARA').trim().toUpperCase();
+            const model = String(findColumnValue(r, ['MODELO', 'PRODUCTO', 'ARTICULO']) || 'MODELO').trim().toUpperCase();
+            const size = String(findColumnValue(r, ['MEDIDA', 'TAMANO', 'TAMAÑO']) || 'STD').trim().toUpperCase();
+            const type = String(findColumnValue(r, ['TIPO', 'CATEGORIA']) || 'COLCHON').trim().toUpperCase();
+
+            const sellerNum = String(findColumnValue(r, ['# VENDEDOR', 'NO VENDEDOR', 'NUM VENDEDOR', 'CLAVE VENDEDOR', 'ID VENDEDOR'])).trim();
+            const sellerName = String(findColumnValue(r, ['NOMBRE VENDEDOR', 'VENDEDOR', 'ASESOR', 'EJECUTIVO POS', 'AGENTE POS'])).trim();
+            const posSeller = sellerNum && sellerName && !sellerName.startsWith(sellerNum)
+              ? `${sellerNum} - ${sellerName}`
+              : (sellerName || sellerNum || '');
+
+            const supRaw = String(findColumnValue(r, ['SUPERVISOR']) || dirInfo.supervisor || '').trim().toUpperCase();
+            const units = parseNumericValue(findColumnValue(r, ['CANTIDAD', 'PIEZAS', 'PZAS', 'UNIDADES']));
+            const amount = parseNumericValue(findColumnValue(r, ['IMPORTE', 'VENTA', 'TOTAL', 'MONTO']));
+
+            newSales.push({
+              channel: 'SELL_OUT',
+              date: dt.iso,
+              year: dt.y,
+              month: dt.m,
+              day: dt.d,
+              client: cl,
+              agent: newAgents[cl] || '',
+              posSeller,
+              posSellerCode: sellerNum,
+              posSellerName: sellerName,
+              supervisor: supRaw,
+              storeCode: scode,
+              storeName: sname,
+              zone,
+              type,
+              model,
+              size,
+              units,
+              amount
+            });
+          });
+        }
+
+        // 5. Pestaña SHARE
+        const shSheetName = wb.SheetNames.find(n => normalizeText(n).includes('SHARE'));
+        if (shSheetName) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[shSheetName], { defval: '' });
+          const grouped = {};
+          rows.forEach(r => {
+            const cl = canonicalClientName(findColumnValue(r, ['CLIENTE', 'CADENA']) || OFFICIAL_GNC_CLIENT);
+            const yr = Number(findColumnValue(r, ['ANO', 'AÑO', 'YEAR']) || 2026);
+            const rawMo = findColumnValue(r, ['MES', 'MONTH']);
+            let mo = Number(rawMo);
+            if (!mo) {
+              const idx = MONTH_NAMES.findIndex(m => normalizeText(m) === normalizeText(rawMo));
+              const idxS = MONTH_SHORT.findIndex(m => m === normalizeText(rawMo));
+              mo = idx > 0 ? idx : (idxS > 0 ? idxS : 11);
+            }
+            const brand = normalizeText(findColumnValue(r, ['MARCA', 'BRAND', 'PROVEEDOR']));
+            const val = parseNumericValue(findColumnValue(r, ['VENTA', 'IMPORTE', 'MONTO', 'SELL OUT']));
+            if (!brand || brand.includes('TOTAL')) return;
+            const k = `${cl}|${yr}|${mo}`;
+            grouped[k] = grouped[k] || { client: cl, year: yr, month: mo, brands: {} };
+            grouped[k].brands[brand] = (grouped[k].brands[brand] || 0) + val;
+          });
+          Object.values(grouped).forEach(b => newShares.push(b));
+        }
+
+        if (newSales.length === 0 && newShares.length === 0) {
+          showToast('No se detectaron filas válidas. Verifica las pestañas BD SELL IN / BD SELL OUT.');
+          return;
+        }
+
+        if (newSales.length > 0) salesRecords = newSales;
+        storeDirectoryMap = newDirs;
+        clientAgentMap = newAgents;
+        if (newShares.length > 0) shareReportsData = newShares;
+
+        await Promise.all([
+          saveToIDB('salesRecords', salesRecords),
+          saveToIDB('storeDirectoryMap', storeDirectoryMap),
+          saveToIDB('clientAgentMap', clientAgentMap),
+          saveToIDB('shareReportsData', shareReportsData)
+        ]);
+
+        populateFilterOptions();
+        const statusBox = document.getElementById('excelUploadStatusBox');
+        if (statusBox) {
+          statusBox.classList.remove('hidden');
+          statusBox.innerHTML = `
+            <div>✓ Archivo cargado exitosamente: <strong>${file.name}</strong></div>
+            <div>• Pestañas detectadas: <strong>${wb.SheetNames.join(', ')}</strong></div>
+            <div>• Registros cargados: <strong>${fmtInt.format(salesRecords.length)}</strong> (${fmtInt.format(salesRecords.filter(x => x.channel === 'SELL_IN').length)} Sell In / ${fmtInt.format(salesRecords.filter(x => x.channel === 'SELL_OUT').length)} Sell Out)</div>
+            <div>• Bloques Share x Marca: <strong>${shareReportsData.length}</strong></div>
+          `;
+        }
+        showToast(`Excel cargado: ${fmtInt.format(salesRecords.length)} registros activos`);
+        renderActiveModule();
+      } catch (err) {
+        console.error('Error importando Excel:', err);
+        showToast(`Error al leer Excel: ${err.message || 'Formato no compatible'}`);
+      } finally {
+        event.target.value = '';
       }
-
-      if (newSales.length > 0) salesRecords = newSales;
-      storeDirectoryMap = newDirs;
-      clientAgentMap = newAgents;
-      if (newShares.length > 0) shareReportsData = newShares;
-
-      await Promise.all([
-        saveToIDB('salesRecords', salesRecords),
-        saveToIDB('storeDirectoryMap', storeDirectoryMap),
-        saveToIDB('clientAgentMap', clientAgentMap),
-        saveToIDB('shareReportsData', shareReportsData)
-      ]);
-
-      populateFilterOptions();
-      const statusBox = document.getElementById('excelUploadStatusBox');
-      statusBox.classList.remove('hidden');
-      statusBox.innerHTML = `
-        <div>✓ Archivo procesado: <strong>${file.name}</strong></div>
-        <div>• Registros cargados: <strong>${fmtInt.format(salesRecords.length)}</strong> (${fmtInt.format(salesRecords.filter(x => x.channel === 'SELL_IN').length)} Sell In / ${fmtInt.format(salesRecords.filter(x => x.channel === 'SELL_OUT').length)} Sell Out)</div>
-        <div>• Bloques Share x Marca: <strong>${shareReportsData.length}</strong></div>
-      `;
-      showToast('Base maestra actualizada en toda la aplicación');
-      renderActiveModule();
     }
 
     async function handleCatalogExcelUpload(event) {
@@ -2214,7 +2327,6 @@
       renderPiecesDonut('chartDashSellOutDonut', 'dashSellOutDonutCenter', 'dashSellOutDonutLegend', soCurr, ['#38BDF8', '#0284C7', '#60A5FA', '#818CF8', '#2563EB', '#A78BFA', '#34D399'], true);
       renderZonePiecesDonut(soCurr);
 
-      // Acumulados Anuales YoY
       const yInPrev = getFilteredRecords({ channel: 'SELL_IN', year: String(prevYear), month: 'ALL' });
       const yInCurr = getFilteredRecords({ channel: 'SELL_IN', year: String(refYear), month: 'ALL' });
       const yOutPrev = getFilteredRecords({ channel: 'SELL_OUT', year: String(prevYear), month: 'ALL' });
@@ -2306,7 +2418,8 @@
       const sorted = Object.entries(map).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 7);
       const totalPcs = rows.reduce((a, b) => a + b.units, 0);
 
-      document.getElementById(centerId).textContent = `${fmtInt.format(totalPcs)} pcs`;
+      const centerEl = document.getElementById(centerId);
+      if (centerEl) centerEl.textContent = `${fmtInt.format(totalPcs)} pcs`;
 
       buildChart(canvasId, {
         type: 'doughnut',
@@ -2333,18 +2446,21 @@
         }
       });
 
-      document.getElementById(legendId).innerHTML = sorted.map((item, idx) => {
-        const pct = totalPcs > 0 ? Math.round((item[1] / totalPcs) * 100) : 0;
-        return `
-          <div class="flex items-center justify-between">
-            <span class="flex items-center gap-1.5 font-bold ${isDark ? 'text-slate-200' : 'text-slate-700'} truncate">
-              <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${palette[idx % palette.length]}"></span>
-              <span class="truncate">${item[0]}</span>
-            </span>
-            <span class="font-extrabold ${isDark ? 'text-sky-300' : 'text-navy-900'}">${pct}%</span>
-          </div>
-        `;
-      }).join('');
+      const legEl = document.getElementById(legendId);
+      if (legEl) {
+        legEl.innerHTML = sorted.map((item, idx) => {
+          const pct = totalPcs > 0 ? Math.round((item[1] / totalPcs) * 100) : 0;
+          return `
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-1.5 font-bold ${isDark ? 'text-slate-200' : 'text-slate-700'} truncate">
+                <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${palette[idx % palette.length]}"></span>
+                <span class="truncate">${item[0]}</span>
+              </span>
+              <span class="font-extrabold ${isDark ? 'text-sky-300' : 'text-navy-900'}">${pct}%</span>
+            </div>
+          `;
+        }).join('');
+      }
     }
 
     function renderZonePiecesDonut(soRows) {
@@ -3317,11 +3433,129 @@
       } else if (activeSupervisorTab === 'tiendas') {
         const search = normalizeText(document.getElementById('supStoreSearch').value);
         const metric = document.getElementById('supStoreMetric').value;
+        const yoyMetric = document.getElementById('supStoreYoYMetric').value;
+        const supFilter = document.getElementById('supStoreSupervisorFilter').value;
+
+        const yoyStoreMap = {};
+        const addStoreRec = (r, isCurr) => {
+          const code = String(r.storeCode || '').trim();
+          const dirInfo = storeDirectoryMap[code] || {};
+          const name = r.storeName || dirInfo.name || (code ? `SUCURSAL ${code}` : 'TIENDA GNC');
+          const sup = normalizeText(r.supervisor || dirInfo.supervisor || 'ISRAEL SOLANO');
+          if (supFilter !== 'ALL' && !sup.includes(supFilter)) return;
+          const label = `${code} ${name}`.trim();
+          if (search && !normalizeText(label).includes(search)) return;
+
+          const key = code || name;
+          yoyStoreMap[key] = yoyStoreMap[key] || {
+            code: code || '—',
+            name,
+            zone: r.zone || dirInfo.zone || '—',
+            supervisor: sup.includes('JONATHAN') ? 'Jonathan Morales' : 'Israel Solano',
+            pVal: 0,
+            cVal: 0
+          };
+          const v = yoyMetric === 'units' ? r.units : r.amount;
+          if (isCurr) yoyStoreMap[key].cVal += v;
+          else yoyStoreMap[key].pVal += v;
+        };
+
+        prevOut.forEach(r => addStoreRec(r, false));
+        currOut.forEach(r => addStoreRec(r, true));
+
+        const yoyList = Object.values(yoyStoreMap).map(item => {
+          const pct = item.pVal > 0
+            ? Math.round(((item.cVal - item.pVal) / item.pVal) * 100)
+            : (item.cVal > 0 ? 100 : 0);
+          return { ...item, pct };
+        }).sort((a, b) => b.pct - a.pct || b.cVal - a.cVal);
+
+        const storesGrowing = yoyList.filter(x => x.cVal > 0 && x.pct > 0);
+        const israelGrow = storesGrowing.filter(x => x.supervisor === 'Israel Solano').length;
+        const jonaGrow = storesGrowing.filter(x => x.supervisor === 'Jonathan Morales').length;
+        const totalActiveStores = yoyList.length;
+        const growSharePct = totalActiveStores > 0 ? Math.round((storesGrowing.length / totalActiveStores) * 100) : 0;
+
+        document.getElementById('supStoreGrowthSummaryBar').innerHTML = `
+          <div class="p-3">
+            <span class="block text-[10px] font-bold uppercase text-slate-400">Israel Solano (C/Crec.)</span>
+            <span class="text-base font-black text-navy-900">${israelGrow} tiendas</span>
+          </div>
+          <div class="p-3">
+            <span class="block text-[10px] font-bold uppercase text-slate-400">Jonathan Morales (C/Crec.)</span>
+            <span class="text-base font-black text-navy-900">${jonaGrow} tiendas</span>
+          </div>
+          <div class="p-3">
+            <span class="block text-[10px] font-bold uppercase text-slate-400">Tiendas C/Crecimiento</span>
+            <span class="text-base font-black text-emerald-700">${storesGrowing.length}</span>
+          </div>
+          <div class="p-3">
+            <span class="block text-[10px] font-bold uppercase text-slate-400">Total Tiendas</span>
+            <span class="text-base font-black text-navy-900">${totalActiveStores}</span>
+          </div>
+          <div class="p-3 bg-amber-50">
+            <span class="block text-[10px] font-extrabold uppercase text-amber-800">TTL Tiendas Crecimiento</span>
+            <span class="text-base font-black text-amber-900">${growSharePct}%</span>
+          </div>
+        `;
+
+        const periodHdr = f.month === 'ALL' ? 'ACUMULADO' : MONTH_SHORT[Number(f.month)];
+        document.getElementById('supStoreYoYHead').innerHTML = `
+          <tr>
+            <th class="py-2.5 px-3 text-left"># Suc</th>
+            <th class="py-2.5 px-3 text-left">Sucursal / Tienda</th>
+            <th class="py-2.5 px-3 text-left">Zona</th>
+            <th class="py-2.5 px-3 text-right">${prevYear} ${periodHdr}</th>
+            <th class="py-2.5 px-3 text-right">${refYear} ${periodHdr}</th>
+            <th class="py-2.5 px-3 text-center">Estado</th>
+            <th class="py-2.5 px-3 text-right">Crecimiento</th>
+            <th class="py-2.5 px-4 text-left">Supervisor</th>
+          </tr>
+        `;
+
+        let sumP = 0, sumC = 0;
+        const yoyRowsHtml = yoyList.map((s, i) => {
+          sumP += s.pVal; sumC += s.cVal;
+          const fmtCell = (v) => v ? (yoyMetric === 'units' ? fmtInt.format(v) : fmtMXN.format(v)) : '—';
+          const lightDot = s.pct > 0
+            ? '<span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>'
+            : (s.pct === 0 ? '<span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400"></span>' : '<span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-500"></span>');
+          const pctCls = s.pct > 0 ? 'text-emerald-700 bg-emerald-50/70' : (s.pct === 0 ? 'text-amber-700 bg-amber-50/70' : 'text-rose-700 bg-rose-50/70');
+          return `
+            <tr class="${i % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'} hover:bg-blue-50/30">
+              <td class="py-2 px-3 font-extrabold text-teal-700 border-r border-slate-200/75">${s.code}</td>
+              <td class="py-2 px-3 font-extrabold text-navy-900 border-r border-slate-200/75">${s.name}</td>
+              <td class="py-2 px-3 text-slate-500 border-r border-slate-200/75">${s.zone}</td>
+              <td class="py-2 px-3 text-right text-slate-600 border-r border-slate-200/75">${fmtCell(s.pVal)}</td>
+              <td class="py-2 px-3 text-right font-extrabold text-navy-900 border-r border-slate-200/75">${fmtCell(s.cVal)}</td>
+              <td class="py-2 px-3 text-center border-r border-slate-200/75">${lightDot}</td>
+              <td class="py-2 px-3 text-right font-black border-r border-slate-200/75 ${pctCls}">${s.pct >= 0 ? '▲' : '▼'} ${s.pct}%</td>
+              <td class="py-2 px-4 font-semibold text-slate-700">${s.supervisor}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const totPct = sumP > 0 ? Math.round(((sumC - sumP) / sumP) * 100) : 0;
+        document.getElementById('supStoreYoYBody').innerHTML = yoyRowsHtml + `
+          <tr class="bg-[#0B1933] text-white font-extrabold">
+            <td colspan="3" class="py-2.5 px-3">TOTAL GENERAL</td>
+            <td class="py-2.5 px-3 text-right">${yoyMetric === 'units' ? fmtInt.format(sumP) : fmtMXN.format(sumP)}</td>
+            <td class="py-2.5 px-3 text-right">${yoyMetric === 'units' ? fmtInt.format(sumC) : fmtMXN.format(sumC)}</td>
+            <td class="py-2.5 px-3 text-center">●</td>
+            <td class="py-2.5 px-3 text-right text-emerald-400">${totPct}%</td>
+            <td class="py-2.5 px-4"></td>
+          </tr>
+        `;
+
         const models = [...new Set(currOut.map(r => r.model))].sort();
         const stMap = {};
 
         currOut.forEach(r => {
-          const label = `${r.storeCode || ''} ${r.storeName || 'TIENDA'}`.trim();
+          const code = String(r.storeCode || '').trim();
+          const dirInfo = storeDirectoryMap[code] || {};
+          const sup = normalizeText(r.supervisor || dirInfo.supervisor || 'ISRAEL SOLANO');
+          if (supFilter !== 'ALL' && !sup.includes(supFilter)) return;
+          const label = `${code} ${r.storeName || dirInfo.name || 'TIENDA'}`.trim();
           if (search && !normalizeText(label).includes(search)) return;
           stMap[label] = stMap[label] || { zone: r.zone, models: {}, total: 0 };
           const val = metric === 'units' ? r.units : r.amount;
@@ -3352,72 +3586,143 @@
             </tr>
           `).join('');
       } else if (activeSupervisorTab === 'vendedores') {
+        const qSeller = normalizeText(document.getElementById('supSellerSearch').value);
         const metric = document.getElementById('supSellerMetric').value;
         const models = [...new Set(currOut.map(r => r.model))].sort();
         const selMap = {};
 
         currOut.forEach(r => {
-          const seller = r.posSeller || r.agent || `ASESOR SUC. ${r.storeCode || 'GNC'}`;
-          selMap[seller] = selMap[seller] || { models: {}, total: 0 };
-          const val = metric === 'units' ? r.units : r.amount;
-          selMap[seller].models[r.model] = (selMap[seller].models[r.model] || 0) + val;
-          selMap[seller].total += val;
+          const sellerLabel = r.posSeller || (r.posSellerCode ? `${r.posSellerCode} - VENDEDOR POS` : `SUC. ${r.storeCode || 'GNC'} (SIN VENDEDOR ASIGNADO)`);
+          if (qSeller && !normalizeText(sellerLabel).includes(qSeller)) return;
+          selMap[sellerLabel] = selMap[sellerLabel] || {
+            storeZone: `${r.storeCode ? '#' + r.storeCode + ' ' : ''}${r.storeName || r.zone || ''}`.trim(),
+            units: 0,
+            amount: 0,
+            models: {}
+          };
+          selMap[sellerLabel].units += r.units;
+          selMap[sellerLabel].amount += r.amount;
+          selMap[sellerLabel].models[r.model] = (selMap[sellerLabel].models[r.model] || 0) + (metric === 'units' ? r.units : r.amount);
         });
+
+        const rankedSellers = Object.entries(selMap).sort((a, b) => b[1].units - a[1].units || b[1].amount - a[1].amount);
+        const totUnitsSellers = rankedSellers.reduce((a, b) => a + b[1].units, 0);
+
+        document.getElementById('supSellerRankingBody').innerHTML = rankedSellers.map(([sel, obj], i) => {
+          const share = totUnitsSellers > 0 ? ((obj.units / totUnitsSellers) * 100).toFixed(1) : '0.0';
+          return `
+            <tr class="${i % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'} hover:bg-blue-50/30">
+              <td class="py-2 px-3 font-extrabold text-slate-400 border-r border-slate-200/75">${i + 1}</td>
+              <td class="py-2 px-3 font-extrabold text-navy-900 border-r border-slate-200/75">${sel}</td>
+              <td class="py-2 px-3 text-slate-500 border-r border-slate-200/75">${obj.storeZone || 'GNC'}</td>
+              <td class="py-2 px-3 text-right font-extrabold text-teal-700 border-r border-slate-200/75">${fmtInt.format(obj.units)}</td>
+              <td class="py-2 px-3 text-right font-extrabold text-navy-900 border-r border-slate-200/75">${fmtMXN.format(obj.amount)}</td>
+              <td class="py-2 px-4 text-right font-bold text-slate-600">${share}%</td>
+            </tr>
+          `;
+        }).join('');
 
         document.getElementById('supSellerMatrixHead').innerHTML = `
           <tr>
-            <th class="py-2.5 px-3 text-left sticky left-0 bg-[#0B1933]">Vendedor POS</th>
+            <th class="py-2.5 px-3 text-left sticky left-0 bg-[#0B1933]">Vendedor POS (GNC)</th>
             ${models.map(m => `<th class="py-2.5 px-2 text-right whitespace-nowrap">${m}</th>`).join('')}
             <th class="py-2.5 px-3 text-right bg-teal-700">TOTAL</th>
           </tr>
         `;
 
-        document.getElementById('supSellerMatrixBody').innerHTML = Object.entries(selMap)
-          .sort((a, b) => b[1].total - a[1].total)
-          .map(([sel, obj], i) => `
-            <tr class="${i % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'}">
-              <td class="py-2 px-3 font-extrabold text-navy-900 sticky left-0 bg-inherit border-r border-slate-200 whitespace-nowrap">${sel}</td>
-              ${models.map(m => {
-                const v = obj.models[m] || 0;
-                return `<td class="py-2 px-2 text-right border-r border-slate-200/70 ${v ? 'font-bold text-navy-900' : 'text-slate-300'}">${v ? (metric === 'units' ? fmtInt.format(v) : fmtMXN.format(v)) : '—'}</td>`;
-              }).join('')}
-              <td class="py-2 px-3 text-right font-black bg-teal-50 text-teal-900">${metric === 'units' ? fmtInt.format(obj.total) : fmtMXN.format(obj.total)}</td>
-            </tr>
-          `).join('');
+        document.getElementById('supSellerMatrixBody').innerHTML = rankedSellers
+          .map(([sel, obj], i) => {
+            const rowTot = metric === 'units' ? obj.units : obj.amount;
+            return `
+              <tr class="${i % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'}">
+                <td class="py-2 px-3 font-extrabold text-navy-900 sticky left-0 bg-inherit border-r border-slate-200 whitespace-nowrap">${sel}</td>
+                ${models.map(m => {
+                  const v = obj.models[m] || 0;
+                  return `<td class="py-2 px-2 text-right border-r border-slate-200/70 ${v ? 'font-bold text-navy-900' : 'text-slate-300'}">${v ? (metric === 'units' ? fmtInt.format(v) : fmtMXN.format(v)) : '—'}</td>`;
+                }).join('')}
+                <td class="py-2 px-3 text-right font-black bg-teal-50 text-teal-900">${metric === 'units' ? fmtInt.format(rowTot) : fmtMXN.format(rowTot)}</td>
+              </tr>
+            `;
+          }).join('');
       } else if (activeSupervisorTab === 'zonas') {
         const zMap = {};
         prevOut.forEach(r => { zMap[r.zone] = zMap[r.zone] || { pU: 0, cU: 0, pA: 0, cA: 0 }; zMap[r.zone].pU += r.units; zMap[r.zone].pA += r.amount; });
         currOut.forEach(r => { zMap[r.zone] = zMap[r.zone] || { pU: 0, cU: 0, pA: 0, cA: 0 }; zMap[r.zone].cU += r.units; zMap[r.zone].cA += r.amount; });
 
         const zEntries = Object.entries(zMap).sort((a, b) => b[1].cA - a[1].cA);
+        const totZonePcs = zEntries.reduce((a, b) => a + b[1].cU, 0);
+        const totZoneMxn = zEntries.reduce((a, b) => a + b[1].cA, 0);
+
+        document.getElementById('supZonePcsBadge').textContent = `${fmtInt.format(totZonePcs)} pcs`;
+        document.getElementById('supZonePcsCenter').textContent = fmtInt.format(totZonePcs);
+        document.getElementById('supZoneMxnBadge').textContent = fmtMXN.format(totZoneMxn);
+        document.getElementById('supZoneMxnCenter').textContent = fmtMXN.format(totZoneMxn);
 
         buildChart('chartSupZonePcs', {
-          type: 'pie',
-          data: { labels: zEntries.map(z => z[0]), datasets: [{ data: zEntries.map(z => z[1].cU), backgroundColor: CHART_PALETTE }] },
-          options: { responsive: true, maintainAspectRatio: false }
-        });
-
-        buildChart('chartSupZoneMxn', {
-          type: 'pie',
-          data: { labels: zEntries.map(z => z[0]), datasets: [{ data: zEntries.map(z => z[1].cA), backgroundColor: CHART_PALETTE }] },
+          type: 'doughnut',
+          data: { labels: zEntries.map(z => z[0]), datasets: [{ data: zEntries.map(z => z[1].cU), backgroundColor: CHART_PALETTE, borderWidth: 2, borderColor: '#FFFFFF' }] },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: '#E2E8F0' } } }
+            cutout: '62%',
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${fmtInt.format(ctx.raw)} pcs (${totZonePcs > 0 ? Math.round((ctx.raw / totZonePcs) * 100) : 0}%)` } }
+            }
           }
         });
+
+        document.getElementById('supZonePcsLegend').innerHTML = zEntries.map(([z, v], i) => {
+          const pct = totZonePcs > 0 ? Math.round((v.cU / totZonePcs) * 100) : 0;
+          return `
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-1.5 font-bold text-slate-700 truncate">
+                <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${CHART_PALETTE[i % CHART_PALETTE.length]}"></span>
+                <span class="truncate">${z}</span>
+              </span>
+              <span class="font-extrabold text-navy-900">${pct}%</span>
+            </div>
+          `;
+        }).join('');
+
+        buildChart('chartSupZoneMxn', {
+          type: 'doughnut',
+          data: { labels: zEntries.map(z => z[0]), datasets: [{ data: zEntries.map(z => z[1].cA), backgroundColor: CHART_PALETTE, borderWidth: 2, borderColor: '#0B1933' }] },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '62%',
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${fmtMXN.format(ctx.raw)} (${totZoneMxn > 0 ? Math.round((ctx.raw / totZoneMxn) * 100) : 0}%)` } }
+            }
+          }
+        });
+
+        document.getElementById('supZoneMxnLegend').innerHTML = zEntries.map(([z, v], i) => {
+          const pct = totZoneMxn > 0 ? Math.round((v.cA / totZoneMxn) * 100) : 0;
+          return `
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-1.5 font-bold text-slate-200 truncate">
+                <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${CHART_PALETTE[i % CHART_PALETTE.length]}"></span>
+                <span class="truncate">${z}</span>
+              </span>
+              <span class="font-extrabold text-sky-300">${pct}%</span>
+            </div>
+          `;
+        }).join('');
 
         document.getElementById('supZonesTableBody').innerHTML = zEntries.map(([z, v], i) => {
           const gU = v.pU > 0 ? Math.round(((v.cU - v.pU) / v.pU) * 100) : 100;
           const gA = v.pA > 0 ? Math.round(((v.cA - v.pA) / v.pA) * 100) : 100;
           return `
             <tr class="${i % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'}">
-              <td class="py-2.5 px-4 font-extrabold text-navy-900">${z}</td>
-              <td class="py-2.5 px-3 text-right text-slate-500">${fmtInt.format(v.pU)}</td>
-              <td class="py-2.5 px-3 text-right font-extrabold text-navy-900">${fmtInt.format(v.cU)}</td>
-              <td class="py-2.5 px-3 text-right font-bold ${gU < 0 ? 'text-rose-600' : 'text-emerald-600'}">${gU}%</td>
-              <td class="py-2.5 px-3 text-right text-slate-500">${fmtMXN.format(v.pA)}</td>
-              <td class="py-2.5 px-3 text-right font-extrabold text-navy-900">${fmtMXN.format(v.cA)}</td>
+              <td class="py-2.5 px-4 font-extrabold text-navy-900 border-r border-slate-200/75">${z}</td>
+              <td class="py-2.5 px-3 text-right text-slate-500 border-r border-slate-200/75">${fmtInt.format(v.pU)}</td>
+              <td class="py-2.5 px-3 text-right font-extrabold text-navy-900 border-r border-slate-200/75">${fmtInt.format(v.cU)}</td>
+              <td class="py-2.5 px-3 text-right font-bold border-r border-slate-200/75 ${gU < 0 ? 'text-rose-600' : 'text-emerald-600'}">${gU}%</td>
+              <td class="py-2.5 px-3 text-right text-slate-500 border-r border-slate-200/75">${fmtMXN.format(v.pA)}</td>
+              <td class="py-2.5 px-3 text-right font-extrabold text-navy-900 border-r border-slate-200/75">${fmtMXN.format(v.cA)}</td>
               <td class="py-2.5 px-4 text-right font-bold ${gA < 0 ? 'text-rose-600' : 'text-emerald-600'}">${gA}%</td>
             </tr>
           `;
