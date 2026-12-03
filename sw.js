@@ -1,4 +1,4 @@
-const CACHE_NAME = 'colchoboard-v66';
+const CACHE_NAME = 'colchoboard-v68';
 const ASSETS = [
   './',
   './index.html',
@@ -26,10 +26,8 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
-        }
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
         return res;
       })
       .catch(() => caches.match(event.request))
