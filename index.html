@@ -8,16 +8,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.25.2 | Colchones América</title>
+  <title>ColchoBoard v3.25.3 | Colchones América</title>
 
-  <link rel="manifest" href="./manifest.json?v=3252" />
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3252" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3252" />
+  <link rel="manifest" href="./manifest.json?v=3253" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3253" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3253" />
 
   <script>
-    // Manejadores tempranos del icono de app para evitar ReferenceError antes de cargar el cuerpo
     window.APP_ICON_FALLBACKS = [
-      './ColchoBoard_icon_app_8.png?v=3252',
+      './ColchoBoard_icon_app_8.png?v=3253',
       './ColchoBoard_icon_app_7.png',
       './ColchoBoard_icon_app_6.png',
       './ColchoBoard_icon_app_5.png',
@@ -25,73 +24,52 @@
     ];
     window.handleAppIconFallback = function(img) {
       if (!img) return;
-      const idx = parseInt(img.dataset.fallbackIdx || '0', 10) + 1;
-      if (idx < window.APP_ICON_FALLBACKS.length) {
-        img.dataset.fallbackIdx = String(idx);
-        img.src = window.APP_ICON_FALLBACKS[idx];
+      const step = parseInt(img.dataset.fallbackStep || '0', 10);
+      if (step < window.APP_ICON_FALLBACKS.length) {
+        img.dataset.fallbackStep = String(step + 1);
+        img.src = window.APP_ICON_FALLBACKS[step];
       } else {
         img.onerror = null;
       }
     };
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            navy: { 950: '#070C14', 900: '#0B1933', 800: '#13264A' },
-            teal: { 600: '#007D84', 700: '#00646A' }
+            navy: { 900: '#0B1933', 950: '#070C14' }
           }
         }
       }
     };
   </script>
-
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #F4F7FB; color: #0B1933; }
-    .app-icon-frame {
-      overflow: hidden;
-      background-color: #0B1117;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .app-icon-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.13);
-      display: block;
-    }
-    .capture-active .no-capture { display: none !important; }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #F4F7FB; color: #0B1933; }
+    .app-icon-frame { overflow: hidden; display: flex; align-items: center; justify-content: center; background: #0B1117; }
+    .app-icon-frame img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); }
+    body.capture-active .no-capture { display: none !important; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-teal-600 selection:text-white">
+<body class="antialiased selection:bg-teal-600 selection:text-white">
 
   <!-- ========================================================= -->
   <!-- PANTALLA DE LOGIN CORPORATIVO                             -->
   <!-- ========================================================= -->
-  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#070C14] via-[#0B1933] to-[#0E223D]">
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-700/40">
+  <div id="loginScreen" class="min-h-screen bg-[#070C14] flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-800">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div class="app-icon-frame w-20 h-20 mx-auto rounded-2xl shadow-lg border border-slate-700/70 mb-3.5">
-          <img id="loginAppIconImg" src="./ColchoBoard_icon_app_8.png?v=3252" alt="ColchoBoard" onerror="handleAppIconFallback(this)" />
+          <img id="loginAppIconImg" src="./ColchoBoard_icon_app_8.png?v=3253" alt="ColchoBoard" onerror="handleAppIconFallback(this)" />
         </div>
         <h1 class="text-2xl font-extrabold text-white tracking-tight">
-          ColchoBoard <span class="text-emerald-400 text-base font-bold">v3.25.2</span>
+          ColchoBoard <span class="text-emerald-400 text-base font-bold">v3.25.3</span>
         </h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
@@ -167,12 +145,12 @@
       <div class="space-y-4">
         <div class="flex items-center gap-3 px-1 pt-1">
           <div class="app-icon-frame w-11 h-11 rounded-xl border border-slate-700/80 shrink-0">
-            <img id="sidebarAppIconImg" src="./ColchoBoard_icon_app_8.png?v=3252" alt="ColchoBoard" onerror="handleAppIconFallback(this)" />
+            <img id="sidebarAppIconImg" src="./ColchoBoard_icon_app_8.png?v=3253" alt="ColchoBoard" onerror="handleAppIconFallback(this)" />
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-base font-extrabold tracking-tight text-white">ColchoBoard</span>
-              <span class="text-[11px] font-extrabold text-emerald-400">v3.25.2</span>
+              <span class="text-[11px] font-extrabold text-emerald-400">v3.25.3</span>
             </div>
             <p class="text-[10px] font-bold tracking-widest text-sky-400 uppercase">COLCHONES AMÉRICA</p>
           </div>
@@ -294,7 +272,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
-        <span class="text-sm font-extrabold">ColchoBoard <span class="text-emerald-400 text-xs">v3.25.2</span></span>
+        <span class="text-sm font-extrabold">ColchoBoard <span class="text-emerald-400 text-xs">v3.25.3</span></span>
         <button onclick="triggerPwaInstall()" class="px-2.5 py-1 rounded-lg bg-teal-600 text-[11px] font-extrabold">+ App</button>
       </div>
 
@@ -1024,8 +1002,11 @@
           <!-- Subvista 2: Share x Marca GNC -->
           <div id="suptab-share" class="sup-subview hidden">
             <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-              <div class="bg-[#0B1933] text-white px-4 py-3 flex items-center justify-between">
-                <h4 class="text-xs font-extrabold uppercase">Share × Marca en Super Colchones (314116 GNC)</h4>
+              <div class="bg-[#0B1933] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-xs font-extrabold uppercase">Share × Marca en Super Colchones (314116 GNC)</h4>
+                  <p id="supSharePeriodSub" class="text-[11px] text-sky-300 mt-0.5">—</p>
+                </div>
                 <span id="supShareTotalLabel" class="text-xs font-extrabold text-emerald-400">$0</span>
               </div>
               <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -1239,30 +1220,92 @@
   <div id="toastNotice" class="hidden fixed bottom-5 right-5 z-50 bg-[#0B1117] text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold max-w-sm"></div>
 
   <!-- ========================================================= -->
-  <!-- MOTOR JAVASCRIPT COMPLETO (v3.25.2)                       -->
+  <!-- MOTOR JAVASCRIPT COMPLETO (v3.25.3)                       -->
   <!-- ========================================================= -->
   <script>
-    const SESSION_KEY = 'colchoboard_session_v3252';
+    const SESSION_KEY = 'colchoboard_session_v3253';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
-    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3252';
+    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3253';
+    const DEFAULT_BRAND_LOGOS = {};
 
     const AUTHORIZED_USERS = [
-      { user: 'ADMIN1.MOSS', aliases: ['ADMIN.MOSS', 'ADMIN1'], pass: 'America.2026$', role: 'Administrador', cred: '9999', name: 'ADMINISTRADOR' },
-      { user: 'GER1.JUAN', aliases: ['GER.JUAN'], pass: 'America.2026$', role: 'Gerente', cred: '1001', name: 'JUAN CARLOS GOMEZ' },
-      { user: 'DIR1.DIR', aliases: ['DIR.DIR'], pass: 'America.2026$', role: 'Dirección', cred: '9001', name: 'DIRECCION COMERCIAL' },
+      { user: 'VENTAS1.MOSS', aliases: ['VENTAS.MOSS'], pass: 'America.24$', role: 'Direccion/Ejecutivo', cred: '3001', name: 'MOSSES AVILA' },
+      { user: 'ADMIN1.MOSS', aliases: ['ADMIN.MOSS', 'ADMIN1'], pass: 'America.24$', role: 'Administrador', cred: '9999', name: 'ADMINISTRADOR' },
+      { user: 'GERENTE1.DANY', aliases: ['GER1.DANY', 'GER.DANY'], pass: 'America.2026$', role: 'Direccion/Ejecutivo', cred: '3001', name: 'DANIEL OCHOA' },
+      { user: 'DIREC1.TEMOC', aliases: ['DIR1.TEMOC', 'DIR.TEMOC'], pass: 'America.2026$', role: 'Direccion/Ejecutivo', cred: '3001', name: 'CUAUTEMOC GARCÍA' },
       { user: 'SUPER1.ISRAEL', aliases: ['SUPER.ISRAEL'], pass: 'America.2026$', role: 'Supervisor', cred: '2001', name: 'ISRAEL SOLANO' },
       { user: 'SUPER2.JONA', aliases: ['SUPER.JONA'], pass: 'America.2026$', role: 'Supervisor', cred: '2001', name: 'JONATHAN MORALES' }
     ];
 
-    const DEFAULT_BRAND_LOGOS = {
-      'SPRING AIR': 'https://placehold.co/96x56/0F172A/38BDF8?text=SPRING+AIR',
-      'COLCHONES AMÉRICA': 'https://placehold.co/96x56/0B1117/FACC15?text=AMERICA',
-      'COLCHONES AMERICA': 'https://placehold.co/96x56/0B1117/FACC15?text=AMERICA',
-      'SEALY': 'https://placehold.co/96x56/1E3A8A/FFFFFF?text=SEALY',
-      'RESTONIC': 'https://placehold.co/96x56/065F46/34D399?text=RESTONIC',
-      'THERAPEDIC': 'https://placehold.co/96x56/312E81/A5B4FC?text=THERAPEDIC',
-      'BLANCOS MILENIUM': 'https://placehold.co/96x56/1E293B/38BDF8?text=MILENIUM',
-      'ATLAS DEL DESCANSO': 'https://placehold.co/96x56/7F1D1D/FCA5A5?text=ATLAS'
+    const GNC_STORE_CATALOG = {
+      '1': { name: 'PATRIA', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '3': { name: 'COPÉRNICO', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '7': { name: 'CD. GUZMAN', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '8': { name: 'JUÁREZ', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '9': { name: 'PLAZA DEL SOL', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '11': { name: 'TLAQUEPAQUE', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '14': { name: 'REVOLUCIÓN', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '15': { name: 'GOBERNADOR CURIEL', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '16': { name: 'CIRCUNVALACIÓN', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '18': { name: 'JARDINES DE GUADALUPE', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '19': { name: 'SAN ISIDRO', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '26': { name: 'OBREGÓN', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '29': { name: 'ZAPATA 2', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '31': { name: 'ALMADA', zone: 'CULIACAN', sup: 'ISRAEL SOLANO' },
+      '40': { name: 'AV. MÉXICO', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '41': { name: 'ANDARES', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '45': { name: 'CENTRO SUR', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '48': { name: 'PLAZA CARACOL', zone: 'PUERTO VALLARTA', sup: 'ISRAEL SOLANO' },
+      '64': { name: 'COMERCIAL MEXICANA', zone: 'MANZANILLO', sup: 'JONATHAN MORALES' },
+      '68': { name: 'CONSTITUCIÓN', zone: 'COLIMA', sup: 'JONATHAN MORALES' },
+      '69': { name: 'ADOLF HORN', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '72': { name: 'LAGO REAL', zone: 'PUERTO VALLARTA', sup: 'ISRAEL SOLANO' },
+      '82': { name: 'RAFAEL BUELNA', zone: 'MAZATLAN', sup: 'ISRAEL SOLANO' },
+      '84': { name: 'VALLE DE LAS GARZAS', zone: 'MANZANILLO', sup: 'JONATHAN MORALES' },
+      '85': { name: 'RIOJA', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '89': { name: 'MARINA', zone: 'PUERTO VALLARTA', sup: 'ISRAEL SOLANO' },
+      '90': { name: 'U DE O', zone: 'CULIACAN', sup: 'ISRAEL SOLANO' },
+      '91': { name: 'CIMA', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '92': { name: 'PINO SUAREZ', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '93': { name: 'CHAPULTEPEC', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '95': { name: 'PLAZA ALICA', zone: 'TEPIC', sup: 'JONATHAN MORALES' },
+      '99': { name: 'RÍO NILO', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '100': { name: 'PLAZA UBIKA', zone: 'TEPIC', sup: 'JONATHAN MORALES' },
+      '114': { name: 'PLAZA LUCCA', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '124': { name: 'EXPO TERRAZA OBLATOS', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '128': { name: 'AVIACIÓN', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '137': { name: 'PLAZA ALCALDE', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '145': { name: 'PLAZA JACARANDAS', zone: 'TEPIC', sup: 'JONATHAN MORALES' },
+      '148': { name: 'PLAZA PALMAS', zone: 'PUERTO VALLARTA', sup: 'ISRAEL SOLANO' },
+      '149': { name: 'MARIA AHUMADA', zone: 'COLIMA', sup: 'JONATHAN MORALES' },
+      '150': { name: 'CAMPIÑA', zone: 'CULIACAN', sup: 'ISRAEL SOLANO' },
+      '152': { name: 'EXPO MARIANO OTERO', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '164': { name: 'GALERÍAS', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '168': { name: 'PLAZA FÓRUM', zone: 'CULIACAN', sup: 'ISRAEL SOLANO' },
+      '191': { name: 'EXPO WALMART CIMA', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '193': { name: 'CENTRO MANZANILLO', zone: 'MANZANILLO', sup: 'JONATHAN MORALES' },
+      '195': { name: 'EXPO PALOMAR', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '214': { name: 'TRÁNSITO', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '225': { name: 'AMÉRICAS', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '227': { name: 'AJIJIC', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '235': { name: 'PLAZA CIBELES', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '248': { name: 'CIRCUNVALACION INDEPENDENCIA', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '249': { name: 'ALLENDE', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '251': { name: 'MERCADO DEL MAR', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '253': { name: 'COUNTRY CLUB MOCHIS', zone: 'MOCHIS', sup: 'ISRAEL SOLANO' },
+      '257': { name: 'BUCERIAS', zone: 'PUERTO VALLARTA', sup: 'ISRAEL SOLANO' },
+      '279': { name: 'SAN JUAN BOSCO', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '285': { name: 'PLAZA SENDERA COLIMA', zone: 'COLIMA', sup: 'JONATHAN MORALES' },
+      '308': { name: 'CD. GUZMAN CENTRO', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '309': { name: 'GALERIAS SANTA ANITA', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '311': { name: 'BOMBEROS TEPIC', zone: 'TEPIC', sup: 'JONATHAN MORALES' },
+      '312': { name: 'PLAZA LA PERLA', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '313': { name: 'RUBEN DARIO', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '314': { name: 'GALERIAS MAZATLAN', zone: 'MAZATLAN', sup: 'ISRAEL SOLANO' },
+      '315': { name: 'MONTEMORELOS', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '316': { name: 'EXPO EL SALTO', zone: 'GUADALAJARA', sup: 'JONATHAN MORALES' },
+      '317': { name: 'PLAZA ANDANZA', zone: 'GUADALAJARA', sup: 'ISRAEL SOLANO' },
+      '318': { name: 'MACRO PLAZA VALLARTA', zone: 'PUERTO VALLARTA', sup: 'ISRAEL SOLANO' }
     };
 
     const HIGH_CONTRAST_PALETTE = [
@@ -1481,10 +1524,9 @@
       const p = document.getElementById('loginPass').value.replace(/\s+/g, '');
       const err = document.getElementById('loginError');
 
-      const validPasswords = ['America.2026$', 'America.2026', 'AMERICA.2026$', 'AMERICA.2026'];
       const found = AUTHORIZED_USERS.find(acc =>
         (acc.user === u || (acc.aliases && acc.aliases.includes(u))) &&
-        (acc.pass === p || validPasswords.includes(p))
+        acc.pass.toUpperCase() === p.toUpperCase()
       );
       if (!found) {
         err.textContent = 'Usuario o contraseña corporativa incorrectos.';
@@ -1590,12 +1632,50 @@
     // =========================================================
     // IMPORTACIÓN DE LIBRO MAESTRO EXCEL (.XLSX)
     // =========================================================
+    function findHeaderRowIndex(rows, requiredKeywords) {
+      for (let i = 0; i < Math.min(rows.length, 15); i++) {
+        const line = rows[i].map(normStr);
+        if (requiredKeywords.some(kw => line.some(cell => cell === kw || cell.includes(kw)))) {
+          return i;
+        }
+      }
+      return 0;
+    }
+
     function findColIndex(headers, candidates, fallbackIdx) {
       for (const cand of candidates) {
-        const idx = headers.findIndex(h => h === cand || h.includes(cand));
-        if (idx !== -1) return idx;
+        const exact = headers.findIndex(h => h === cand);
+        if (exact !== -1) return exact;
+      }
+      for (const cand of candidates) {
+        const partial = headers.findIndex(h => h.includes(cand));
+        if (partial !== -1) return partial;
       }
       return fallbackIdx;
+    }
+
+    function extractCleanStoreInfo(rawCode, rawName) {
+      let code = String(rawCode ?? '').replace(/[^0-9]/g, '').trim();
+      let name = normStr(rawName).replace(/^#\s*\d+\s*/, '').trim();
+      if (!code && name) {
+        const m = name.match(/^(\d+)\s+(.+)$/);
+        if (m) {
+          code = m[1];
+          name = m[2].trim();
+        }
+      }
+      if (code && name.startsWith(code + ' ')) {
+        name = name.slice(code.length).trim();
+      }
+      const catalog = (code && storeDirectoryMap[code]) || (code && GNC_STORE_CATALOG[code]) || {};
+      const finalName = catalog.name || name || (code ? `SUCURSAL ${code}` : 'SIN SUCURSAL');
+      return {
+        num: code,
+        name: finalName,
+        label: code ? `#${code} ${finalName}` : finalName,
+        zone: catalog.zone || '',
+        sup: catalog.sup || catalog.supervisor || ''
+      };
     }
 
     async function handleMasterExcelUpload(event) {
@@ -1616,20 +1696,24 @@
         const dirSheetName = sheetNames.find(n => normStr(n).includes('DIRECTORIO') || normStr(n).includes('TIENDA'));
         if (dirSheetName) {
           const rows = XLSX.utils.sheet_to_json(wb.Sheets[dirSheetName], { header: 1, defval: '' });
-          if (rows.length > 1) {
-            const h = rows[0].map(normStr);
-            const cNum = findColIndex(h, ['SUCURSAL', 'NO', 'NUM', 'CLAVE', 'ID'], 2);
-            const cName = findColIndex(h, ['NOMBRE', 'TIENDA', 'SUCURSAL NOMBRE'], 3);
+          const hIdx = findHeaderRowIndex(rows, ['SUCURSAL', 'NOMBRE', 'ZONA']);
+          if (rows.length > hIdx + 1) {
+            const h = rows[hIdx].map(normStr);
+            const cNum = findColIndex(h, ['NO SUC', 'NUM SUC', 'SUCURSAL', 'CLAVE', 'ID'], 2);
+            const cName = findColIndex(h, ['SUCURSAL NOMBRE', 'NOMBRE TIENDA', 'NOMBRE'], 3);
             const cZone = findColIndex(h, ['ZONA', 'PLAZA', 'REGION'], 4);
             const cSup = findColIndex(h, ['SUPERVISOR', 'ENCARGADO'], 5);
-            for (let i = 1; i < rows.length; i++) {
+            for (let i = hIdx + 1; i < rows.length; i++) {
               const r = rows[i];
-              const code = String(r[cNum] ?? '').trim();
+              const code = String(r[cNum] ?? '').replace(/[^0-9]/g, '').trim();
               if (!code) continue;
+              const baseCat = GNC_STORE_CATALOG[code] || {};
+              const rawSup = normStr(r[cSup]);
+              const cleanSup = (rawSup.includes('ISRAEL') || rawSup.includes('JONATHAN')) ? rawSup : (baseCat.sup || rawSup);
               storeDirectoryMap[code] = {
-                name: normStr(r[cName]) || `SUCURSAL ${code}`,
-                zone: normStr(r[cZone]) || 'SIN ZONA',
-                supervisor: normStr(r[cSup]) || ''
+                name: baseCat.name || normStr(r[cName]) || `SUCURSAL ${code}`,
+                zone: normStr(r[cZone]) || baseCat.zone || 'SIN ZONA',
+                supervisor: cleanSup
               };
             }
           }
@@ -1647,16 +1731,17 @@
           }
         }
 
-        // 3. BD SELL IN
+        // 3. BD SELL IN (Lectura robusta por encabezado + respaldo columnas fijas template)
         const siSheetName = sheetNames.find(n => normStr(n).includes('SELL IN') || normStr(n).includes('SELLIN'));
         if (siSheetName) {
           const rows = XLSX.utils.sheet_to_json(wb.Sheets[siSheetName], { header: 1, defval: '' });
           const parsedSI = [];
-          if (rows.length > 1) {
-            const h = rows[0].map(normStr);
-            const cDate = findColIndex(h, ['FECHA', 'DATE'], 0);
-            const cAgent = findColIndex(h, ['AGENTE', 'VENDEDOR', 'EJECUTIVO'], 1);
-            const cClient = findColIndex(h, ['CLIENTE', 'CADENA', 'RAZON'], 2);
+          const hIdx = findHeaderRowIndex(rows, ['FECHA', 'CLIENTE', 'MODELO']);
+          if (rows.length > hIdx + 1) {
+            const h = rows[hIdx].map(normStr);
+            const cDate = findColIndex(h, ['FECHA', 'DATE', 'FEC'], 0);
+            const cAgent = findColIndex(h, ['AGENTE', 'EJECUTIVO', 'VENDEDOR'], 1);
+            const cClient = findColIndex(h, ['CLIENTE', 'CADENA', 'RAZON SOCIAL'], 2);
             const cSeg = findColIndex(h, ['SEGMENTO', 'CANAL'], 4);
             const cZone = findColIndex(h, ['ZONA', 'PLAZA'], 5);
             const cCat = findColIndex(h, ['CATEGORIA', 'LINEA'], 7);
@@ -1664,18 +1749,21 @@
             const cModel = findColIndex(h, ['MODELO', 'DESCRIPCION'], 9);
             const cSize = findColIndex(h, ['MEDIDA', 'TAMANO', 'TAMAÑO'], 10);
             const cUnits = findColIndex(h, ['PIEZAS', 'CANTIDAD', 'UNIDADES', 'PZAS'], 13);
-            const cGross = findColIndex(h, ['BRUTO', 'IMPORTE BRUTO'], 17);
-            const cAmount = findColIndex(h, ['NETO', 'IMPORTE NETO', 'IMPORTE', 'VENTA', 'SUBTOTAL'], 18);
+            const cGross = findColIndex(h, ['IMPORTE BRUTO', 'BRUTO'], 17);
+            const cAmount = findColIndex(h, ['IMPORTE NETO', 'NETO', 'IMPORTE', 'VENTA', 'SUBTOTAL'], 18);
 
-            for (let i = 1; i < rows.length; i++) {
+            for (let i = hIdx + 1; i < rows.length; i++) {
               const r = rows[i];
-              const dt = parseExcelDate(r[cDate]);
+              const dt = parseExcelDate(r[cDate]) || parseExcelDate(r[0]);
               if (!dt) continue;
-              const units = parseNum(r[cUnits]);
-              const amount = parseNum(r[cAmount]);
-              const gross = parseNum(r[cGross]) || amount;
+              let units = parseNum(r[cUnits]);
+              let amount = parseNum(r[cAmount]);
+              if (units === 0 && r[13] !== undefined) units = parseNum(r[13]);
+              if (amount === 0 && r[18] !== undefined) amount = parseNum(r[18]);
+              const gross = parseNum(r[cGross]) || parseNum(r[17]) || amount;
               if (units === 0 && amount === 0) continue;
-              let agentRaw = normStr(r[cAgent]);
+
+              let agentRaw = normStr(r[cAgent] || r[1]);
               if (/^\d+$/.test(agentRaw) && agentDirectoryMap[agentRaw]) {
                 agentRaw = agentDirectoryMap[agentRaw];
               }
@@ -1685,13 +1773,13 @@
                 day: dt.day,
                 iso: dt.iso,
                 agent: agentRaw || 'SIN AGENTE',
-                client: normStr(r[cClient]) || 'SIN CLIENTE',
-                segment: normStr(r[cSeg]) || 'CORPORATIVO',
-                zone: normStr(r[cZone]) || 'SIN ZONA',
-                category: normStr(r[cCat]) || 'COLCHONES',
-                type: normStr(r[cType]) || 'COLCHON',
-                model: normStr(r[cModel]) || 'SIN MODELO',
-                size: normStr(r[cSize]) || 'ESTANDAR',
+                client: normStr(r[cClient] || r[2]) || 'SIN CLIENTE',
+                segment: normStr(r[cSeg] || r[4]) || 'CORPORATIVO',
+                zone: normStr(r[cZone] || r[5]) || 'SIN ZONA',
+                category: normStr(r[cCat] || r[7]) || 'COLCHONES',
+                type: normStr(r[cType] || r[8]) || 'COLCHON',
+                model: normStr(r[cModel] || r[9]) || 'SIN MODELO',
+                size: normStr(r[cSize] || r[10]) || 'ESTANDAR',
                 units,
                 amount,
                 gross
@@ -1701,17 +1789,18 @@
           if (parsedSI.length > 0) rawSellIn = parsedSI;
         }
 
-        // 4. BD SELL OUT
+        // 4. BD SELL OUT (Cruce limpio por # de sucursal)
         const soSheetName = sheetNames.find(n => normStr(n).includes('SELL OUT') || normStr(n).includes('SELLOUT'));
         if (soSheetName) {
           const rows = XLSX.utils.sheet_to_json(wb.Sheets[soSheetName], { header: 1, defval: '' });
           const parsedSO = [];
-          if (rows.length > 1) {
-            const h = rows[0].map(normStr);
+          const hIdx = findHeaderRowIndex(rows, ['FECHA', 'SUCURSAL', 'MODELO']);
+          if (rows.length > hIdx + 1) {
+            const h = rows[hIdx].map(normStr);
             const cDate = findColIndex(h, ['FECHA', 'DATE'], 0);
             const cClient = findColIndex(h, ['CLIENTE', 'CADENA'], 1);
-            const cStoreNum = findColIndex(h, ['NO SUC', 'SUCURSAL', 'TIENDA', 'NUM SUC'], 2);
-            const cStoreName = findColIndex(h, ['NOMBRE SUC', 'SUCURSAL NOMBRE', 'NOMBRE TIENDA'], 3);
+            const cStoreNum = findColIndex(h, ['NO SUC', 'NUM SUC', 'SUCURSAL', 'TIENDA'], 2);
+            const cStoreName = findColIndex(h, ['SUCURSAL NOMBRE', 'NOMBRE SUC', 'NOMBRE TIENDA'], 3);
             const cZone = findColIndex(h, ['ZONA', 'PLAZA'], 4);
             const cSeller = findColIndex(h, ['VENDEDOR', 'ASESOR', 'AGENTE POS'], -1);
             const cSup = findColIndex(h, ['SUPERVISOR'], -1);
@@ -1722,20 +1811,19 @@
             const cUnits = findColIndex(h, ['CANTIDAD', 'PIEZAS', 'UNIDADES', 'PZAS'], 10);
             const cAmount = findColIndex(h, ['IMPORTE', 'VENTA', 'TOTAL', 'MONTO'], 11);
 
-            for (let i = 1; i < rows.length; i++) {
+            for (let i = hIdx + 1; i < rows.length; i++) {
               const r = rows[i];
-              const dt = parseExcelDate(r[cDate]);
+              const dt = parseExcelDate(r[cDate]) || parseExcelDate(r[0]);
               if (!dt) continue;
               const units = parseNum(r[cUnits]);
               const amount = parseNum(r[cAmount]);
               if (units === 0 && amount === 0) continue;
-              const sNum = String(r[cStoreNum] ?? '').trim();
-              const dirInfo = storeDirectoryMap[sNum] || {};
-              const sName = normStr(r[cStoreName]) || dirInfo.name || (sNum ? `SUCURSAL ${sNum}` : 'SIN SUCURSAL');
-              const storeLabel = sNum ? `#${sNum} ${sName}` : sName;
-              const zoneVal = normStr(r[cZone]) || dirInfo.zone || 'SIN ZONA';
+
+              const cleanSt = extractCleanStoreInfo(r[cStoreNum], r[cStoreName]);
+              const zoneVal = cleanSt.zone || normStr(r[cZone]) || 'SIN ZONA';
               const sellerVal = cSeller >= 0 ? normStr(r[cSeller]) : '';
-              const supVal = (cSup >= 0 ? normStr(r[cSup]) : '') || dirInfo.supervisor || '';
+              const rawSup = cSup >= 0 ? normStr(r[cSup]) : '';
+              const supVal = cleanSt.sup || ((rawSup.includes('ISRAEL') || rawSup.includes('JONATHAN')) ? rawSup : 'ISRAEL SOLANO');
 
               parsedSO.push({
                 year: dt.year,
@@ -1743,9 +1831,9 @@
                 day: dt.day,
                 iso: dt.iso,
                 client: normStr(r[cClient]) || OFFICIAL_GNC_CLIENT,
-                storeNum: sNum,
-                storeName: sName,
-                store: storeLabel,
+                storeNum: cleanSt.num,
+                storeName: cleanSt.name,
+                store: cleanSt.label,
                 zone: zoneVal,
                 posSeller: sellerVal,
                 supervisor: supVal,
@@ -1767,8 +1855,9 @@
         if (shSheetName) {
           const rows = XLSX.utils.sheet_to_json(wb.Sheets[shSheetName], { header: 1, defval: '' });
           const parsedSH = [];
-          if (rows.length > 1) {
-            const h = rows[0].map(normStr);
+          const hIdx = findHeaderRowIndex(rows, ['MARCA', 'VENTA', 'IMPORTE']);
+          if (rows.length > hIdx + 1) {
+            const h = rows[hIdx].map(normStr);
             const cDate = findColIndex(h, ['FECHA', 'DATE'], 0);
             const cYear = findColIndex(h, ['ANO', 'AÑO', 'YEAR'], -1);
             const cMonth = findColIndex(h, ['MES', 'MONTH'], -1);
@@ -1776,7 +1865,7 @@
             const cBrand = findColIndex(h, ['MARCA', 'PROVEEDOR', 'FABRICANTE'], 2);
             const cAmount = findColIndex(h, ['VENTA', 'IMPORTE', 'MONTO', 'TOTAL'], 3);
 
-            for (let i = 1; i < rows.length; i++) {
+            for (let i = hIdx + 1; i < rows.length; i++) {
               const r = rows[i];
               const dt = parseExcelDate(r[cDate]);
               const yr = dt ? dt.year : parseInt(r[cYear], 10);
@@ -2958,12 +3047,33 @@
 
       // Subvista 2: Share x Marca GNC
       if (activeSupervisorTab === 'share') {
-        const shList = rawShare.filter(r => r.year === f.year && (!f.month || r.month === f.month) && (r.client.includes('314116') || r.client.includes('NACIONAL')));
+        const gncShareAll = rawShare.filter(r =>
+          r.client.includes('314116') || r.client.includes('NACIONAL') || r.client.includes('SUPER') || rawShare.every(x => !x.client)
+        );
+        const sharePool = gncShareAll.length ? gncShareAll : rawShare;
+        const availYears = [...new Set(sharePool.map(r => r.year))].sort((a, b) => b - a);
+        const targetYear = availYears.includes(f.year) ? f.year : (availYears[0] || f.year);
+        const yearRows = sharePool.filter(r => r.year === targetYear);
+        const availMonths = [...new Set(yearRows.map(r => r.month))].sort((a, b) => b - a);
+        const targetMonth = f.month || availMonths[0] || null;
+
+        const shList = yearRows.filter(r => !targetMonth || r.month === targetMonth);
         const byB = {};
         shList.forEach(r => { byB[r.brand] = (byB[r.brand] || 0) + r.amount; });
         const entries = Object.entries(byB).map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value);
         const tot = entries.reduce((s, x) => s + x.value, 0);
+
         document.getElementById('supShareTotalLabel').textContent = fmtMxn(tot);
+        const subEl = document.getElementById('supSharePeriodSub');
+        if (subEl) subEl.textContent = targetMonth ? `Corte: ${MONTH_NAMES[targetMonth]} ${targetYear}` : `Año ${targetYear}`;
+
+        const centerEl = document.getElementById('supBrandDonutCenter');
+        if (centerEl) {
+          centerEl.innerHTML = `
+            <span class="text-[9px] font-extrabold text-slate-400 uppercase">TOTAL GNC</span>
+            <span class="text-sm font-black text-navy-900">${fmtMxn(tot)}</span>
+          `;
+        }
 
         const canvas = document.getElementById('chartSupBrandDonut');
         if (canvas) {
@@ -3221,7 +3331,7 @@
       }
 
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=68').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=70').catch(() => {});
       }
     });
   </script>
