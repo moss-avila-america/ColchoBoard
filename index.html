@@ -7,11 +7,31 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.23.2 | Colchones América</title>
+  <title>ColchoBoard v3.27.0 | Colchones América</title>
 
-  <link rel="manifest" href="./manifest.json?v=3232" />
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3232" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3232" />
+  <link rel="manifest" href="./manifest.json?v=3270" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3270" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3270" />
+
+  <script>
+    const APP_ICON_FALLBACKS = [
+      './ColchoBoard_icon_app_8.png?v=3270',
+      './ColchoBoard_icon_app_7.png',
+      './ColchoBoard_icon_app_6.png',
+      './ColchoBoard_icon_app_5.png',
+      './ColchoBoard_icon_app.png'
+    ];
+    window.handleAppIconFallback = function(imgEl) {
+      if (!imgEl) return;
+      const step = Number(imgEl.dataset.fallbackStep || '0') + 1;
+      if (step < APP_ICON_FALLBACKS.length) {
+        imgEl.dataset.fallbackStep = String(step);
+        imgEl.src = APP_ICON_FALLBACKS[step];
+      } else {
+        imgEl.onerror = null;
+      }
+    };
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -89,9 +109,9 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div id="loginAppLogoContainer" class="w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10">
-          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3232" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3270" alt="ColchoBoard" onload="if(window.processLoadedBrandLogo) processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.23.2</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.27.0</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -134,7 +154,7 @@
     <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-[#0B1117] px-5 py-4 text-white flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <img src="./ColchoBoard_icon_app_8.png?v=3230" alt="ColchoBoard" class="w-9 h-9 rounded-xl object-cover" />
+          <img src="./ColchoBoard_icon_app_8.png?v=3270" alt="ColchoBoard" onerror="handleAppIconFallback(this)" class="w-9 h-9 rounded-xl object-cover" />
           <div>
             <h3 class="text-sm font-black leading-tight">Instalar ColchoBoard</h3>
             <p class="text-[10px] text-teal-400 font-semibold">Acceso directo en pantalla de inicio</p>
@@ -171,10 +191,10 @@
       <div>
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
           <div id="sidebarAppLogoContainer" class="w-10 h-10 shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-[#0B1117] ring-1 ring-white/10">
-            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3232" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3270" alt="ColchoBoard" onload="if(window.processLoadedBrandLogo) processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.23.2</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.27.0</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -225,6 +245,14 @@
             <span class="truncate">Consulta por Fecha</span>
           </button>
 
+          <button onclick="switchModule('supervisores')" data-nav="supervisores" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 10a6 6 0 0112 0v1H6v-1zM4 11h16M12 4v3M8 14a4 4 0 008 0M5 20a7 7 0 0114 0" />
+            </svg>
+            <span class="truncate">Supervisores</span>
+            <span class="ml-auto px-1.5 py-0.5 text-[9px] font-extrabold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">POS</span>
+          </button>
+
           <div id="sidebarAdminBlock" class="pt-3 mt-2 border-t border-slate-800/80 space-y-1">
             <p class="px-3.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 text-left">Administración</p>
             <button onclick="switchModule('excel')" data-nav="excel" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
@@ -269,13 +297,12 @@
               </div>
             </div>
 
-            <!-- Barra de Herramientas Estilo Navegador Adaptativo (iPad / Móvil / Desktop) -->
+            <!-- Barra de Herramientas Estilo Navegador Adaptativo -->
             <div class="no-snapshot flex flex-wrap items-center gap-1.5 sm:gap-2">
               <button id="btnInstallPwaHeader" onclick="triggerPwaInstall()" class="sm:hidden px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 text-[11px] font-extrabold transition whitespace-nowrap">
                 + App
               </button>
 
-              <!-- Selector Global de Zoom -->
               <div class="inline-flex items-center gap-1 bg-slate-100 rounded-xl px-2 py-1 border border-slate-200 shrink-0" title="Zoom de visualización">
                 <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10 7v6m-3-3h6m4 0a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                 <select id="globalZoomSelect" onchange="setGlobalAppZoom(this.value)" aria-label="Zoom global" class="bg-transparent text-navy-900 text-[11px] sm:text-xs font-extrabold focus:outline-none cursor-pointer">
@@ -311,7 +338,7 @@
             </div>
           </div>
 
-          <!-- Barra de Filtros Globales con Búsqueda Rápida en Cliente y Agente (Adaptable iPad/Móvil) -->
+          <!-- Barra de Filtros Globales -->
           <div id="globalFilterBar" class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2 pt-2 border-t border-slate-100">
             <select id="filterYear" onchange="applyGlobalFilters()" class="w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="2026">Año: 2026</option>
@@ -337,7 +364,6 @@
               <option value="ALL">Segmento: Todos</option>
             </select>
 
-            <!-- Buscador + Desplegable de Cliente -->
             <div class="relative min-w-0" id="clientComboWrapper">
               <input type="hidden" id="filterClient" value="ALL" />
               <div class="relative flex items-center">
@@ -357,7 +383,6 @@
               <option value="ALL">Categoría: Todas</option>
             </select>
 
-            <!-- Buscador + Desplegable de Agente -->
             <div class="relative min-w-0" id="agentComboWrapper">
               <input type="hidden" id="filterAgent" value="ALL" />
               <div class="relative flex items-center">
@@ -400,7 +425,6 @@
 
             <!-- COLUMNA 1: SELL IN -->
             <div class="flex flex-col gap-5">
-              <!-- Bloque Superior (KPIs + Barras = 388px en escritorio) -->
               <div class="flex flex-col gap-4 lg:h-[388px]">
                 <div class="grid grid-cols-2 gap-3.5 shrink-0">
                   <div class="rounded-2xl p-4 bg-gradient-to-br from-[#00999E] to-[#007D84] text-white shadow-sm">
@@ -424,7 +448,6 @@
                 </div>
               </div>
 
-              <!-- Bloque Inferior Dona 1 (292px simétrico) -->
               <div class="bg-white rounded-2xl p-4 border-2 border-[#A7F3D0] shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-[#007D84]">Sell In Share × Modelo (Pcs)</h3>
@@ -440,7 +463,6 @@
 
             <!-- COLUMNA 2: SELL OUT -->
             <div class="flex flex-col gap-5">
-              <!-- Bloque Superior (KPIs + Barras = 388px en escritorio) -->
               <div class="flex flex-col gap-4 lg:h-[388px]">
                 <div class="grid grid-cols-2 gap-3.5 shrink-0">
                   <div class="rounded-2xl p-4 bg-[#0B1933] text-white shadow-sm">
@@ -464,7 +486,6 @@
                 </div>
               </div>
 
-              <!-- Bloque Inferior Dona 2 (292px simétrico) -->
               <div class="bg-[#0B1933] rounded-2xl p-4 text-white shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-sky-300">Sell Out Share × Modelo (Pcs)</h3>
@@ -480,7 +501,6 @@
 
             <!-- COLUMNA 3: ACUMULADOS ANUALES YoY + DESEMPEÑO POR ZONA -->
             <div class="flex flex-col gap-5">
-              <!-- Bloque Superior Acumulados Anuales YoY (388px exactos igualando bloques izquierdos) -->
               <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs lg:h-[388px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Acumulados Anuales YoY</h3>
@@ -528,7 +548,6 @@
                 </div>
               </div>
 
-              <!-- Bloque Inferior Dona 3: Desempeño por Zona (292px exactos igualando donas izquierdas) -->
               <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Desempeño por Zona (Pcs)</h3>
@@ -708,7 +727,6 @@
             </div>
           </div>
 
-          <!-- Panel de Captura Manual Temporal -->
           <div id="shareEditorPanel" class="no-snapshot hidden bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-4 space-y-3 border-b lg:border-b-0 lg:border-r border-slate-100 pb-4 lg:pb-0 lg:pr-5">
               <div class="flex items-center justify-between">
@@ -830,9 +848,7 @@
             </div>
           </div>
 
-          <!-- ======================================================= -->
-          <!-- NUEVA GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN         -->
-          <!-- ======================================================= -->
+          <!-- GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN -->
           <div id="sellInShareAnalyticsCard" class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
             <div class="bg-gradient-to-r from-[#007D84] to-[#00999E] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -847,7 +863,6 @@
               </div>
             </div>
 
-            <!-- Barra de Filtros Propios y Coherentes para Participación Sell In -->
             <div class="no-snapshot px-6 py-3.5 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
               <div>
                 <label class="block text-[10px] font-extrabold uppercase text-teal-800 mb-1">Agrupar Participación</label>
@@ -919,7 +934,6 @@
               </div>
             </div>
 
-            <!-- Cuerpo Principal: Dona Grande + Tabla Desglose -->
             <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div class="lg:col-span-6 flex flex-col items-center justify-center">
                 <div class="relative w-full h-[380px] sm:h-[420px] max-w-[440px]">
@@ -981,7 +995,6 @@
               </div>
             </div>
 
-            <!-- Filtros directos de Año, Mes y Tipo de Producto para la Matriz -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
               <div>
                 <label class="block text-[10px] font-bold uppercase text-teal-700 mb-1">Año en Matriz</label>
@@ -1019,7 +1032,6 @@
               </div>
             </div>
 
-            <!-- Selectores Simétricos de Filas y Columnas -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
               <div>
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Filas (Agrupar por)</label>
@@ -1270,7 +1282,191 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- MÓDULO 8: CARGAR EXCEL (.XLSX)                          -->
+        <!-- MÓDULO 8: SUPERVISORES (SUPER COLCHONES GNC)            -->
+        <!-- ======================================================= -->
+        <section id="module-supervisores" class="module-section hidden space-y-5">
+          <div class="bg-[#081226] text-white rounded-2xl p-5 border-b-4 border-amber-400 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="block text-[10px] font-extrabold uppercase tracking-widest text-amber-400">PORTAL SUPERVISORES POS • SOLO SELL OUT</span>
+                <h2 class="text-base sm:text-lg font-black tracking-tight mt-0.5">314116 GRUPO NACIONAL COLCHONERO (Super Colchones)</h2>
+                <p class="text-xs text-slate-300">Desplazamiento Sell Out por Modelo, Tienda, Zona y Crecimiento Interanual</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="supSubTabSelect" onchange="switchSupSubTab(this.value)" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-extrabold focus:outline-none">
+                  <option value="resumen">Vista: Resumen & Donas</option>
+                  <option value="crecimiento">Vista: Tiendas & Crecimiento YoY</option>
+                  <option value="matriz">Vista: Matriz Tienda × Modelo</option>
+                  <option value="detalle">Vista: Sell Out a Detalle</option>
+                </select>
+                <select id="supMetricSelect" onchange="renderSupervisoresModule()" class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/20 text-white text-xs font-extrabold focus:outline-none">
+                  <option value="units" class="text-navy-900">Métrica: Piezas (PCS)</option>
+                  <option value="amount" class="text-navy-900">Métrica: Importe ($ MXN)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl p-4 bg-[#0B1933] text-white">
+              <span class="block text-[10px] font-bold uppercase text-sky-300">Sell Out GNC MXN</span>
+              <p id="supKpiMxn" class="text-xl sm:text-2xl font-black mt-1 tabular-nums">$0</p>
+              <span id="supKpiMxnYoY" class="block text-[10px] font-bold text-emerald-400 mt-1">+0% vs año ant.</span>
+            </div>
+            <div class="rounded-2xl p-4 bg-[#0B1933] text-white">
+              <span class="block text-[10px] font-bold uppercase text-sky-300">Desplazamiento Piezas</span>
+              <p id="supKpiPcs" class="text-xl sm:text-2xl font-black mt-1 tabular-nums">0</p>
+              <span id="supKpiPcsYoY" class="block text-[10px] font-bold text-emerald-400 mt-1">+0% vs año ant.</span>
+            </div>
+            <div class="rounded-2xl p-4 bg-white border border-slate-200">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Ticket Promedio POS</span>
+              <p id="supKpiTicket" class="text-xl sm:text-2xl font-black text-navy-900 mt-1 tabular-nums">$0</p>
+              <span class="block text-[10px] text-slate-500 mt-1">Precio público sin IVA</span>
+            </div>
+            <div class="rounded-2xl p-4 bg-white border border-slate-200">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Sucursales Activas GNC</span>
+              <p id="supKpiStores" class="text-xl sm:text-2xl font-black text-teal-700 mt-1 tabular-nums">0</p>
+              <span id="supKpiLeadZone" class="block text-[10px] font-bold text-slate-500 mt-1">Zona líder: —</span>
+            </div>
+          </div>
+
+          <!-- Subvista 1: Resumen & Donas Simétricas + Ranking Tiendas -->
+          <div id="supView-resumen" class="sup-subview space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Share × Modelo GNC</h3>
+                  <span id="supDonutModelBadge" class="text-[11px] font-extrabold text-teal-700">0 pcs</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="relative h-[220px] w-1/2 shrink-0"><canvas id="chartSupModelDonut"></canvas></div>
+                  <div id="legendSupModelDonut" class="w-1/2 space-y-1.5 text-[11px] max-h-[220px] overflow-y-auto pr-1"></div>
+                </div>
+              </div>
+
+              <div class="bg-[#0B1933] rounded-2xl p-4 text-white shadow-xs">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-black uppercase tracking-wider text-sky-300">Share América × Zona GNC</h3>
+                  <span id="supDonutZoneBadge" class="text-[11px] font-extrabold text-teal-300">0 pcs</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="relative h-[220px] w-1/2 shrink-0"><canvas id="chartSupZoneDonut"></canvas></div>
+                  <div id="legendSupZoneDonut" class="w-1/2 space-y-1.5 text-[11px] max-h-[220px] overflow-y-auto pr-1"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                <div class="px-4 py-3 bg-[#0B1933] text-white text-xs font-extrabold uppercase tracking-wider">Desplazamiento GNC por Modelo</div>
+                <div class="overflow-x-auto max-h-[420px]">
+                  <table class="w-full text-left border-collapse text-xs tabular-nums">
+                    <thead>
+                      <tr class="bg-slate-50 text-slate-600 text-[10px] font-extrabold uppercase border-b border-slate-200">
+                        <th class="py-2.5 px-4 border-r border-slate-200">Modelo</th>
+                        <th class="py-2.5 px-3 text-right border-r border-slate-200">Piezas</th>
+                        <th class="py-2.5 px-3 text-right border-r border-slate-200">Importe ($)</th>
+                        <th class="py-2.5 px-4 text-right">Share (%)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="supModelsTableBody" class="divide-y divide-slate-100"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                <div class="px-4 py-3 bg-[#0B1933] text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-between gap-2">
+                  <span>Ranking de Tiendas Super Colchones (GNC)</span>
+                  <input type="text" id="supStoreSearchInput" oninput="renderSupervisoresModule()" placeholder="Buscar # o tienda..."
+                         class="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20 text-white placeholder:text-slate-300 text-[11px] font-medium focus:outline-none" />
+                </div>
+                <div class="overflow-x-auto max-h-[420px]">
+                  <table class="w-full text-left border-collapse text-xs tabular-nums">
+                    <thead>
+                      <tr class="bg-slate-50 text-slate-600 text-[10px] font-extrabold uppercase border-b border-slate-200">
+                        <th class="py-2.5 px-3 border-r border-slate-200"># Suc</th>
+                        <th class="py-2.5 px-3 border-r border-slate-200">Tienda</th>
+                        <th class="py-2.5 px-3 border-r border-slate-200">Zona</th>
+                        <th class="py-2.5 px-3 text-right border-r border-slate-200">Pzas</th>
+                        <th class="py-2.5 px-4 text-right">Importe ($)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="supStoresTableBody" class="divide-y divide-slate-100"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subvista 2: Tiendas & Crecimiento YoY (2025 vs 2026 con Semáforo y Supervisor) -->
+          <div id="supView-crecimiento" class="sup-subview hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="supSupervisorFilter" onchange="renderSupervisoresModule()" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-navy-900">
+                  <option value="ALL">Supervisor: Todos</option>
+                  <option value="ISRAEL SOLANO">Israel Solano</option>
+                  <option value="JONATHAN MORALES">Jonathan Morales</option>
+                </select>
+                <input type="text" id="supGrowthSearchInput" oninput="renderSupervisoresModule()" placeholder="Filtrar sucursal..."
+                       class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-navy-900" />
+              </div>
+              <div id="supGrowthSummaryBadges" class="flex flex-wrap items-center gap-2 text-xs font-extrabold"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+              <div class="overflow-x-auto max-h-[540px]">
+                <table class="w-full text-left border-collapse text-xs tabular-nums">
+                  <thead class="sticky top-0 z-10">
+                    <tr class="bg-[#0B1933] text-white text-[10px] font-extrabold uppercase">
+                      <th class="py-2.5 px-3 border-r border-slate-700"># Suc</th>
+                      <th class="py-2.5 px-3 border-r border-slate-700">Tienda / Sucursal</th>
+                      <th id="thSupPrevYr" class="py-2.5 px-3 text-right border-r border-slate-700">Objetivo 2025</th>
+                      <th id="thSupCurrYr" class="py-2.5 px-3 text-right border-r border-slate-700">Avance 2026</th>
+                      <th class="py-2.5 px-3 text-center border-r border-slate-700">Semáforo</th>
+                      <th class="py-2.5 px-3 text-right border-r border-slate-700">Crecimiento</th>
+                      <th class="py-2.5 px-4">Supervisor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="supGrowthTableBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subvista 3: Matriz Tienda × Modelo -->
+          <div id="supView-matriz" class="sup-subview hidden bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="px-4 py-3 bg-[#0B1933] text-white text-xs font-extrabold uppercase tracking-wider">Desglose Tienda / Sucursal × Modelo (GNC)</div>
+            <div id="supStoreModelMatrixContainer" class="pivot-scroll-area max-h-[560px]"></div>
+          </div>
+
+          <!-- Subvista 4: Sell Out a Detalle -->
+          <div id="supView-detalle" class="sup-subview hidden bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="px-4 py-3 bg-[#0B1933] text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-between">
+              <span>Detalle de Desplazamiento Sell Out GNC</span>
+              <span id="supDetailCountBadge" class="text-teal-300">0 registros</span>
+            </div>
+            <div class="overflow-x-auto max-h-[560px]">
+              <table class="w-full text-left border-collapse text-xs tabular-nums whitespace-nowrap">
+                <thead class="sticky top-0 z-10">
+                  <tr class="bg-slate-100 text-slate-700 text-[10px] font-extrabold uppercase border-b border-slate-200">
+                    <th class="py-2 px-3 border-r border-slate-200">Fecha</th>
+                    <th class="py-2 px-3 border-r border-slate-200"># Suc</th>
+                    <th class="py-2 px-3 border-r border-slate-200">Sucursal</th>
+                    <th class="py-2 px-3 border-r border-slate-200">Zona</th>
+                    <th class="py-2 px-3 border-r border-slate-200">Tipo</th>
+                    <th class="py-2 px-3 border-r border-slate-200">Modelo / Medida</th>
+                    <th class="py-2 px-3 text-right border-r border-slate-200">Piezas</th>
+                    <th class="py-2 px-3 text-right">Importe ($)</th>
+                  </tr>
+                </thead>
+                <tbody id="supDetailTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- MÓDULO 9: CARGAR EXCEL (.XLSX)                          -->
         <!-- ======================================================= -->
         <section id="module-excel" class="module-section hidden space-y-5">
           <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs space-y-5">
@@ -1336,25 +1532,9 @@
       { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v3232';
+    const SESSION_KEY = 'colchoboard_session_v3264';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
-    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3232';
-    const APP_ICON_FALLBACKS = [
-      './ColchoBoard_icon_app_8.png?v=3232',
-      './ColchoBoard_icon_app_7.png',
-      './ColchoBoard_icon_app_6.png',
-      './ColchoBoard_icon_app_5.png',
-      './ColchoBoard_icon_app.png'
-    ];
-
-    function handleAppIconFallback(imgEl) {
-      if (!imgEl) return;
-      const step = Number(imgEl.dataset.fallbackStep || '0') + 1;
-      if (step < APP_ICON_FALLBACKS.length) {
-        imgEl.dataset.fallbackStep = String(step);
-        imgEl.src = APP_ICON_FALLBACKS[step];
-      }
-    }
+    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3264';
 
     let currentUser = null;
     let activeModule = 'resumen';
@@ -1375,35 +1555,39 @@
     let pivotZoomLevel = 1;
     let lyDateManuallySet = false;
 
-    const DEFAULT_BRAND_LOGO_FILES = {
-      spring_air: 'LOGO_SPRING AIR.png',
-      america: 'LOGO_AMERICA.png',
-      sealy: 'LOGO_SEALY.png',
-      restonic: 'LOGO_RESTONIC.png',
-      therapedic: 'LOGO_THERAPEDIC.png',
-      milenium: 'LOGO_MILENIUM.png',
-      atlas: 'LOGO_ATLAS DEL DESCANSO.png',
-      brand_wendy_serta: 'LOGO_WENDY & SERTA.jpeg',
-      brand_carreiro: 'LOGO_CARREIRO.jpeg',
-      brand_suecia: 'LOGO_COLCHONES SUECIA.png',
-      brand_marcas_propias: 'LOGO_COLCHON GENERICO.jpg'
+    const SUPERVISOR_BY_STORE_ID = {
+      '1': 'ISRAEL SOLANO', '3': 'ISRAEL SOLANO', '8': 'ISRAEL SOLANO', '14': 'ISRAEL SOLANO',
+      '18': 'ISRAEL SOLANO', '19': 'ISRAEL SOLANO', '26': 'ISRAEL SOLANO', '29': 'ISRAEL SOLANO',
+      '31': 'ISRAEL SOLANO', '40': 'ISRAEL SOLANO', '41': 'ISRAEL SOLANO', '48': 'ISRAEL SOLANO',
+      '72': 'ISRAEL SOLANO', '82': 'ISRAEL SOLANO', '89': 'ISRAEL SOLANO', '90': 'ISRAEL SOLANO',
+      '91': 'ISRAEL SOLANO', '99': 'ISRAEL SOLANO', '114': 'ISRAEL SOLANO', '124': 'ISRAEL SOLANO',
+      '128': 'ISRAEL SOLANO', '148': 'ISRAEL SOLANO', '150': 'ISRAEL SOLANO', '164': 'ISRAEL SOLANO',
+      '168': 'ISRAEL SOLANO', '191': 'ISRAEL SOLANO', '227': 'ISRAEL SOLANO', '235': 'ISRAEL SOLANO',
+      '249': 'ISRAEL SOLANO', '251': 'ISRAEL SOLANO', '253': 'ISRAEL SOLANO', '257': 'ISRAEL SOLANO',
+      '279': 'ISRAEL SOLANO', '313': 'ISRAEL SOLANO', '314': 'ISRAEL SOLANO', '317': 'ISRAEL SOLANO',
+      '318': 'ISRAEL SOLANO',
+      '7': 'JONATHAN MORALES', '9': 'JONATHAN MORALES', '11': 'JONATHAN MORALES', '15': 'JONATHAN MORALES',
+      '16': 'JONATHAN MORALES', '45': 'JONATHAN MORALES', '64': 'JONATHAN MORALES', '68': 'JONATHAN MORALES',
+      '69': 'JONATHAN MORALES', '84': 'JONATHAN MORALES', '85': 'JONATHAN MORALES', '92': 'JONATHAN MORALES',
+      '93': 'JONATHAN MORALES', '95': 'JONATHAN MORALES', '100': 'JONATHAN MORALES', '137': 'JONATHAN MORALES',
+      '145': 'JONATHAN MORALES', '149': 'JONATHAN MORALES', '152': 'JONATHAN MORALES', '193': 'JONATHAN MORALES',
+      '195': 'JONATHAN MORALES', '214': 'JONATHAN MORALES', '225': 'JONATHAN MORALES', '248': 'JONATHAN MORALES',
+      '285': 'JONATHAN MORALES', '308': 'JONATHAN MORALES', '309': 'JONATHAN MORALES', '311': 'JONATHAN MORALES',
+      '312': 'JONATHAN MORALES', '315': 'JONATHAN MORALES', '316': 'JONATHAN MORALES'
     };
 
-    function getDefaultBrandLogoFile(brandId, brandName) {
-      if (DEFAULT_BRAND_LOGO_FILES[brandId]) return DEFAULT_BRAND_LOGO_FILES[brandId];
-      const n = normalizeText(brandName || brandId);
-      if (n.includes('spring')) return 'LOGO_SPRING AIR.png';
-      if (n.includes('america') || n.includes('américa')) return 'LOGO_AMERICA.png';
-      if (n.includes('sealy')) return 'LOGO_SEALY.png';
-      if (n.includes('restonic') || n.includes('regiomontana')) return 'LOGO_RESTONIC.png';
-      if (n.includes('therapedic') || n.includes('terapedic')) return 'LOGO_THERAPEDIC.png';
-      if (n.includes('milenium') || n.includes('millenium')) return 'LOGO_MILENIUM.png';
-      if (n.includes('atlas')) return 'LOGO_ATLAS DEL DESCANSO.png';
-      if (n.includes('wendy') || n.includes('serta')) return 'LOGO_WENDY & SERTA.jpeg';
-      if (n.includes('carreiro')) return 'LOGO_CARREIRO.jpeg';
-      if (n.includes('suecia')) return 'LOGO_COLCHONES SUECIA.png';
-      if (n.includes('marcas propias') || n.includes('otros') || n.includes('generico')) return 'LOGO_COLCHON GENERICO.jpg';
-      return '';
+    function getStoreSupervisorName(storeId, zone) {
+      const cleanId = String(storeId || '').trim();
+      if (SUPERVISOR_BY_STORE_ID[cleanId]) return SUPERVISOR_BY_STORE_ID[cleanId];
+      const z = cleanZoneText(zone);
+      if (['TEPIC', 'MANZANILLO', 'COLIMA'].includes(z)) return 'JONATHAN MORALES';
+      return 'ISRAEL SOLANO';
+    }
+
+    function switchSupSubTab(tabId) {
+      document.querySelectorAll('.sup-subview').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`supView-${tabId}`)?.classList.remove('hidden');
+      renderSupervisoresModule();
     }
 
     function applyCustomAppIcon(dataUrl) {
@@ -1413,11 +1597,11 @@
 
       if (loginCont) {
         loginCont.className = 'w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10';
-        loginCont.innerHTML = `<img id="loginAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />`;
+        loginCont.innerHTML = `<img id="loginAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="if(window.processLoadedBrandLogo) processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />`;
       }
       if (sideCont) {
         sideCont.className = 'w-10 h-10 shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-[#0B1117] ring-1 ring-white/10';
-        sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />`;
+        sideCont.innerHTML = `<img id="sidebarAppLogoImg" src="${finalSrc}" alt="ColchoBoard" onload="if(window.processLoadedBrandLogo) processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />`;
       }
       generateOpaqueAppleTouchIcon(finalSrc);
     }
@@ -1490,6 +1674,10 @@
       enterAppSession(found);
     }
 
+    function isSupervisorProfile(userObj) {
+      return Boolean(userObj && (String(userObj.cred) === '2001' || normalizeText(userObj.role).includes('supervisor')));
+    }
+
     function enterAppSession(userObj) {
       document.getElementById('loginScreen').classList.add('hidden');
       const shell = document.getElementById('appShell');
@@ -1501,7 +1689,18 @@
       document.getElementById('sidebarUserName').textContent = userObj.name;
       document.getElementById('sidebarUserCode').textContent = userObj.user;
 
-      const canLoadExcel = Boolean(userObj.canEdit || String(userObj.cred) === '3001' || normalizeText(userObj.role).includes('gerente'));
+      const isSup = isSupervisorProfile(userObj);
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const navId = btn.dataset.nav;
+        if (isSup) {
+          if (navId === 'supervisores') btn.classList.remove('hidden');
+          else btn.classList.add('hidden');
+        } else {
+          btn.classList.remove('hidden');
+        }
+      });
+
+      const canLoadExcel = !isSup && Boolean(userObj.canEdit || String(userObj.cred) === '3001' || normalizeText(userObj.role).includes('gerente'));
 
       const adminBlock = document.getElementById('sidebarAdminBlock');
       const hdrExcel = document.getElementById('headerExcelBtn');
@@ -1533,7 +1732,11 @@
 
       populateFilterDropdowns();
       refreshShareSelectors();
-      renderActiveModule();
+      if (isSup) {
+        switchModule('supervisores');
+      } else {
+        renderActiveModule();
+      }
     }
 
     function logoutUser() {
@@ -1554,7 +1757,7 @@
 
     function openDB() {
       return new Promise((resolve, reject) => {
-        const req = indexedDB.open(IDB_NAME, 1);
+        const req = indexedDB.open(IDB_NAME, 2);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
           if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
@@ -1958,14 +2161,15 @@
     // 4. NAVEGACIÓN, COMBOS CON BÚSQUEDA Y FILTROS GLOBALES
     // ---------------------------------------------------------
     const MODULE_HEADERS = {
-      resumen:   { title: 'Dashboard Ejecutivo',  sub: 'Consulta Real Sell In y Sell Out • MXN' },
-      scorecard: { title: 'Scorecard Comercial',  sub: 'Histórico mensual últimos 5 años • 1H, 2H, Total, Acumulado y Ticket Promedio' },
-      share:     { title: 'Share x Marca',        sub: 'Participación de mercado por cliente y marca • Mensual y Acumulado Anual' },
-      matriz:    { title: 'Matriz Dinámica BI',   sub: 'Cruces dinámicos estilo tabla dinámica Excel' },
-      clientes:  { title: 'Clientes & Tiendas',   sub: 'Desempeño por cliente, ejecutivo asignado y ranking por No. de Sucursal' },
-      modelos:   { title: 'Modelos & Zonas',      sub: 'Rentabilidad y desplazamiento por modelo y región' },
-      fecha:     { title: 'Consulta por Fecha',   sub: 'Búsqueda puntual por día exacto o periodo, # sucursal, tienda, tipo o modelo' },
-      excel:     { title: 'Cargar Excel (.xlsx)', sub: 'Importa tu template maestro ColchoBoard para actualizar el sistema' }
+      resumen:      { title: 'Dashboard Ejecutivo',   sub: 'Consulta Real Sell In y Sell Out • MXN' },
+      scorecard:    { title: 'Scorecard Comercial',   sub: 'Histórico mensual últimos 5 años • 1H, 2H, Total, Acumulado y Ticket Promedio' },
+      share:        { title: 'Share x Marca',         sub: 'Participación de mercado por cliente y marca • Mensual y Acumulado Anual' },
+      matriz:       { title: 'Matriz Dinámica BI',    sub: 'Cruces dinámicos estilo tabla dinámica Excel' },
+      clientes:     { title: 'Clientes & Tiendas',    sub: 'Desempeño por cliente, ejecutivo asignado y ranking por No. de Sucursal' },
+      modelos:      { title: 'Modelos & Zonas',       sub: 'Rentabilidad y desplazamiento por modelo y región' },
+      fecha:        { title: 'Consulta por Fecha',    sub: 'Búsqueda puntual por día exacto o periodo, # sucursal, tienda, tipo o modelo' },
+      supervisores: { title: 'Supervisores • GNC',    sub: 'Desplazamiento Sell Out POS • 314116 Grupo Nacional Colchonero' },
+      excel:        { title: 'Cargar Excel (.xlsx)',  sub: 'Importa tu template maestro ColchoBoard para actualizar el sistema' }
     };
 
     function toggleSidebar(open) {
@@ -1976,16 +2180,21 @@
     }
 
     function switchModule(modId) {
+      if (isSupervisorProfile(currentUser) && modId !== 'supervisores') {
+        modId = 'supervisores';
+      }
       activeModule = modId;
       document.querySelectorAll('.module-section').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById(`module-${modId}`);
       if (target) target.classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isSup = isSupervisorProfile(currentUser);
+        const hiddenCls = (isSup && btn.dataset.nav !== 'supervisores') ? 'hidden ' : '';
         if (btn.dataset.nav === modId) {
-          btn.className = 'nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600/15 text-white border border-blue-500/30 transition text-left';
+          btn.className = `${hiddenCls}nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600/15 text-white border border-blue-500/30 transition text-left`;
         } else {
-          btn.className = 'nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left';
+          btn.className = `${hiddenCls}nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left`;
         }
       });
 
@@ -2165,7 +2374,12 @@
     function getFilteredRecords(overrides = {}) {
       const f = { ...getGlobalFilters(), ...overrides };
       const catalogAgents = masterCatalog.agentByClient || {};
+      const isSup = isSupervisorProfile(currentUser);
       return allRecords.filter(r => {
+        if (isSup) {
+          if (r.channel !== 'SELL_OUT') return false;
+          if (r.client !== OFFICIAL_GNC_CLIENT) return false;
+        }
         if (f.year !== 'ALL' && String(r.year) !== String(f.year)) return false;
         if (f.month !== 'ALL' && String(r.month) !== String(f.month)) return false;
         if (f.segment !== 'ALL' && r.segment !== f.segment) return false;
@@ -2202,6 +2416,265 @@
       showToast('Filtros restablecidos');
     }
 
+    function renderSupervisoresModule() {
+      const f = getGlobalFilters();
+      const currYr = Number(f.year);
+      const prevYr = currYr - 1;
+      const metric = document.getElementById('supMetricSelect')?.value || 'units';
+      const isMoney = metric === 'amount';
+
+      const rows = getFilteredRecords({ client: OFFICIAL_GNC_CLIENT }).filter(r => r.channel === 'SELL_OUT');
+      const prevRows = getFilteredRecords({ year: String(prevYr), client: OFFICIAL_GNC_CLIENT }).filter(r => r.channel === 'SELL_OUT');
+
+      const mxn = rows.reduce((s, r) => s + r.amount, 0);
+      const pcs = rows.reduce((s, r) => s + r.units, 0);
+      const prevMxn = prevRows.reduce((s, r) => s + r.amount, 0);
+      const prevPcs = prevRows.reduce((s, r) => s + r.units, 0);
+      const storesSet = new Set(rows.map(r => r.storeId || r.storeName).filter(Boolean));
+
+      const gMxn = prevMxn > 0 ? Math.round(((mxn - prevMxn) / prevMxn) * 100) : 0;
+      const gPcs = prevPcs > 0 ? Math.round(((pcs - prevPcs) / prevPcs) * 100) : 0;
+
+      document.getElementById('supKpiMxn').textContent = fmtMXN.format(mxn);
+      const elMxnYoy = document.getElementById('supKpiMxnYoY');
+      elMxnYoy.textContent = `${gMxn >= 0 ? '+' : ''}${gMxn}% vs ${prevYr}`;
+      elMxnYoy.className = `block text-[10px] font-bold mt-1 ${gMxn >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+      document.getElementById('supKpiPcs').textContent = fmtInt.format(pcs);
+      const elPcsYoy = document.getElementById('supKpiPcsYoY');
+      elPcsYoy.textContent = `${gPcs >= 0 ? '+' : ''}${gPcs}% vs ${prevYr}`;
+      elPcsYoy.className = `block text-[10px] font-bold mt-1 ${gPcs >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+      document.getElementById('supKpiTicket').textContent = pcs > 0 ? fmtMXN.format(mxn / pcs) : '$0';
+      document.getElementById('supKpiStores').textContent = fmtInt.format(storesSet.size);
+
+      // Modelos
+      const mMap = new Map();
+      rows.forEach(r => {
+        const cur = mMap.get(r.model) || { pcs: 0, amt: 0 };
+        cur.pcs += r.units;
+        cur.amt += r.amount;
+        mMap.set(r.model, cur);
+      });
+      const modelsArr = [...mMap.entries()].sort((a, b) => (isMoney ? b[1].amt - a[1].amt : b[1].pcs - a[1].pcs));
+      const totalMetricVal = isMoney ? mxn : pcs;
+
+      document.getElementById('supDonutModelBadge').textContent = isMoney ? fmtMXN.format(mxn) : `${fmtInt.format(pcs)} pcs`;
+      renderChart('chartSupModelDonut', {
+        type: 'doughnut',
+        data: {
+          labels: modelsArr.slice(0, 7).map(x => x[0]),
+          datasets: [{ data: modelsArr.slice(0, 7).map(x => Math.max(0, isMoney ? x[1].amt : x[1].pcs)), backgroundColor: PALETTE_BLUE, borderWidth: 2, borderColor: '#FFFFFF' }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '60%',
+          plugins: {
+            legend: { display: false },
+            donutPercentPlugin: { enabled: true, minPct: 6, centerLabel: 'GNC SELL OUT', centerValue: isMoney ? fmtMXN.format(mxn) : `${fmtInt.format(pcs)} pcs`, centerValColor: '#0F172A' }
+          }
+        }
+      });
+      document.getElementById('legendSupModelDonut').innerHTML = modelsArr.slice(0, 7).map((m, idx) => {
+        const v = isMoney ? m[1].amt : m[1].pcs;
+        const pct = totalMetricVal > 0 ? Math.round((Math.max(0, v) / totalMetricVal) * 100) : 0;
+        return `<div class="flex items-center justify-between gap-2">
+          <span class="flex items-center gap-1.5 truncate font-bold text-slate-700"><span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${PALETTE_BLUE[idx % PALETTE_BLUE.length]}"></span><span class="truncate">${m[0]}</span></span>
+          <span class="font-extrabold text-navy-900 shrink-0">${pct}%</span>
+        </div>`;
+      }).join('') || '<p class="text-slate-400">Sin datos</p>';
+
+      document.getElementById('supModelsTableBody').innerHTML = modelsArr.map(([mod, v]) => {
+        const pct = pcs > 0 ? ((v.pcs / pcs) * 100).toFixed(1) : '0.0';
+        return `<tr class="hover:bg-teal-50/30">
+          <td class="py-2 px-4 font-extrabold text-navy-900 border-r border-slate-200">${mod}</td>
+          <td class="py-2 px-3 text-right font-bold text-teal-700 border-r border-slate-200">${fmtInt.format(v.pcs)}</td>
+          <td class="py-2 px-3 text-right font-extrabold text-navy-900 border-r border-slate-200">${fmtMXN.format(v.amt)}</td>
+          <td class="py-2 px-4 text-right font-bold text-slate-600">${pct}%</td>
+        </tr>`;
+      }).join('') || `<tr><td colspan="4" class="py-6 text-center text-slate-400">Sin datos de Sell Out GNC</td></tr>`;
+
+      // Zonas GNC
+      const zMap = new Map();
+      rows.forEach(r => {
+        if (!isValidZoneName(r.zone)) return;
+        const cur = zMap.get(r.zone) || { pcs: 0, amt: 0 };
+        cur.pcs += r.units;
+        cur.amt += r.amount;
+        zMap.set(r.zone, cur);
+      });
+      const zArr = [...zMap.entries()].sort((a, b) => (isMoney ? b[1].amt - a[1].amt : b[1].pcs - a[1].pcs));
+      document.getElementById('supKpiLeadZone').textContent = zArr.length ? `Zona líder: ${zArr[0][0]}` : 'Zona líder: —';
+      document.getElementById('supDonutZoneBadge').textContent = isMoney ? fmtMXN.format(mxn) : `${fmtInt.format(pcs)} pcs`;
+
+      renderChart('chartSupZoneDonut', {
+        type: 'doughnut',
+        data: {
+          labels: zArr.map(x => x[0]),
+          datasets: [{ data: zArr.map(x => Math.max(0, isMoney ? x[1].amt : x[1].pcs)), backgroundColor: PALETTE_ZONE, borderWidth: 2, borderColor: '#0B1933' }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '60%',
+          plugins: {
+            legend: { display: false },
+            donutPercentPlugin: { enabled: true, minPct: 5, centerLabel: 'ZONAS GNC', centerSubColor: '#94A3B8', centerValue: isMoney ? fmtMXN.format(mxn) : `${fmtInt.format(pcs)} pcs`, centerValColor: '#FFFFFF' }
+          }
+        }
+      });
+      document.getElementById('legendSupZoneDonut').innerHTML = zArr.map((z, idx) => {
+        const v = isMoney ? z[1].amt : z[1].pcs;
+        const pct = totalMetricVal > 0 ? Math.round((Math.max(0, v) / totalMetricVal) * 100) : 0;
+        return `<div class="flex items-center justify-between gap-2">
+          <span class="flex items-center gap-1.5 truncate font-bold text-slate-200"><span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${PALETTE_ZONE[idx % PALETTE_ZONE.length]}"></span><span class="truncate">${z[0]}</span></span>
+          <span class="font-extrabold text-sky-300 shrink-0">(${pct}%)</span>
+        </div>`;
+      }).join('') || '<p class="text-slate-400">Sin zonas</p>';
+
+      // Ranking Tiendas
+      const storeQ = normalizeText(document.getElementById('supStoreSearchInput')?.value || '');
+      const sMap = new Map();
+      rows.forEach(r => {
+        const key = r.storeId || r.storeName || 'SIN SUCURSAL';
+        const cur = sMap.get(key) || { id: r.storeId || '—', name: r.storeName || `Sucursal ${r.storeId}`, zone: r.zone || '—', pcs: 0, amt: 0 };
+        cur.pcs += r.units;
+        cur.amt += r.amount;
+        sMap.set(key, cur);
+      });
+      const storesArr = [...sMap.values()]
+        .filter(s => !storeQ || normalizeText(`${s.id} ${s.name} ${s.zone}`).includes(storeQ))
+        .sort((a, b) => (isMoney ? b.amt - a.amt : b.pcs - a.pcs));
+
+      document.getElementById('supStoresTableBody').innerHTML = storesArr.map(s => `
+        <tr class="hover:bg-teal-50/30">
+          <td class="py-2 px-3 font-mono font-extrabold text-teal-700 border-r border-slate-200">${s.id}</td>
+          <td class="py-2 px-3 font-extrabold text-navy-900 border-r border-slate-200">${s.name}</td>
+          <td class="py-2 px-3 text-slate-500 border-r border-slate-200">${s.zone}</td>
+          <td class="py-2 px-3 text-right font-bold text-navy-900 border-r border-slate-200">${fmtInt.format(s.pcs)}</td>
+          <td class="py-2 px-4 text-right font-extrabold text-navy-900">${fmtMXN.format(s.amt)}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" class="py-6 text-center text-slate-400">Sin tiendas registradas</td></tr>`;
+
+      // Crecimiento YoY por Tienda
+      document.getElementById('thSupPrevYr').textContent = `Objetivo (${prevYr})`;
+      document.getElementById('thSupCurrYr').textContent = `Avance (${currYr})`;
+      const supFilter = document.getElementById('supSupervisorFilter')?.value || 'ALL';
+      const growthQ = normalizeText(document.getElementById('supGrowthSearchInput')?.value || '');
+
+      const growthMap = new Map();
+      prevRows.forEach(r => {
+        const k = r.storeId || r.storeName;
+        if (!k) return;
+        const cur = growthMap.get(k) || { id: r.storeId || '—', name: r.storeName || `Sucursal ${r.storeId}`, zone: r.zone || '', prevVal: 0, currVal: 0 };
+        cur.prevVal += isMoney ? r.amount : r.units;
+        growthMap.set(k, cur);
+      });
+      rows.forEach(r => {
+        const k = r.storeId || r.storeName;
+        if (!k) return;
+        const cur = growthMap.get(k) || { id: r.storeId || '—', name: r.storeName || `Sucursal ${r.storeId}`, zone: r.zone || '', prevVal: 0, currVal: 0 };
+        cur.currVal += isMoney ? r.amount : r.units;
+        if (r.storeName) cur.name = r.storeName;
+        if (isValidZoneName(r.zone)) cur.zone = r.zone;
+        growthMap.set(k, cur);
+      });
+
+      const growthList = [...growthMap.values()].map(item => {
+        const supName = getStoreSupervisorName(item.id, item.zone);
+        const pct = item.prevVal > 0 ? Math.round(((item.currVal - item.prevVal) / item.prevVal) * 100) : (item.currVal > 0 ? 100 : 0);
+        return { ...item, supName, pct };
+      }).filter(item => {
+        if (supFilter !== 'ALL' && item.supName !== supFilter) return false;
+        if (growthQ && !normalizeText(`${item.id} ${item.name} ${item.supName}`).includes(growthQ)) return false;
+        return true;
+      }).sort((a, b) => b.pct - a.pct || b.currVal - a.currVal);
+
+      const withGrowthCount = growthList.filter(x => x.currVal > x.prevVal).length;
+      const growthSharePct = growthList.length > 0 ? Math.round((withGrowthCount / growthList.length) * 100) : 0;
+      const badgesEl = document.getElementById('supGrowthSummaryBadges');
+      if (badgesEl) {
+        badgesEl.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">Tiendas c/ crecimiento: ${withGrowthCount}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy-900">Total tiendas: ${growthList.length}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-300 text-navy-950 font-black">TTL Crecimiento: ${growthSharePct}%</span>
+        `;
+      }
+
+      document.getElementById('supGrowthTableBody').innerHTML = growthList.map(g => {
+        const light = g.pct > 0 ? '🟢' : (g.pct === 0 ? '🟡' : '🔴');
+        const pctCls = g.pct > 0 ? 'text-emerald-600' : (g.pct === 0 ? 'text-amber-600' : 'text-rose-600');
+        const fmtVal = (v) => v === 0 ? '—' : (isMoney ? fmtMXN.format(v) : fmtInt.format(v));
+        return `<tr class="hover:bg-teal-50/30">
+          <td class="py-2 px-3 font-mono font-extrabold text-teal-700 border-r border-slate-200">${g.id}</td>
+          <td class="py-2 px-3 font-extrabold text-navy-900 border-r border-slate-200">${g.name}</td>
+          <td class="py-2 px-3 text-right text-slate-600 font-semibold border-r border-slate-200">${fmtVal(g.prevVal)}</td>
+          <td class="py-2 px-3 text-right font-extrabold text-navy-900 border-r border-slate-200">${fmtVal(g.currVal)}</td>
+          <td class="py-2 px-3 text-center border-r border-slate-200">${light}</td>
+          <td class="py-2 px-3 text-right font-extrabold border-r border-slate-200 ${pctCls}">${g.pct >= 0 ? '▲' : '▼'} ${g.pct}%</td>
+          <td class="py-2 px-4 font-bold text-slate-700">${g.supName}</td>
+        </tr>`;
+      }).join('') || `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin registros comparativos</td></tr>`;
+
+      // Matriz Tienda × Modelo
+      const modCols = modelsArr.map(x => x[0]);
+      const matContainer = document.getElementById('supStoreModelMatrixContainer');
+      if (matContainer) {
+        if (!storesArr.length || !modCols.length) {
+          matContainer.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Sin datos para construir matriz</div>`;
+        } else {
+          const cellMap = new Map();
+          rows.forEach(r => {
+            const sk = r.storeId || r.storeName;
+            const k = `${sk}||${r.model}`;
+            cellMap.set(k, (cellMap.get(k) || 0) + (isMoney ? r.amount : r.units));
+          });
+          matContainer.innerHTML = `
+            <table class="min-w-full w-max text-[11px] border-collapse tabular-nums">
+              <thead>
+                <tr class="bg-[#0B1933] text-white font-extrabold uppercase text-[10px]">
+                  <th class="py-2 px-3 text-left sticky left-0 bg-[#0B1933] z-20 border-r border-slate-700">Tienda / Sucursal</th>
+                  ${modCols.map(m => `<th class="py-2 px-2.5 text-right border-r border-slate-700/70">${m}</th>`).join('')}
+                  <th class="py-2 px-3 text-right bg-[#007D84]">Total</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${storesArr.map(st => {
+                  const sk = st.id !== '—' ? st.id : st.name;
+                  const rowTot = isMoney ? st.amt : st.pcs;
+                  return `<tr class="hover:bg-teal-50/30">
+                    <td class="py-2 px-3 font-extrabold text-navy-900 sticky left-0 bg-white z-10 border-r border-slate-200">#${st.id} ${st.name}</td>
+                    ${modCols.map(m => {
+                      const val = cellMap.get(`${sk}||${m}`) || 0;
+                      return `<td class="py-2 px-2.5 text-right border-r border-slate-100 ${val ? 'font-bold text-navy-900' : 'text-slate-300'}">${val ? (isMoney ? fmtMXN.format(val) : fmtInt.format(val)) : '—'}</td>`;
+                    }).join('')}
+                    <td class="py-2 px-3 text-right font-black bg-slate-50 text-navy-900">${isMoney ? fmtMXN.format(rowTot) : fmtInt.format(rowTot)}</td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          `;
+        }
+      }
+
+      // Detalle
+      document.getElementById('supDetailCountBadge').textContent = `${fmtInt.format(rows.length)} registros`;
+      document.getElementById('supDetailTableBody').innerHTML = [...rows]
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .slice(0, 400)
+        .map(r => `<tr class="hover:bg-teal-50/30">
+          <td class="py-2 px-3 font-mono text-slate-600 border-r border-slate-200">${r.date}</td>
+          <td class="py-2 px-3 font-mono font-extrabold text-teal-700 border-r border-slate-200">${r.storeId || '—'}</td>
+          <td class="py-2 px-3 font-bold text-navy-900 border-r border-slate-200">${r.storeName || '—'}</td>
+          <td class="py-2 px-3 text-slate-600 border-r border-slate-200">${r.zone || '—'}</td>
+          <td class="py-2 px-3 border-r border-slate-200">${r.productType || 'COLCHÓN'}</td>
+          <td class="py-2 px-3 border-r border-slate-200"><strong>${r.model}</strong> <span class="text-slate-400">${r.size}</span></td>
+          <td class="py-2 px-3 text-right font-bold text-navy-900 border-r border-slate-200">${fmtInt.format(r.units)}</td>
+          <td class="py-2 px-3 text-right font-extrabold text-navy-900">${fmtMXN.format(r.amount)}</td>
+        </tr>`).join('') || `<tr><td colspan="8" class="py-6 text-center text-slate-400">Sin registros Sell Out GNC</td></tr>`;
+    }
+
     function renderActiveModule() {
       const emptyBanner = document.getElementById('emptyDataBanner');
       if (allRecords.length === 0 && activeModule !== 'excel' && activeModule !== 'share') {
@@ -2220,6 +2693,7 @@
       else if (activeModule === 'clientes') renderClientsModule();
       else if (activeModule === 'modelos') renderModelsZonesModule();
       else if (activeModule === 'fecha') renderDateQueryModule();
+      else if (activeModule === 'supervisores') renderSupervisoresModule();
     }
 
     // ---------------------------------------------------------
@@ -3027,7 +3501,7 @@
       return !n || n === 'total' || n === 'tot' || n.includes('total registrado') || n.includes('total general') || n.includes('subtotal') || n.startsWith('total ');
     }
 
-    function processLoadedBrandLogo(imgEl, isAppIcon = false) {
+    window.processLoadedBrandLogo = function(imgEl, isAppIcon = false) {
       if (!imgEl || !imgEl.src || imgEl.dataset.bgCleaned === '1') return;
       imgEl.dataset.bgCleaned = '1';
 
@@ -3171,7 +3645,7 @@
           imgEl.src = cleanUrl;
         }
       } catch (err) {}
-    }
+    };
 
     async function extractEmbeddedLogosFromWorkbook(arrayBuffer, wb) {
       const extracted = {};
@@ -3629,7 +4103,7 @@
         const defaultFile = getDefaultBrandLogoFile(c.id, c.name);
         const logoSrc = embeddedLogo || (defaultFile ? `./${encodeURI(defaultFile)}` : '');
         const logoHtml = logoSrc
-          ? `<img src="${logoSrc}" alt="${c.name}" onload="processLoadedBrandLogo(this)" onerror="this.style.display='none'" class="max-h-10 max-w-[92px] w-auto h-auto object-contain" />`
+          ? `<img src="${logoSrc}" alt="${c.name}" onload="if(window.processLoadedBrandLogo) processLoadedBrandLogo(this)" onerror="this.style.display='none'" class="max-h-10 max-w-[92px] w-auto h-auto object-contain" />`
           : `<span class="text-[9px] font-black tracking-tight text-slate-400 uppercase text-center leading-tight px-1">${c.name.slice(0, 10)}</span>`;
 
         return `
