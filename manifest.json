@@ -1,8 +1,8 @@
 {
-  "name": "ColchoBoard | Colchones América",
+  "name": "ColchoBoard • Colchones América",
   "short_name": "ColchoBoard",
-  "description": "Inteligencia Comercial Sell In, Sell Out, Share & Supervisores • Colchones América",
-  "start_url": "./index.html",
+  "description": "Inteligencia Comercial Sell In, Sell Out y Share • Colchones América",
+  "start_url": "./index.html?v=3.23.2",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
@@ -10,13 +10,13 @@
   "theme_color": "#0B1117",
   "icons": [
     {
-      "src": "./ColchoBoard_icon_app_8.png?v=3240",
+      "src": "./ColchoBoard_icon_app_8.png?v=3232",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "./ColchoBoard_icon_app_8.png?v=3240",
+      "src": "./ColchoBoard_icon_app_8.png?v=3232",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
