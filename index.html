@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.24.0 | Colchones América</title>
+  <title>ColchoBoard v3.23.2 | Colchones América</title>
 
-  <link rel="manifest" href="./manifest.json?v=3240" />
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3240" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3240" />
+  <link rel="manifest" href="./manifest.json?v=3232" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3232" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3232" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -89,9 +89,9 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div id="loginAppLogoContainer" class="w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10">
-          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3240" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3232" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.24.0</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.23.2</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -134,7 +134,7 @@
     <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-[#0B1117] px-5 py-4 text-white flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <img src="./ColchoBoard_icon_app_8.png?v=3240" alt="ColchoBoard" onerror="handleAppIconFallback(this)" class="w-9 h-9 rounded-xl object-cover" />
+          <img src="./ColchoBoard_icon_app_8.png?v=3230" alt="ColchoBoard" class="w-9 h-9 rounded-xl object-cover" />
           <div>
             <h3 class="text-sm font-black leading-tight">Instalar ColchoBoard</h3>
             <p class="text-[10px] text-teal-400 font-semibold">Acceso directo en pantalla de inicio</p>
@@ -168,13 +168,13 @@
 
     <!-- Sidebar Izquierdo -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-[#0B1117] text-slate-300 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 border-r border-slate-800/80">
-      <div class="overflow-y-auto no-scrollbar">
+      <div>
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
           <div id="sidebarAppLogoContainer" class="w-10 h-10 shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-[#0B1117] ring-1 ring-white/10">
-            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3240" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3232" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.24.0</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.23.2</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -189,57 +189,48 @@
         </div>
 
         <nav class="p-3 space-y-1">
-          <button onclick="switchModule('resumen')" data-nav="resumen" class="nav-btn full-access-nav w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600/15 text-white border border-blue-500/30 transition text-left">
+          <button onclick="switchModule('resumen')" data-nav="resumen" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600/15 text-white border border-blue-500/30 transition text-left">
             <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
             <span class="truncate">Dashboard Ejecutivo</span>
           </button>
 
-          <button onclick="switchModule('scorecard')" data-nav="scorecard" class="nav-btn full-access-nav w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+          <button onclick="switchModule('scorecard')" data-nav="scorecard" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
             <svg class="w-4 h-4 text-lime-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
             <span class="truncate">Scorecard</span>
           </button>
 
-          <button onclick="switchModule('share')" data-nav="share" class="nav-btn full-access-nav w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+          <button onclick="switchModule('share')" data-nav="share" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
             <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" /></svg>
             <span class="truncate">Share</span>
           </button>
 
-          <button onclick="switchModule('matriz')" data-nav="matriz" class="nav-btn full-access-nav w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+          <button onclick="switchModule('matriz')" data-nav="matriz" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
             <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M9 4v16M15 4v16M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z" /></svg>
             <span class="truncate">Matriz Dinámica</span>
             <span class="ml-auto px-1.5 py-0.5 text-[9px] font-extrabold rounded bg-teal-500/20 text-teal-300 border border-teal-500/30 shrink-0">BI</span>
           </button>
 
-          <button onclick="switchModule('clientes')" data-nav="clientes" class="nav-btn full-access-nav w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+          <button onclick="switchModule('clientes')" data-nav="clientes" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
             <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
             <span class="truncate">Clientes & Tiendas</span>
           </button>
 
-          <button onclick="switchModule('modelos')" data-nav="modelos" class="nav-btn full-access-nav w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+          <button onclick="switchModule('modelos')" data-nav="modelos" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
             <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
             <span class="truncate">Modelos & Zonas</span>
           </button>
 
-          <button onclick="switchModule('fecha')" data-nav="fecha" class="nav-btn full-access-nav w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+          <button onclick="switchModule('fecha')" data-nav="fecha" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
             <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
             <span class="truncate">Consulta por Fecha</span>
           </button>
 
-          <div id="sidebarAdminBlock" class="full-access-nav pt-3 mt-2 border-t border-slate-800/80 space-y-1">
+          <div id="sidebarAdminBlock" class="pt-3 mt-2 border-t border-slate-800/80 space-y-1">
             <p class="px-3.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 text-left">Administración</p>
-            <button onclick="switchModule('excel')" data-nav="excel" class="nav-btn full-access-nav w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+            <button onclick="switchModule('excel')" data-nav="excel" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
               <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
               <span class="truncate">Cargar Excel</span>
               <span class="ml-auto px-1.5 py-0.5 text-[9px] font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">.XLSX</span>
-            </button>
-          </div>
-
-          <div id="sidebarSupervisoresBlock" class="pt-3 mt-2 border-t border-slate-800/80 space-y-1">
-            <p class="px-3.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 text-left">Operación POS GNC</p>
-            <button onclick="switchModule('supervisores')" data-nav="supervisores" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
-              <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-              <span class="truncate">Supervisores</span>
-              <span class="ml-auto px-1.5 py-0.5 text-[9px] font-extrabold rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 shrink-0">GNC</span>
             </button>
           </div>
         </nav>
@@ -320,7 +311,7 @@
             </div>
           </div>
 
-          <!-- Barra de Filtros Globales con Búsqueda Rápida en Cliente y Agente -->
+          <!-- Barra de Filtros Globales con Búsqueda Rápida en Cliente y Agente (Adaptable iPad/Móvil) -->
           <div id="globalFilterBar" class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2 pt-2 border-t border-slate-100">
             <select id="filterYear" onchange="applyGlobalFilters()" class="w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="2026">Año: 2026</option>
@@ -342,12 +333,12 @@
               <option value="12">Diciembre</option>
             </select>
 
-            <select id="filterSegment" onchange="applyGlobalFilters()" class="sup-hide-filter w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <select id="filterSegment" onchange="applyGlobalFilters()" class="w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="ALL">Segmento: Todos</option>
             </select>
 
             <!-- Buscador + Desplegable de Cliente -->
-            <div class="sup-hide-filter relative min-w-0" id="clientComboWrapper">
+            <div class="relative min-w-0" id="clientComboWrapper">
               <input type="hidden" id="filterClient" value="ALL" />
               <div class="relative flex items-center">
                 <input type="text" id="filterClientSearch" autocomplete="off" placeholder="Cliente: Todos"
@@ -367,7 +358,7 @@
             </select>
 
             <!-- Buscador + Desplegable de Agente -->
-            <div class="sup-hide-filter relative min-w-0" id="agentComboWrapper">
+            <div class="relative min-w-0" id="agentComboWrapper">
               <input type="hidden" id="filterAgent" value="ALL" />
               <div class="relative flex items-center">
                 <input type="text" id="filterAgentSearch" autocomplete="off" placeholder="Agente: Todos"
@@ -393,7 +384,7 @@
             <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black text-sm">!</span>
             <div>
               <p class="text-xs font-extrabold text-amber-950">Base de datos vacía — No se muestran cifras inventadas</p>
-              <p class="text-[11px] text-amber-800">Carga tu archivo Excel (.xlsx) para poblar automáticamente Sell In, Sell Out, Scorecard, Share, Supervisores y Logos.</p>
+              <p class="text-[11px] text-amber-800">Carga tu archivo Excel (.xlsx) para poblar automáticamente Sell In, Sell Out, Scorecard, Share y Logos.</p>
             </div>
           </div>
           <button id="emptyBannerExcelBtn" onclick="switchModule('excel')" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition">
@@ -409,6 +400,7 @@
 
             <!-- COLUMNA 1: SELL IN -->
             <div class="flex flex-col gap-5">
+              <!-- Bloque Superior (KPIs + Barras = 388px en escritorio) -->
               <div class="flex flex-col gap-4 lg:h-[388px]">
                 <div class="grid grid-cols-2 gap-3.5 shrink-0">
                   <div class="rounded-2xl p-4 bg-gradient-to-br from-[#00999E] to-[#007D84] text-white shadow-sm">
@@ -432,6 +424,7 @@
                 </div>
               </div>
 
+              <!-- Bloque Inferior Dona 1 (292px simétrico) -->
               <div class="bg-white rounded-2xl p-4 border-2 border-[#A7F3D0] shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-[#007D84]">Sell In Share × Modelo (Pcs)</h3>
@@ -447,6 +440,7 @@
 
             <!-- COLUMNA 2: SELL OUT -->
             <div class="flex flex-col gap-5">
+              <!-- Bloque Superior (KPIs + Barras = 388px en escritorio) -->
               <div class="flex flex-col gap-4 lg:h-[388px]">
                 <div class="grid grid-cols-2 gap-3.5 shrink-0">
                   <div class="rounded-2xl p-4 bg-[#0B1933] text-white shadow-sm">
@@ -470,6 +464,7 @@
                 </div>
               </div>
 
+              <!-- Bloque Inferior Dona 2 (292px simétrico) -->
               <div class="bg-[#0B1933] rounded-2xl p-4 text-white shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-sky-300">Sell Out Share × Modelo (Pcs)</h3>
@@ -485,6 +480,7 @@
 
             <!-- COLUMNA 3: ACUMULADOS ANUALES YoY + DESEMPEÑO POR ZONA -->
             <div class="flex flex-col gap-5">
+              <!-- Bloque Superior Acumulados Anuales YoY (388px exactos igualando bloques izquierdos) -->
               <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs lg:h-[388px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Acumulados Anuales YoY</h3>
@@ -532,6 +528,7 @@
                 </div>
               </div>
 
+              <!-- Bloque Inferior Dona 3: Desempeño por Zona (292px exactos igualando donas izquierdas) -->
               <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Desempeño por Zona (Pcs)</h3>
@@ -833,7 +830,9 @@
             </div>
           </div>
 
-          <!-- GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN -->
+          <!-- ======================================================= -->
+          <!-- NUEVA GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN         -->
+          <!-- ======================================================= -->
           <div id="sellInShareAnalyticsCard" class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
             <div class="bg-gradient-to-r from-[#007D84] to-[#00999E] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -848,6 +847,7 @@
               </div>
             </div>
 
+            <!-- Barra de Filtros Propios y Coherentes para Participación Sell In -->
             <div class="no-snapshot px-6 py-3.5 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
               <div>
                 <label class="block text-[10px] font-extrabold uppercase text-teal-800 mb-1">Agrupar Participación</label>
@@ -919,6 +919,7 @@
               </div>
             </div>
 
+            <!-- Cuerpo Principal: Dona Grande + Tabla Desglose -->
             <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div class="lg:col-span-6 flex flex-col items-center justify-center">
                 <div class="relative w-full h-[380px] sm:h-[420px] max-w-[440px]">
@@ -980,6 +981,7 @@
               </div>
             </div>
 
+            <!-- Filtros directos de Año, Mes y Tipo de Producto para la Matriz -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
               <div>
                 <label class="block text-[10px] font-bold uppercase text-teal-700 mb-1">Año en Matriz</label>
@@ -1017,6 +1019,7 @@
               </div>
             </div>
 
+            <!-- Selectores Simétricos de Filas y Columnas -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
               <div>
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Filas (Agrupar por)</label>
@@ -1316,235 +1319,6 @@
           </div>
         </section>
 
-        <!-- ======================================================= -->
-        <!-- MÓDULO 9: SUPERVISORES (SELL OUT GNC)                   -->
-        <!-- ======================================================= -->
-        <section id="module-supervisores" class="module-section hidden space-y-5">
-          <!-- Encabezado y Selector de Supervisor -->
-          <div class="bg-[#0B1933] text-white rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-cyan-400/20 text-cyan-300 border border-cyan-400/30">SELL OUT POS</span>
-                <h2 class="text-sm sm:text-base font-black tracking-tight">Supervisores • 314116 GRUPO NACIONAL COLCHONERO</h2>
-                <span id="supPeriodPill" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white/10 text-teal-300">Año 2026</span>
-              </div>
-              <p class="text-xs text-slate-300 mt-0.5">Seguimiento exclusivo de desplazamiento en piso de venta Super Colchones (GNC)</p>
-            </div>
-            <div class="no-snapshot flex flex-wrap items-center gap-2">
-              <label for="supGlobalSelect" class="text-[11px] font-bold text-slate-300">Supervisor:</label>
-              <select id="supGlobalSelect" onchange="syncSupervisorFilter(this.value)" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-extrabold focus:outline-none focus:ring-2 focus:ring-teal-400">
-                <option value="ALL" class="text-navy-900">Todos (Israel & Jonathan)</option>
-                <option value="ISRAEL SOLANO" class="text-navy-900">ISRAEL SOLANO</option>
-                <option value="JONATHAN MORALES" class="text-navy-900">JONATHAN MORALES</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- 4 KPIs Superiores -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Venta Sell Out GNC ($)</span>
-                <span id="supKpiMxnGrowth" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700">+0% vs 2025</span>
-              </div>
-              <p id="supKpiMxnVal" class="text-xl sm:text-2xl font-black text-navy-900 mt-1.5">$0</p>
-              <p id="supKpiMxnPrev" class="text-[11px] font-semibold text-slate-500 mt-0.5">2025: $0</p>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Desplazamiento Piezas</span>
-                <span id="supKpiPcsGrowth" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700">+0% vs 2025</span>
-              </div>
-              <p id="supKpiPcsVal" class="text-xl sm:text-2xl font-black text-teal-700 mt-1.5">0</p>
-              <p id="supKpiPcsPrev" class="text-[11px] font-semibold text-slate-500 mt-0.5">2025: 0 pzas</p>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Ticket Promedio POS</span>
-              <p id="supKpiTicketVal" class="text-xl sm:text-2xl font-black text-navy-900 mt-1.5">$0</p>
-              <p class="text-[11px] font-semibold text-slate-500 mt-0.5">Promedio por pieza vendida</p>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Sucursales Activas & Líder</span>
-              <p id="supKpiStoresVal" class="text-xl sm:text-2xl font-black text-navy-900 mt-1.5">0 tiendas</p>
-              <p id="supKpiTopZone" class="text-[11px] font-extrabold text-teal-700 mt-0.5 truncate">Zona líder: —</p>
-            </div>
-          </div>
-
-          <!-- Navegación de 5 Sub-pestañas -->
-          <div class="no-snapshot bg-white rounded-2xl p-2 border border-slate-200/90 shadow-xs flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="switchSupervisorTab('modelos')" data-suptab="modelos" class="sup-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#0B1933] text-white transition">
-              1. Resumen & Modelos
-            </button>
-            <button type="button" onclick="switchSupervisorTab('ranking')" data-suptab="ranking" class="sup-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
-              2. Ranking Tiendas
-            </button>
-            <button type="button" onclick="switchSupervisorTab('yoy')" data-suptab="yoy" class="sup-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
-              3. Comparativo 2025 vs 2026 por Tienda
-            </button>
-            <button type="button" onclick="switchSupervisorTab('zonas')" data-suptab="zonas" class="sup-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
-              4. Zonas
-            </button>
-            <button type="button" onclick="switchSupervisorTab('detalle')" data-suptab="detalle" class="sup-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
-              5. Detalle
-            </button>
-          </div>
-
-          <!-- TAB 1: RESUMEN & MODELOS -->
-          <div id="supPanel-modelos" class="sup-tab-panel grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col justify-between">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Share × Modelo GNC — Piezas (PCS)</h3>
-                <span id="supModelPcsBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-50 text-teal-700">0 pcs</span>
-              </div>
-              <div class="flex flex-col sm:flex-row items-center gap-4 my-auto">
-                <div class="relative h-[240px] w-full sm:w-1/2 shrink-0">
-                  <canvas id="chartSupModelPcsDonut"></canvas>
-                </div>
-                <div id="legendSupModelPcsDonut" class="w-full sm:w-1/2 space-y-1.5 text-xs max-h-[240px] overflow-y-auto pr-1"></div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col justify-between">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Share × Modelo GNC — Importe ($ MXN)</h3>
-                <span id="supModelMxnBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-700">$0</span>
-              </div>
-              <div class="flex flex-col sm:flex-row items-center gap-4 my-auto">
-                <div class="relative h-[240px] w-full sm:w-1/2 shrink-0">
-                  <canvas id="chartSupModelMxnDonut"></canvas>
-                </div>
-                <div id="legendSupModelMxnDonut" class="w-full sm:w-1/2 space-y-1.5 text-xs max-h-[240px] overflow-y-auto pr-1"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 2: RANKING TIENDAS -->
-          <div id="supPanel-ranking" class="sup-tab-panel hidden bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-navy-900">Ranking de Tiendas GNC por # de Sucursal (Sell Out)</h3>
-              <span id="supRankingCountBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-700">0 sucursales</span>
-            </div>
-            <div class="overflow-x-auto max-h-[540px]">
-              <table class="w-full text-left border-collapse text-xs tabular-nums">
-                <thead>
-                  <tr class="bg-[#0B1933] text-white text-[10px] font-extrabold uppercase tracking-wider sticky top-0 z-10">
-                    <th class="py-2.5 px-3 text-center border-r border-slate-700/80 w-12">#</th>
-                    <th class="py-2.5 px-3 border-r border-slate-700/80"># Sucursal</th>
-                    <th class="py-2.5 px-4 border-r border-slate-700/80">Nombre de Tienda</th>
-                    <th class="py-2.5 px-3 border-r border-slate-700/80">Zona</th>
-                    <th class="py-2.5 px-3 text-right border-r border-slate-700/80">Piezas (PCS)</th>
-                    <th class="py-2.5 px-4 text-right text-sky-300 border-r border-slate-700/80">Importe ($ MXN)</th>
-                    <th class="py-2.5 px-4 text-right text-teal-300">Share (%)</th>
-                  </tr>
-                </thead>
-                <tbody id="supRankingTableBody" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- TAB 3: COMPARATIVO 2025 VS 2026 POR TIENDA -->
-          <div id="supPanel-yoy" class="sup-tab-panel hidden bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 id="supYoyHeading" class="text-sm font-extrabold text-navy-900">Comparativo 2025 vs 2026 por Tienda (GNC Sell Out)</h3>
-                <p class="text-[11px] text-slate-500">Semáforo de desempeño por sucursal y supervisor asignado</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <select id="supYoyMetricSelect" onchange="renderSupervisoresModule()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-navy-900">
-                  <option value="units" selected>Métrica: Piezas (PCS)</option>
-                  <option value="amount">Métrica: Importe ($ MXN)</option>
-                </select>
-                <select id="supYoySupervisorFilter" onchange="syncSupervisorFilter(this.value)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-navy-900">
-                  <option value="ALL">Supervisor: Todos</option>
-                  <option value="ISRAEL SOLANO">ISRAEL SOLANO</option>
-                  <option value="JONATHAN MORALES">JONATHAN MORALES</option>
-                </select>
-              </div>
-            </div>
-            <div class="overflow-x-auto max-h-[540px]">
-              <table class="w-full text-left border-collapse text-xs tabular-nums">
-                <thead>
-                  <tr class="bg-[#0B1933] text-white text-[10px] font-extrabold uppercase tracking-wider sticky top-0 z-10">
-                    <th class="py-2.5 px-3 border-r border-slate-700/80">Suc</th>
-                    <th class="py-2.5 px-4 border-r border-slate-700/80">Tienda / Sucursal</th>
-                    <th id="thSupPrevYr" class="py-2.5 px-3 text-right border-r border-slate-700/80">2025</th>
-                    <th id="thSupCurrYr" class="py-2.5 px-3 text-right text-sky-300 border-r border-slate-700/80">2026</th>
-                    <th class="py-2.5 px-3 text-center border-r border-slate-700/80">Semáforo</th>
-                    <th class="py-2.5 px-3 text-right border-r border-slate-700/80">% Crec.</th>
-                    <th class="py-2.5 px-4">Supervisor</th>
-                  </tr>
-                </thead>
-                <tbody id="supYoyTableBody" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- TAB 4: ZONAS -->
-          <div id="supPanel-zonas" class="sup-tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col justify-between">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Share GNC × Zona — Piezas (PCS)</h3>
-                <span id="supZonePcsBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-50 text-teal-700">0 pcs</span>
-              </div>
-              <div class="flex flex-col sm:flex-row items-center gap-4 my-auto">
-                <div class="relative h-[240px] w-full sm:w-1/2 shrink-0">
-                  <canvas id="chartSupZonePcsDonut"></canvas>
-                </div>
-                <div id="legendSupZonePcsDonut" class="w-full sm:w-1/2 space-y-1.5 text-xs max-h-[240px] overflow-y-auto pr-1"></div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col justify-between">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Share GNC × Zona — Importe ($ MXN)</h3>
-                <span id="supZoneMxnBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-700">$0</span>
-              </div>
-              <div class="flex flex-col sm:flex-row items-center gap-4 my-auto">
-                <div class="relative h-[240px] w-full sm:w-1/2 shrink-0">
-                  <canvas id="chartSupZoneMxnDonut"></canvas>
-                </div>
-                <div id="legendSupZoneMxnDonut" class="w-full sm:w-1/2 space-y-1.5 text-xs max-h-[240px] overflow-y-auto pr-1"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 5: DETALLE -->
-          <div id="supPanel-detalle" class="sup-tab-panel hidden bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 class="text-sm font-extrabold text-navy-900">Detalle de Movimientos Sell Out GNC</h3>
-                <p class="text-[11px] text-slate-500">Filtra por Año, Mes, Zona y Categoría en la barra superior o busca aquí por sucursal/modelo</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <input type="text" id="supDetailSearch" oninput="renderSupervisoresModule()" placeholder="Buscar sucursal, modelo..."
-                       class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-navy-900" />
-                <span id="supDetailCountBadge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">0 reg.</span>
-              </div>
-            </div>
-            <div class="overflow-x-auto max-h-[540px]">
-              <table class="w-full text-left border-collapse text-xs tabular-nums whitespace-nowrap">
-                <thead>
-                  <tr class="bg-[#0B1933] text-white text-[10px] font-extrabold uppercase tracking-wider sticky top-0 z-10">
-                    <th class="py-2.5 px-3 border-r border-slate-700/80">Fecha</th>
-                    <th class="py-2.5 px-3 border-r border-slate-700/80"># Sucursal</th>
-                    <th class="py-2.5 px-3 border-r border-slate-700/80">Tienda</th>
-                    <th class="py-2.5 px-3 border-r border-slate-700/80">Zona</th>
-                    <th class="py-2.5 px-3 border-r border-slate-700/80">Supervisor</th>
-                    <th class="py-2.5 px-3 border-r border-slate-700/80">Tipo</th>
-                    <th class="py-2.5 px-3 border-r border-slate-700/80">Modelo / Medida</th>
-                    <th class="py-2.5 px-3 text-right border-r border-slate-700/80">Piezas</th>
-                    <th class="py-2.5 px-3 text-right text-sky-300">Importe ($)</th>
-                  </tr>
-                </thead>
-                <tbody id="supDetailTableBody" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
       </main>
     </div>
   </div>
@@ -1562,11 +1336,11 @@
       { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v3240';
+    const SESSION_KEY = 'colchoboard_session_v3232';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
-    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3240';
+    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3232';
     const APP_ICON_FALLBACKS = [
-      './ColchoBoard_icon_app_8.png?v=3240',
+      './ColchoBoard_icon_app_8.png?v=3232',
       './ColchoBoard_icon_app_7.png',
       './ColchoBoard_icon_app_6.png',
       './ColchoBoard_icon_app_5.png',
@@ -1584,7 +1358,6 @@
 
     let currentUser = null;
     let activeModule = 'resumen';
-    let activeSupervisorTab = 'modelos';
     let allRecords = [];
     let masterCatalog = {
       agentByClient: {},
@@ -1717,11 +1490,6 @@
       enterAppSession(found);
     }
 
-    function isSupervisorRole(userObj) {
-      if (!userObj) return false;
-      return String(userObj.cred) === '2001' || normalizeText(userObj.role).includes('supervisor');
-    }
-
     function enterAppSession(userObj) {
       document.getElementById('loginScreen').classList.add('hidden');
       const shell = document.getElementById('appShell');
@@ -1733,18 +1501,7 @@
       document.getElementById('sidebarUserName').textContent = userObj.name;
       document.getElementById('sidebarUserCode').textContent = userObj.user;
 
-      const isSup = isSupervisorRole(userObj);
-      const canLoadExcel = !isSup && Boolean(userObj.canEdit || String(userObj.cred) === '3001' || normalizeText(userObj.role).includes('gerente'));
-
-      document.querySelectorAll('.full-access-nav').forEach(el => {
-        if (isSup) el.classList.add('hidden');
-        else el.classList.remove('hidden');
-      });
-
-      document.querySelectorAll('.sup-hide-filter').forEach(el => {
-        if (isSup) el.classList.add('hidden');
-        else el.classList.remove('hidden');
-      });
+      const canLoadExcel = Boolean(userObj.canEdit || String(userObj.cred) === '3001' || normalizeText(userObj.role).includes('gerente'));
 
       const adminBlock = document.getElementById('sidebarAdminBlock');
       const hdrExcel = document.getElementById('headerExcelBtn');
@@ -1776,17 +1533,7 @@
 
       populateFilterDropdowns();
       refreshShareSelectors();
-
-      if (isSup) {
-        document.getElementById('filterClient').value = OFFICIAL_GNC_CLIENT;
-        const supNameNorm = normalizeText(userObj.name);
-        if (supNameNorm.includes('israel')) syncSupervisorFilter('ISRAEL SOLANO');
-        else if (supNameNorm.includes('jonathan')) syncSupervisorFilter('JONATHAN MORALES');
-        else syncSupervisorFilter('ALL');
-        switchModule('supervisores');
-      } else {
-        switchModule('resumen');
-      }
+      renderActiveModule();
     }
 
     function logoutUser() {
@@ -1946,7 +1693,7 @@
     // ---------------------------------------------------------
     function normalizeText(str) {
       return String(str ?? '')
-        .normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .toLowerCase().trim();
     }
 
@@ -1972,7 +1719,7 @@
       const s = String(val ?? '').trim();
       if (!s) return '';
       if (isPureNumber(s)) return String(Number(s));
-      const m = s.match(/(?:^|(?:tda|tienda|suc|sucursal|#)\s*[-:.]?\s*)0*(\d{1,5})(?:|\s*[-–:])/i);
+      const m = s.match(/(?:^|\b(?:tda|tienda|suc|sucursal|#)\s*[-:.]?\s*)0*(\d{1,5})(?:\b|\s*[-–:])/i);
       if (m) return String(Number(m[1]));
       return '';
     }
@@ -2211,15 +1958,14 @@
     // 4. NAVEGACIÓN, COMBOS CON BÚSQUEDA Y FILTROS GLOBALES
     // ---------------------------------------------------------
     const MODULE_HEADERS = {
-      resumen:      { title: 'Dashboard Ejecutivo',  sub: 'Consulta Real Sell In y Sell Out • MXN' },
-      scorecard:    { title: 'Scorecard Comercial',  sub: 'Histórico mensual últimos 5 años • 1H, 2H, Total, Acumulado y Ticket Promedio' },
-      share:        { title: 'Share x Marca',        sub: 'Participación de mercado por cliente y marca • Mensual y Acumulado Anual' },
-      matriz:       { title: 'Matriz Dinámica BI',   sub: 'Cruces dinámicos estilo tabla dinámica Excel' },
-      clientes:     { title: 'Clientes & Tiendas',   sub: 'Desempeño por cliente, ejecutivo asignado y ranking por No. de Sucursal' },
-      modelos:      { title: 'Modelos & Zonas',      sub: 'Rentabilidad y desplazamiento por modelo y región' },
-      fecha:        { title: 'Consulta por Fecha',   sub: 'Búsqueda puntual por día exacto o periodo, # sucursal, tienda, tipo o modelo' },
-      excel:        { title: 'Cargar Excel (.xlsx)', sub: 'Importa tu template maestro ColchoBoard para actualizar el sistema' },
-      supervisores: { title: 'Supervisores GNC',     sub: 'Desplazamiento Sell Out POS • 314116 Grupo Nacional Colchonero' }
+      resumen:   { title: 'Dashboard Ejecutivo',  sub: 'Consulta Real Sell In y Sell Out • MXN' },
+      scorecard: { title: 'Scorecard Comercial',  sub: 'Histórico mensual últimos 5 años • 1H, 2H, Total, Acumulado y Ticket Promedio' },
+      share:     { title: 'Share x Marca',        sub: 'Participación de mercado por cliente y marca • Mensual y Acumulado Anual' },
+      matriz:    { title: 'Matriz Dinámica BI',   sub: 'Cruces dinámicos estilo tabla dinámica Excel' },
+      clientes:  { title: 'Clientes & Tiendas',   sub: 'Desempeño por cliente, ejecutivo asignado y ranking por No. de Sucursal' },
+      modelos:   { title: 'Modelos & Zonas',      sub: 'Rentabilidad y desplazamiento por modelo y región' },
+      fecha:     { title: 'Consulta por Fecha',   sub: 'Búsqueda puntual por día exacto o periodo, # sucursal, tienda, tipo o modelo' },
+      excel:     { title: 'Cargar Excel (.xlsx)', sub: 'Importa tu template maestro ColchoBoard para actualizar el sistema' }
     };
 
     function toggleSidebar(open) {
@@ -2230,9 +1976,6 @@
     }
 
     function switchModule(modId) {
-      if (isSupervisorRole(currentUser) && modId !== 'supervisores') {
-        modId = 'supervisores';
-      }
       activeModule = modId;
       document.querySelectorAll('.module-section').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById(`module-${modId}`);
@@ -2243,9 +1986,6 @@
           btn.className = 'nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600/15 text-white border border-blue-500/30 transition text-left';
         } else {
           btn.className = 'nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left';
-        }
-        if (isSupervisorRole(currentUser) && btn.dataset.nav !== 'supervisores') {
-          btn.classList.add('hidden');
         }
       });
 
@@ -2294,7 +2034,7 @@
 
       const rowHtml = (val, label) => {
         const active = val === currentVal;
-        return `<button type="button" onmousedown="selectSearchCombo('${type}', '${val.replace(/'/g, "\'")}', '${label.replace(/'/g, "\'")}')"
+        return `<button type="button" onmousedown="selectSearchCombo('${type}', '${val.replace(/'/g, "\\'")}', '${label.replace(/'/g, "\\'")}')"
                   class="w-full text-left px-3 py-1.5 hover:bg-teal-50 flex items-center justify-between gap-2 ${active ? 'bg-teal-50/80 font-extrabold text-teal-800' : 'text-slate-700 font-semibold'}">
                   <span class="truncate">${label}</span>
                   ${active ? '<span class="text-teal-600 font-black">✓</span>' : ''}
@@ -2322,10 +2062,7 @@
     });
 
     function populateFilterDropdowns() {
-      const visibleCount = isSupervisorRole(currentUser)
-        ? allRecords.filter(r => r.channel === 'SELL_OUT' && r.client === OFFICIAL_GNC_CLIENT).length
-        : allRecords.length;
-      document.getElementById('sidebarRecordCount').textContent = fmtInt.format(visibleCount);
+      document.getElementById('sidebarRecordCount').textContent = fmtInt.format(allRecords.length);
 
       const years = [...new Set(allRecords.map(r => r.year).filter(y => y >= 2018 && y <= 2100))].sort((a, b) => b - a);
       const clients = [...new Set([
@@ -2428,9 +2165,7 @@
     function getFilteredRecords(overrides = {}) {
       const f = { ...getGlobalFilters(), ...overrides };
       const catalogAgents = masterCatalog.agentByClient || {};
-      const isSup = isSupervisorRole(currentUser);
       return allRecords.filter(r => {
-        if (isSup && (r.channel !== 'SELL_OUT' || r.client !== OFFICIAL_GNC_CLIENT)) return false;
         if (f.year !== 'ALL' && String(r.year) !== String(f.year)) return false;
         if (f.month !== 'ALL' && String(r.month) !== String(f.month)) return false;
         if (f.segment !== 'ALL' && r.segment !== f.segment) return false;
@@ -2456,7 +2191,7 @@
     function resetGlobalFilters() {
       document.getElementById('filterMonth').value = 'ALL';
       document.getElementById('filterSegment').value = 'ALL';
-      document.getElementById('filterClient').value = isSupervisorRole(currentUser) ? OFFICIAL_GNC_CLIENT : 'ALL';
+      document.getElementById('filterClient').value = 'ALL';
       document.getElementById('filterClientSearch').value = '';
       document.getElementById('filterZone').value = 'ALL';
       document.getElementById('filterCategory').value = 'ALL';
@@ -2485,7 +2220,6 @@
       else if (activeModule === 'clientes') renderClientsModule();
       else if (activeModule === 'modelos') renderModelsZonesModule();
       else if (activeModule === 'fecha') renderDateQueryModule();
-      else if (activeModule === 'supervisores') renderSupervisoresModule();
     }
 
     // ---------------------------------------------------------
@@ -3048,7 +2782,7 @@
     }
 
     // ---------------------------------------------------------
-    // 7. MÓDULO 2: SCORECARD COMERCIAL
+    // 7. MÓDULO 2: SCORECARD COMERCIAL (SIMÉTRICO Y REFINADO)
     // ---------------------------------------------------------
     function renderScorecardModule() {
       const f = getGlobalFilters();
@@ -3931,7 +3665,7 @@
     }
 
     // ---------------------------------------------------------
-    // 8B. GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN
+    // 8B. GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN (DONA GRANDE)
     // ---------------------------------------------------------
     let lastSellInShareSummary = null;
     const PALETTE_SELL_IN_SHARE = [
@@ -4200,7 +3934,7 @@
       let detectedYear = 2026;
       for (let i = 0; i < Math.min(6, aoa.length); i++) {
         for (const c of (aoa[i] || [])) {
-          const ym = String(c ?? '').match(/(202[0-9])/);
+          const ym = String(c ?? '').match(/\b(202[0-9])\b/);
           if (ym) { detectedYear = Number(ym[1]); break; }
         }
       }
@@ -4397,12 +4131,12 @@
 
           if (!isShareCard) {
             clonedRoot.style.padding = '20px';
-            clonedRoot.querySelectorAll('.xl\:grid-cols-12').forEach(g => {
+            clonedRoot.querySelectorAll('.xl\\:grid-cols-12').forEach(g => {
               g.style.display = 'grid';
               g.style.gridTemplateColumns = 'repeat(12, minmax(0, 1fr))';
               g.style.gap = '16px';
             });
-            clonedRoot.querySelectorAll('.xl\:col-span-4').forEach(col => {
+            clonedRoot.querySelectorAll('.xl\\:col-span-4').forEach(col => {
               col.style.gridColumn = 'span 4 / span 4';
             });
           }
@@ -4802,9 +4536,8 @@
     function exportPivotToCSV() {
       if (!currentUser || !currentUser.canDownload) return showToast('Tu perfil no tiene permiso de descarga.');
       if (!lastPivotExportMatrix.length) return showToast('No hay datos para exportar');
-      const csv = lastPivotExportMatrix.map(row => row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('
-');
-      downloadBlob(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' }), 'Matriz_Dinamica_ColchoBoard.csv');
+      const csv = lastPivotExportMatrix.map(row => row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadBlob(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }), 'Matriz_Dinamica_ColchoBoard.csv');
     }
 
     // ---------------------------------------------------------
@@ -5026,392 +4759,12 @@
       if (!rows.length) return showToast('Sin registros para exportar');
       const header = ['Fecha', 'Flujo', 'Cliente', 'Agente', 'No. Sucursal', 'Nombre de Tienda', 'Zona', 'Tipo', 'Modelo', 'Medida', 'Piezas', 'Importe'];
       const csv = [header, ...rows.map(r => [r.date, r.channel, r.client, r.agent || catalogAgents[r.client] || '', r.storeId || '', r.storeName || '', r.zone || '', r.productType || 'COLCHÓN', r.model, r.size, r.units, r.amount])]
-        .map(line => line.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('
-');
-      downloadBlob(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' }), 'Consulta_Fecha_ColchoBoard.csv');
+        .map(line => line.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadBlob(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }), 'Consulta_Fecha_ColchoBoard.csv');
     }
 
     // ---------------------------------------------------------
-    // 10B. MÓDULO 9: SUPERVISORES (SELL OUT GNC)
-    // ---------------------------------------------------------
-    function resolveSupervisorForStore(storeId, zoneName, explicitSup = '') {
-      const rawSup = cleanZoneText(explicitSup);
-      if (rawSup.includes('ISRAEL')) return 'ISRAEL SOLANO';
-      if (rawSup.includes('JONA')) return 'JONATHAN MORALES';
-
-      const dirEntry = storeId ? (masterCatalog.storesById || {})[String(storeId)] : null;
-      if (dirEntry && dirEntry.supervisor) {
-        const dirSup = cleanZoneText(dirEntry.supervisor);
-        if (dirSup.includes('ISRAEL')) return 'ISRAEL SOLANO';
-        if (dirSup.includes('JONA')) return 'JONATHAN MORALES';
-      }
-
-      const zNorm = normalizeText(zoneName || (dirEntry && dirEntry.zone) || '');
-      if (zNorm.includes('vallarta') || zNorm.includes('tepic') || zNorm.includes('culiacan') || zNorm.includes('mazatlan') || zNorm.includes('mochis') || zNorm.includes('sinaloa') || zNorm.includes('nayarit') || zNorm.includes('foranea') || zNorm.includes('pacifico')) {
-        return 'JONATHAN MORALES';
-      }
-      return 'ISRAEL SOLANO';
-    }
-
-    function syncSupervisorFilter(supVal) {
-      const selTop = document.getElementById('supGlobalSelect');
-      const selYoy = document.getElementById('supYoySupervisorFilter');
-      if (selTop && selTop.value !== supVal) selTop.value = supVal;
-      if (selYoy && selYoy.value !== supVal) selYoy.value = supVal;
-      if (activeModule === 'supervisores') renderSupervisoresModule();
-    }
-
-    function switchSupervisorTab(tabId) {
-      activeSupervisorTab = tabId;
-      document.querySelectorAll('.sup-tab-panel').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`supPanel-${tabId}`)?.classList.remove('hidden');
-
-      document.querySelectorAll('.sup-tab-btn').forEach(btn => {
-        if (btn.dataset.suptab === tabId) {
-          btn.className = 'sup-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#0B1933] text-white transition';
-        } else {
-          btn.className = 'sup-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition';
-        }
-      });
-      renderSupervisoresModule();
-    }
-
-    function renderSupervisoresModule() {
-      const f = getGlobalFilters();
-      const currYr = Number(f.year);
-      const prevYr = currYr - 1;
-      const supFilter = document.getElementById('supGlobalSelect')?.value || 'ALL';
-
-      const mLabel = f.month === 'ALL' ? `Año ${currYr}` : `${MONTH_NAMES_ES[Number(f.month)]} ${currYr}`;
-      const pill = document.getElementById('supPeriodPill');
-      if (pill) pill.textContent = mLabel;
-
-      const enrichGncSellOut = (rows) => rows
-        .filter(r => r.channel === 'SELL_OUT' && r.client === OFFICIAL_GNC_CLIENT)
-        .map(r => {
-          const sId = r.storeId || '';
-          const dir = sId ? (masterCatalog.storesById || {})[sId] : null;
-          const cleanStoreName = dir ? dir.storeName : (r.storeName || (sId ? `Sucursal ${sId}` : 'Sin Sucursal'));
-          const cleanZone = (dir && isValidZoneName(dir.zone)) ? dir.zone : (isValidZoneName(r.zone) ? r.zone : 'SIN ZONA');
-          const supervisor = resolveSupervisorForStore(sId, cleanZone, r.supervisor || (dir && dir.supervisor) || '');
-          return { ...r, storeId: sId, storeName: cleanStoreName, zone: cleanZone, supervisor };
-        })
-        .filter(r => supFilter === 'ALL' || r.supervisor === supFilter);
-
-      const baseCurrRaw = allRecords.filter(r => {
-        if (String(r.year) !== String(currYr)) return false;
-        if (f.month !== 'ALL' && String(r.month) !== String(f.month)) return false;
-        if (f.zone !== 'ALL' && r.zone !== f.zone) return false;
-        if (f.category !== 'ALL' && (r.category || 'COLCHONES') !== f.category) return false;
-        return true;
-      });
-      const basePrevRaw = allRecords.filter(r => {
-        if (String(r.year) !== String(prevYr)) return false;
-        if (f.month !== 'ALL' && String(r.month) !== String(f.month)) return false;
-        if (f.zone !== 'ALL' && r.zone !== f.zone) return false;
-        if (f.category !== 'ALL' && (r.category || 'COLCHONES') !== f.category) return false;
-        return true;
-      });
-
-      const currRows = enrichGncSellOut(baseCurrRaw);
-      const prevRows = enrichGncSellOut(basePrevRaw);
-
-      const currAmt = currRows.reduce((s, r) => s + r.amount, 0);
-      const currPcs = currRows.reduce((s, r) => s + r.units, 0);
-      const prevAmt = prevRows.reduce((s, r) => s + r.amount, 0);
-      const prevPcs = prevRows.reduce((s, r) => s + r.units, 0);
-
-      const gAmt = prevAmt > 0 ? Math.round(((currAmt - prevAmt) / prevAmt) * 100) : (currAmt > 0 ? 100 : 0);
-      const gPcs = prevPcs > 0 ? Math.round(((currPcs - prevPcs) / prevPcs) * 100) : (currPcs > 0 ? 100 : 0);
-
-      document.getElementById('supKpiMxnVal').textContent = fmtMXN.format(currAmt);
-      document.getElementById('supKpiMxnPrev').textContent = `${prevYr}: ${fmtMXN.format(prevAmt)}`;
-      const elKpiMxnG = document.getElementById('supKpiMxnGrowth');
-      elKpiMxnG.textContent = `${gAmt >= 0 ? '+' : ''}${gAmt}% vs ${prevYr}`;
-      elKpiMxnG.className = `px-2 py-0.5 rounded-full text-[10px] font-black ${gAmt >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`;
-
-      document.getElementById('supKpiPcsVal').textContent = fmtInt.format(currPcs);
-      document.getElementById('supKpiPcsPrev').textContent = `${prevYr}: ${fmtInt.format(prevPcs)} pzas`;
-      const elKpiPcsG = document.getElementById('supKpiPcsGrowth');
-      elKpiPcsG.textContent = `${gPcs >= 0 ? '+' : ''}${gPcs}% vs ${prevYr}`;
-      elKpiPcsG.className = `px-2 py-0.5 rounded-full text-[10px] font-black ${gPcs >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`;
-
-      const ticket = currPcs > 0 ? (currAmt / currPcs) : 0;
-      document.getElementById('supKpiTicketVal').textContent = fmtMXN.format(ticket);
-
-      const activeStoreKeys = new Set(currRows.map(r => r.storeId || r.storeName).filter(Boolean));
-      const zoneAgg = new Map();
-      currRows.forEach(r => {
-        if (!isValidZoneName(r.zone)) return;
-        const z = zoneAgg.get(r.zone) || { pcs: 0, amt: 0 };
-        z.pcs += r.units;
-        z.amt += r.amount;
-        zoneAgg.set(r.zone, z);
-      });
-      const sortedZones = [...zoneAgg.entries()].sort((a, b) => b[1].amt - a[1].amt);
-      document.getElementById('supKpiStoresVal').textContent = `${fmtInt.format(activeStoreKeys.size)} tiendas`;
-      document.getElementById('supKpiTopZone').textContent = sortedZones.length ? `Zona líder: ${sortedZones[0][0]}` : 'Zona líder: —';
-
-      const buildLegendHtml = (items, total, palette, isMoney = false) => {
-        if (!items.length || total <= 0) return `<p class="text-slate-400">Sin datos en este periodo</p>`;
-        return items.map((it, idx) => {
-          const pct = Math.round((Math.max(0, it.val) / total) * 100);
-          const vStr = isMoney ? fmtMXN.format(it.val) : `${fmtInt.format(it.val)} pcs`;
-          return `
-            <div class="flex items-center justify-between gap-2 py-0.5 border-b border-slate-100 last:border-b-0">
-              <span class="flex items-center gap-2 min-w-0 font-bold text-slate-700">
-                <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${palette[idx % palette.length]}"></span>
-                <span class="truncate" title="${it.label}">${it.label}</span>
-              </span>
-              <span class="font-extrabold text-navy-900 shrink-0">${vStr} <span class="text-teal-700">(${pct}%)</span></span>
-            </div>
-          `;
-        }).join('');
-      };
-
-      if (activeSupervisorTab === 'modelos') {
-        const mMap = new Map();
-        currRows.forEach(r => {
-          const prev = mMap.get(r.model) || { pcs: 0, amt: 0 };
-          prev.pcs += r.units;
-          prev.amt += r.amount;
-          mMap.set(r.model, prev);
-        });
-        const modByPcs = [...mMap.entries()].map(([label, v]) => ({ label, val: Math.max(0, v.pcs) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val);
-        const modByAmt = [...mMap.entries()].map(([label, v]) => ({ label, val: Math.max(0, v.amt) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val);
-        const totMPcs = modByPcs.reduce((s, x) => s + x.val, 0);
-        const totMAmt = modByAmt.reduce((s, x) => s + x.val, 0);
-
-        document.getElementById('supModelPcsBadge').textContent = `${fmtInt.format(totMPcs)} pcs`;
-        document.getElementById('supModelMxnBadge').textContent = fmtMXN.format(totMAmt);
-
-        renderChart('chartSupModelPcsDonut', {
-          type: 'doughnut',
-          data: {
-            labels: modByPcs.slice(0, 8).map(x => x.label),
-            datasets: [{ data: modByPcs.slice(0, 8).map(x => x.val), backgroundColor: PALETTE_TEAL, borderWidth: 2, borderColor: '#FFFFFF' }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '58%',
-            plugins: {
-              legend: { display: false },
-              donutPercentPlugin: { enabled: true, minPct: 5, centerLabel: 'GNC PCS', centerValue: `${fmtInt.format(totMPcs)}`, centerValColor: '#007D84' }
-            }
-          }
-        });
-        document.getElementById('legendSupModelPcsDonut').innerHTML = buildLegendHtml(modByPcs.slice(0, 8), totMPcs, PALETTE_TEAL, false);
-
-        renderChart('chartSupModelMxnDonut', {
-          type: 'doughnut',
-          data: {
-            labels: modByAmt.slice(0, 8).map(x => x.label),
-            datasets: [{ data: modByAmt.slice(0, 8).map(x => x.val), backgroundColor: PALETTE_BLUE, borderWidth: 2, borderColor: '#FFFFFF' }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '58%',
-            plugins: {
-              legend: { display: false },
-              donutPercentPlugin: { enabled: true, minPct: 5, centerLabel: 'GNC MXN', centerValue: fmtMXN.format(totMAmt), centerValColor: '#0B1933' }
-            }
-          }
-        });
-        document.getElementById('legendSupModelMxnDonut').innerHTML = buildLegendHtml(modByAmt.slice(0, 8), totMAmt, PALETTE_BLUE, true);
-      }
-
-      if (activeSupervisorTab === 'ranking') {
-        const storeRankMap = new Map();
-        currRows.forEach(r => {
-          const key = r.storeId ? `ID::${r.storeId}` : `NAME::${r.storeName}`;
-          const prev = storeRankMap.get(key) || {
-            storeId: r.storeId || '—',
-            storeName: r.storeName,
-            zone: r.zone,
-            pcs: 0,
-            amt: 0
-          };
-          prev.pcs += r.units;
-          prev.amt += r.amount;
-          if (isValidZoneName(r.zone)) prev.zone = r.zone;
-          storeRankMap.set(key, prev);
-        });
-
-        const ranked = [...storeRankMap.values()].sort((a, b) => b.amt - a.amt || b.pcs - a.pcs);
-        const totalRankAmt = ranked.reduce((s, x) => s + Math.max(0, x.amt), 0);
-        document.getElementById('supRankingCountBadge').textContent = `${ranked.length} sucursal(es)`;
-
-        document.getElementById('supRankingTableBody').innerHTML = ranked.map((s, idx) => {
-          const share = totalRankAmt > 0 ? ((Math.max(0, s.amt) / totalRankAmt) * 100).toFixed(1) : '0.0';
-          return `
-            <tr class="hover:bg-teal-50/30">
-              <td class="py-2.5 px-3 text-center font-black text-slate-500 border-r border-slate-200/75">${idx + 1}</td>
-              <td class="py-2.5 px-3 font-mono font-extrabold text-teal-700 border-r border-slate-200/75 bg-slate-50/45">${s.storeId}</td>
-              <td class="py-2.5 px-4 font-extrabold text-navy-900 border-r border-slate-200/75">${s.storeName}</td>
-              <td class="py-2.5 px-3 text-[11px] font-semibold text-slate-600 border-r border-slate-200/75 bg-slate-50/45">${s.zone}</td>
-              <td class="py-2.5 px-3 text-right font-bold text-slate-700 border-r border-slate-200/75">${fmtInt.format(s.pcs)}</td>
-              <td class="py-2.5 px-4 text-right font-black text-navy-900 border-r border-slate-200/75 bg-slate-50/45">${fmtMXN.format(s.amt)}</td>
-              <td class="py-2.5 px-4 text-right font-extrabold text-teal-700">${share}%</td>
-            </tr>
-          `;
-        }).join('') || `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin sucursales GNC para el periodo seleccionado</td></tr>`;
-      }
-
-      if (activeSupervisorTab === 'yoy') {
-        const metricField = document.getElementById('supYoyMetricSelect')?.value || 'units';
-        const isMoney = metricField === 'amount';
-        document.getElementById('supYoyHeading').textContent = `Comparativo ${prevYr} vs ${currYr} por Tienda (GNC Sell Out)`;
-        document.getElementById('thSupPrevYr').textContent = String(prevYr);
-        document.getElementById('thSupCurrYr').textContent = String(currYr);
-
-        const yoyMap = new Map();
-        const touchStore = (r) => {
-          const key = r.storeId ? `ID::${r.storeId}` : `NAME::${r.storeName}`;
-          if (!yoyMap.has(key)) {
-            yoyMap.set(key, {
-              storeId: r.storeId || '—',
-              storeName: r.storeName,
-              prevVal: 0,
-              currVal: 0,
-              supervisor: r.supervisor
-            });
-          }
-          return yoyMap.get(key);
-        };
-
-        prevRows.forEach(r => {
-          const item = touchStore(r);
-          item.prevVal += r[metricField];
-        });
-        currRows.forEach(r => {
-          const item = touchStore(r);
-          item.currVal += r[metricField];
-        });
-
-        const yoyList = [...yoyMap.values()].sort((a, b) => b.currVal - a.currVal || b.prevVal - a.prevVal);
-        const fmtVal = (v) => v === 0 ? '—' : (isMoney ? fmtMXN.format(v) : fmtInt.format(v));
-
-        let totPrev = 0, totCurr = 0;
-        const bodyHtml = yoyList.map(it => {
-          totPrev += it.prevVal;
-          totCurr += it.currVal;
-          const pct = it.prevVal > 0
-            ? Math.round(((it.currVal - it.prevVal) / it.prevVal) * 100)
-            : (it.currVal > 0 ? 100 : 0);
-
-          let lightIcon = '🟡';
-          let pctCls = 'text-amber-600';
-          if (pct > 0) { lightIcon = '🟢'; pctCls = 'text-emerald-600'; }
-          else if (pct < 0) { lightIcon = '🔴'; pctCls = 'text-rose-600'; }
-
-          return `
-            <tr class="hover:bg-teal-50/30">
-              <td class="py-2.5 px-3 font-mono font-extrabold text-teal-700 border-r border-slate-200/75">${it.storeId}</td>
-              <td class="py-2.5 px-4 font-extrabold text-navy-900 border-r border-slate-200/75 bg-slate-50/45">${it.storeName}</td>
-              <td class="py-2.5 px-3 text-right font-semibold text-slate-600 border-r border-slate-200/75">${fmtVal(it.prevVal)}</td>
-              <td class="py-2.5 px-3 text-right font-black text-navy-900 border-r border-slate-200/75 bg-slate-50/45">${fmtVal(it.currVal)}</td>
-              <td class="py-2.5 px-3 text-center text-sm border-r border-slate-200/75">${lightIcon}</td>
-              <td class="py-2.5 px-3 text-right font-black border-r border-slate-200/75 bg-slate-50/45 ${pctCls}">${pct >= 0 ? '+' : ''}${pct}%</td>
-              <td class="py-2.5 px-4 text-[11px] font-bold text-slate-700">${it.supervisor}</td>
-            </tr>
-          `;
-        }).join('');
-
-        const totPct = totPrev > 0 ? Math.round(((totCurr - totPrev) / totPrev) * 100) : (totCurr > 0 ? 100 : 0);
-        const totLight = totPct > 0 ? '🟢' : (totPct < 0 ? '🔴' : '🟡');
-
-        document.getElementById('supYoyTableBody').innerHTML = yoyList.length
-          ? bodyHtml + `
-            <tr class="bg-[#0B1933] text-white font-black">
-              <td class="py-3 px-3 border-r border-slate-700">—</td>
-              <td class="py-3 px-4 border-r border-slate-700">TOTAL GENERAL GNC</td>
-              <td class="py-3 px-3 text-right border-r border-slate-700">${isMoney ? fmtMXN.format(totPrev) : fmtInt.format(totPrev)}</td>
-              <td class="py-3 px-3 text-right border-r border-slate-700">${isMoney ? fmtMXN.format(totCurr) : fmtInt.format(totCurr)}</td>
-              <td class="py-3 px-3 text-center border-r border-slate-700">${totLight}</td>
-              <td class="py-3 px-3 text-right border-r border-slate-700 ${totPct < 0 ? 'text-rose-400' : 'text-teal-300'}">${totPct >= 0 ? '+' : ''}${totPct}%</td>
-              <td class="py-3 px-4 text-xs text-slate-300">${supFilter === 'ALL' ? 'Todos' : supFilter}</td>
-            </tr>
-          `
-          : `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin datos comparativos para los filtros activos</td></tr>`;
-      }
-
-      if (activeSupervisorTab === 'zonas') {
-        const zByPcs = sortedZones.map(([label, v]) => ({ label, val: Math.max(0, v.pcs) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val);
-        const zByAmt = sortedZones.map(([label, v]) => ({ label, val: Math.max(0, v.amt) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val);
-        const totZPcs = zByPcs.reduce((s, x) => s + x.val, 0);
-        const totZAmt = zByAmt.reduce((s, x) => s + x.val, 0);
-
-        document.getElementById('supZonePcsBadge').textContent = `${fmtInt.format(totZPcs)} pcs`;
-        document.getElementById('supZoneMxnBadge').textContent = fmtMXN.format(totZAmt);
-
-        renderChart('chartSupZonePcsDonut', {
-          type: 'doughnut',
-          data: {
-            labels: zByPcs.map(x => x.label),
-            datasets: [{ data: zByPcs.map(x => x.val), backgroundColor: PALETTE_ZONE, borderWidth: 2, borderColor: '#FFFFFF' }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '58%',
-            plugins: {
-              legend: { display: false },
-              donutPercentPlugin: { enabled: true, minPct: 5, centerLabel: 'ZONAS PCS', centerValue: `${fmtInt.format(totZPcs)}`, centerValColor: '#007D84' }
-            }
-          }
-        });
-        document.getElementById('legendSupZonePcsDonut').innerHTML = buildLegendHtml(zByPcs, totZPcs, PALETTE_ZONE, false);
-
-        renderChart('chartSupZoneMxnDonut', {
-          type: 'doughnut',
-          data: {
-            labels: zByAmt.map(x => x.label),
-            datasets: [{ data: zByAmt.map(x => x.val), backgroundColor: PALETTE_ZONE, borderWidth: 2, borderColor: '#FFFFFF' }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '58%',
-            plugins: {
-              legend: { display: false },
-              donutPercentPlugin: { enabled: true, minPct: 5, centerLabel: 'ZONAS MXN', centerValue: fmtMXN.format(totZAmt), centerValColor: '#0B1933' }
-            }
-          }
-        });
-        document.getElementById('legendSupZoneMxnDonut').innerHTML = buildLegendHtml(zByAmt, totZAmt, PALETTE_ZONE, true);
-      }
-
-      if (activeSupervisorTab === 'detalle') {
-        const q = normalizeText(document.getElementById('supDetailSearch')?.value || '');
-        const detailRows = currRows
-          .filter(r => {
-            if (!q) return true;
-            const hay = normalizeText(`${r.date} ${r.storeId} ${r.storeName} ${r.zone} ${r.supervisor} ${r.productType} ${r.model} ${r.size}`);
-            return hay.includes(q);
-          })
-          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-        document.getElementById('supDetailCountBadge').textContent = `${fmtInt.format(detailRows.length)} reg.`;
-        document.getElementById('supDetailTableBody').innerHTML = detailRows.slice(0, 500).map(r => `
-          <tr class="hover:bg-teal-50/30">
-            <td class="py-2 px-3 font-mono text-slate-600 border-r border-slate-200/75">${r.date}</td>
-            <td class="py-2 px-3 font-mono font-extrabold text-teal-700 border-r border-slate-200/75 bg-slate-50/45">${r.storeId || '—'}</td>
-            <td class="py-2 px-3 font-bold text-navy-900 border-r border-slate-200/75">${r.storeName}</td>
-            <td class="py-2 px-3 text-slate-600 border-r border-slate-200/75 bg-slate-50/45">${r.zone}</td>
-            <td class="py-2 px-3 text-[11px] font-bold text-slate-700 border-r border-slate-200/75">${r.supervisor}</td>
-            <td class="py-2 px-3 border-r border-slate-200/75 bg-slate-50/45"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${r.productType || 'COLCHÓN'}</span></td>
-            <td class="py-2 px-3 border-r border-slate-200/75"><strong>${r.model}</strong> <span class="text-slate-400">${r.size}</span></td>
-            <td class="py-2 px-3 text-right font-bold text-navy-900 border-r border-slate-200/75 bg-slate-50/45">${fmtInt.format(r.units)}</td>
-            <td class="py-2 px-3 text-right font-extrabold text-navy-900">${fmtMXN.format(r.amount)}</td>
-          </tr>
-        `).join('') || `<tr><td colspan="9" class="py-6 text-center text-slate-400">Sin movimientos Sell Out GNC</td></tr>`;
-      }
-    }
-
-    // ---------------------------------------------------------
-    // 11. MOTOR DE CARGA EXCEL (.XLSX) — CONSERVADO INTACTO
+    // 11. MOTOR DE CARGA EXCEL (.XLSX)
     // ---------------------------------------------------------
     function parseDirectoryAndAgentsFromWorkbook(wb) {
       const storeDirById = new Map();
@@ -5462,7 +4815,6 @@
         const uenColHdr = findDirCol(['uen', 'no. uen', 'num uen'], [], [statusColHdr, idColHdr, nameColHdr]);
         const zoneColHdr = findDirCol(['zona', 'nombre uen', 'plaza', 'region', 'territorio'], ['zona', 'nombre uen', 'plaza', 'region'], [statusColHdr, idColHdr, nameColHdr]);
         const chainColHdr = findDirCol(['cadena', 'cliente', 'grupo', 'empresa'], ['cadena', 'cliente'], [statusColHdr, idColHdr, nameColHdr, zoneColHdr]);
-        const supColHdr = findDirCol(['supervisor', 'supervisores', 'sup'], ['supervisor'], [statusColHdr, idColHdr, nameColHdr, zoneColHdr, chainColHdr]);
 
         const startRow = headerRowIdx >= 0 ? headerRowIdx + 1 : 0;
         for (let rIdx = startRow; rIdx < aoaDir.length; rIdx++) {
@@ -5488,8 +4840,6 @@
           const usedChainCol = chainColHdr >= 0 ? chainColHdr : 6;
           const rawChain = String(rawArr[usedChainCol] ?? '').trim();
 
-          const rawSup = supColHdr >= 0 ? String(rawArr[supColHdr] ?? '').trim().toUpperCase() : '';
-
           if (uenNum && zoneName) uenIdToZoneName.set(uenNum, zoneName);
           const finalZone = zoneName || (uenNum && uenIdToZoneName.get(uenNum)) || '';
           if (isValidZoneName(finalZone)) validZones.add(finalZone);
@@ -5503,8 +4853,7 @@
             storeName: cleanName,
             chain: rawChain,
             uenNum,
-            zone: isValidZoneName(finalZone) ? finalZone : 'SIN ZONA',
-            supervisor: rawSup
+            zone: isValidZoneName(finalZone) ? finalZone : 'SIN ZONA'
           };
           storeDirById.set(sId, entry);
           storeDirByName.set(normalizeText(cleanName), entry);
@@ -5610,7 +4959,6 @@
               const dir = mergedStores[r.storeId];
               r.storeName = dir.storeName;
               if (isValidZoneName(dir.zone)) r.zone = dir.zone;
-              if (dir.supervisor) r.supervisor = dir.supervisor;
               updatedRecords = true;
             }
           });
@@ -5899,7 +5247,6 @@
                 storeId: finalStoreId,
                 storeName: finalStoreName,
                 zone: resolvedZ,
-                supervisor: dirMatch?.supervisor || '',
                 model, size, units,
                 amount: Math.round(amount * 100) / 100
               });
@@ -6049,31 +5396,6 @@
     }
 
     function buildDynamicWhatsAppSummaryText() {
-      if (activeModule === 'supervisores') {
-        const f = getGlobalFilters();
-        const currYr = Number(f.year);
-        const supFilter = document.getElementById('supGlobalSelect')?.value || 'ALL';
-        const mLabel = f.month === 'ALL' ? `Año ${currYr}` : `${MONTH_NAMES_ES[Number(f.month)]} ${currYr}`;
-        const gncRows = allRecords.filter(r => {
-          if (r.channel !== 'SELL_OUT' || r.client !== OFFICIAL_GNC_CLIENT) return false;
-          if (String(r.year) !== String(currYr)) return false;
-          if (f.month !== 'ALL' && String(r.month) !== String(f.month)) return false;
-          if (f.zone !== 'ALL' && r.zone !== f.zone) return false;
-          if (f.category !== 'ALL' && (r.category || 'COLCHONES') !== f.category) return false;
-          const dir = r.storeId ? (masterCatalog.storesById || {})[r.storeId] : null;
-          const sup = resolveSupervisorForStore(r.storeId, r.zone, r.supervisor || (dir && dir.supervisor) || '');
-          return supFilter === 'ALL' || sup === supFilter;
-        });
-        const amt = gncRows.reduce((s, r) => s + r.amount, 0);
-        const pcs = gncRows.reduce((s, r) => s + r.units, 0);
-        return [
-          `*SUPERVISORES GNC • 314116 GRUPO NACIONAL COLCHONERO*`,
-          `Supervisor: *${supFilter === 'ALL' ? 'Todos' : supFilter}* | Corte: *${mLabel}*`,
-          `• *Sell Out GNC ($):* ${fmtMXN.format(amt)}`,
-          `• *Desplazamiento PCS:* ${fmtInt.format(pcs)} pzas`
-        ].join('\n');
-      }
-
       if (activeModule === 'share') {
         const clientSel = document.getElementById('shareFilterClient')?.value || OFFICIAL_GNC_CLIENT;
         const entries = getCurrentShareEntries()
