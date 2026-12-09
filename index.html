@@ -7,11 +7,31 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.23.2 | Colchones América</title>
+  <title>ColchoBoard v3.25.0 | Colchones América</title>
 
-  <link rel="manifest" href="./manifest.json?v=3232" />
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3232" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3232" />
+  <link rel="manifest" href="./manifest.json?v=3250" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3250" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3250" />
+
+  <script>
+    const APP_ICON_FALLBACKS = [
+      './ColchoBoard_icon_app_8.png?v=3250',
+      './ColchoBoard_icon_app_7.png',
+      './ColchoBoard_icon_app_6.png',
+      './ColchoBoard_icon_app_5.png',
+      './ColchoBoard_icon_app.png'
+    ];
+    window.handleAppIconFallback = function(imgEl) {
+      if (!imgEl) return;
+      const step = Number(imgEl.dataset.fallbackStep || '0') + 1;
+      if (step < APP_ICON_FALLBACKS.length) {
+        imgEl.dataset.fallbackStep = String(step);
+        imgEl.src = APP_ICON_FALLBACKS[step];
+      } else {
+        imgEl.onerror = null;
+      }
+    };
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -89,9 +109,9 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto">
       <div class="bg-[#0B1117] px-7 pt-8 pb-6 text-center">
         <div id="loginAppLogoContainer" class="w-20 h-20 mx-auto mb-3 flex items-center justify-center overflow-hidden rounded-[22px] bg-[#0B1117] ring-1 ring-white/10">
-          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3232" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+          <img id="loginAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3250" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
         </div>
-        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.23.2</span></h1>
+        <h1 class="text-xl font-black text-white tracking-tight">ColchoBoard <span class="text-teal-400 text-sm font-mono">v3.25.0</span></h1>
         <p class="text-xs text-slate-400 mt-1">Colchones América • Inteligencia Comercial Sell In, Sell Out & Share</p>
       </div>
 
@@ -129,12 +149,12 @@
     </div>
   </div>
 
-  <!-- Modal Guía de Instalación PWA (iPhone Safari / Android) -->
+  <!-- Modal Guía de Instalación PWA -->
   <div id="iosInstallModal" onclick="if(event.target===this) closeInstallGuideModal()" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-[#0B1117] px-5 py-4 text-white flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <img src="./ColchoBoard_icon_app_8.png?v=3230" alt="ColchoBoard" class="w-9 h-9 rounded-xl object-cover" />
+          <img src="./ColchoBoard_icon_app_8.png?v=3250" alt="ColchoBoard" class="w-9 h-9 rounded-xl object-cover" />
           <div>
             <h3 class="text-sm font-black leading-tight">Instalar ColchoBoard</h3>
             <p class="text-[10px] text-teal-400 font-semibold">Acceso directo en pantalla de inicio</p>
@@ -171,10 +191,10 @@
       <div>
         <div class="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
           <div id="sidebarAppLogoContainer" class="w-10 h-10 shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-[#0B1117] ring-1 ring-white/10">
-            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3232" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
+            <img id="sidebarAppLogoImg" src="./ColchoBoard_icon_app_8.png?v=3250" alt="ColchoBoard" onload="processLoadedBrandLogo(this, true)" onerror="handleAppIconFallback(this)" class="w-full h-full object-cover scale-[1.14]" />
           </div>
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.23.2</span></span>
+            <span class="block text-white font-extrabold text-sm leading-tight truncate">ColchoBoard <span class="text-[10px] font-mono text-teal-400">v3.25.0</span></span>
             <span class="block text-[10px] uppercase tracking-widest text-sky-400 font-semibold truncate">Colchones América</span>
           </div>
         </div>
@@ -225,6 +245,12 @@
             <span class="truncate">Consulta por Fecha</span>
           </button>
 
+          <button onclick="switchModule('supervisores')" data-nav="supervisores" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
+            <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+            <span class="truncate">Supervisores</span>
+            <span class="ml-auto px-1.5 py-0.5 text-[9px] font-extrabold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">POS</span>
+          </button>
+
           <div id="sidebarAdminBlock" class="pt-3 mt-2 border-t border-slate-800/80 space-y-1">
             <p class="px-3.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 text-left">Administración</p>
             <button onclick="switchModule('excel')" data-nav="excel" class="nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition text-left">
@@ -269,7 +295,6 @@
               </div>
             </div>
 
-            <!-- Barra de Herramientas Estilo Navegador Adaptativo (iPad / Móvil / Desktop) -->
             <div class="no-snapshot flex flex-wrap items-center gap-1.5 sm:gap-2">
               <button id="btnInstallPwaHeader" onclick="triggerPwaInstall()" class="sm:hidden px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 text-[11px] font-extrabold transition whitespace-nowrap">
                 + App
@@ -311,7 +336,7 @@
             </div>
           </div>
 
-          <!-- Barra de Filtros Globales con Búsqueda Rápida en Cliente y Agente (Adaptable iPad/Móvil) -->
+          <!-- Barra de Filtros Globales -->
           <div id="globalFilterBar" class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2 pt-2 border-t border-slate-100">
             <select id="filterYear" onchange="applyGlobalFilters()" class="w-full min-w-0 bg-slate-50 border border-slate-200 text-navy-900 text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="2026">Año: 2026</option>
@@ -337,7 +362,6 @@
               <option value="ALL">Segmento: Todos</option>
             </select>
 
-            <!-- Buscador + Desplegable de Cliente -->
             <div class="relative min-w-0" id="clientComboWrapper">
               <input type="hidden" id="filterClient" value="ALL" />
               <div class="relative flex items-center">
@@ -357,7 +381,6 @@
               <option value="ALL">Categoría: Todas</option>
             </select>
 
-            <!-- Buscador + Desplegable de Agente -->
             <div class="relative min-w-0" id="agentComboWrapper">
               <input type="hidden" id="filterAgent" value="ALL" />
               <div class="relative flex items-center">
@@ -400,7 +423,6 @@
 
             <!-- COLUMNA 1: SELL IN -->
             <div class="flex flex-col gap-5">
-              <!-- Bloque Superior (KPIs + Barras = 388px en escritorio) -->
               <div class="flex flex-col gap-4 lg:h-[388px]">
                 <div class="grid grid-cols-2 gap-3.5 shrink-0">
                   <div class="rounded-2xl p-4 bg-gradient-to-br from-[#00999E] to-[#007D84] text-white shadow-sm">
@@ -413,18 +435,19 @@
                   </div>
                 </div>
 
+                <!-- Gráfica Combinada Mensual Sell In: Barras YoY + Línea Ticket Promedio -->
                 <div class="bg-white rounded-2xl p-4 border-2 border-[#A7F3D0] shadow-xs flex-1 flex flex-col justify-between min-h-[250px]">
-                  <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-xs font-black uppercase tracking-wider text-[#007D84]">Sell In × Modelo ($)</h3>
-                    <span id="lblSellInCompPeriod" class="text-[10px] font-bold text-slate-400">YoY Comparativo</span>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <h3 class="text-xs font-black uppercase tracking-wider text-[#007D84]">Sell In Mensual ($) & Ticket Prom.</h3>
+                    <span id="lblSellInCompPeriod" class="text-[10px] font-bold text-slate-400 shrink-0">2025 vs 2026</span>
                   </div>
-                  <div class="relative flex-1 min-h-[205px] w-full">
+                  <div class="relative flex-1 min-h-[210px] w-full">
                     <canvas id="chartExecSellInBar"></canvas>
                   </div>
                 </div>
               </div>
 
-              <!-- Bloque Inferior Dona 1 (292px simétrico) -->
+              <!-- Dona 1: Sell In Share × Modelo (Pcs) -->
               <div class="bg-white rounded-2xl p-4 border-2 border-[#A7F3D0] shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-[#007D84]">Sell In Share × Modelo (Pcs)</h3>
@@ -440,7 +463,6 @@
 
             <!-- COLUMNA 2: SELL OUT -->
             <div class="flex flex-col gap-5">
-              <!-- Bloque Superior (KPIs + Barras = 388px en escritorio) -->
               <div class="flex flex-col gap-4 lg:h-[388px]">
                 <div class="grid grid-cols-2 gap-3.5 shrink-0">
                   <div class="rounded-2xl p-4 bg-[#0B1933] text-white shadow-sm">
@@ -453,18 +475,19 @@
                   </div>
                 </div>
 
+                <!-- Gráfica Combinada Mensual Sell Out: Barras YoY + Línea Ticket Promedio -->
                 <div class="bg-[#0B1933] rounded-2xl p-4 text-white shadow-xs flex-1 flex flex-col justify-between min-h-[250px]">
-                  <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-xs font-black uppercase tracking-wider text-sky-300">Sell Out × Modelo ($)</h3>
-                    <span id="lblSellOutCompPeriod" class="text-[10px] font-bold text-slate-400">YoY Comparativo</span>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <h3 class="text-xs font-black uppercase tracking-wider text-sky-300">Sell Out Mensual ($) & Ticket Prom.</h3>
+                    <span id="lblSellOutCompPeriod" class="text-[10px] font-bold text-slate-400 shrink-0">2025 vs 2026</span>
                   </div>
-                  <div class="relative flex-1 min-h-[205px] w-full">
+                  <div class="relative flex-1 min-h-[210px] w-full">
                     <canvas id="chartExecSellOutBar"></canvas>
                   </div>
                 </div>
               </div>
 
-              <!-- Bloque Inferior Dona 2 (292px simétrico) -->
+              <!-- Dona 2: Sell Out Share × Modelo (Pcs) -->
               <div class="bg-[#0B1933] rounded-2xl p-4 text-white shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-sky-300">Sell Out Share × Modelo (Pcs)</h3>
@@ -480,7 +503,6 @@
 
             <!-- COLUMNA 3: ACUMULADOS ANUALES YoY + DESEMPEÑO POR ZONA -->
             <div class="flex flex-col gap-5">
-              <!-- Bloque Superior Acumulados Anuales YoY (388px exactos igualando bloques izquierdos) -->
               <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs lg:h-[388px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Acumulados Anuales YoY</h3>
@@ -528,7 +550,7 @@
                 </div>
               </div>
 
-              <!-- Bloque Inferior Dona 3: Desempeño por Zona (292px exactos igualando donas izquierdas) -->
+              <!-- Dona 3: Desempeño por Zona (Pcs) -->
               <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs lg:h-[292px] flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Desempeño por Zona (Pcs)</h3>
@@ -830,9 +852,7 @@
             </div>
           </div>
 
-          <!-- ======================================================= -->
-          <!-- NUEVA GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN         -->
-          <!-- ======================================================= -->
+          <!-- GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN (CON FACTURACIÓN BRUTA COLUMNA P VAL.NETOS) -->
           <div id="sellInShareAnalyticsCard" class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
             <div class="bg-gradient-to-r from-[#007D84] to-[#00999E] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -847,7 +867,6 @@
               </div>
             </div>
 
-            <!-- Barra de Filtros Propios y Coherentes para Participación Sell In -->
             <div class="no-snapshot px-6 py-3.5 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
               <div>
                 <label class="block text-[10px] font-extrabold uppercase text-teal-800 mb-1">Agrupar Participación</label>
@@ -866,7 +885,7 @@
                 <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Métrica Sell In</label>
                 <select id="siShareMetric" onchange="renderSellInShareDonut()" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-navy-900 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
                   <option value="net" selected>Facturación Neta ($)</option>
-                  <option value="gross">Facturación Bruta ($)</option>
+                  <option value="gross">Importe Bruto ($ Val.Netos)</option>
                   <option value="units">Volumen (Piezas)</option>
                 </select>
               </div>
@@ -919,7 +938,6 @@
               </div>
             </div>
 
-            <!-- Cuerpo Principal: Dona Grande + Tabla Desglose -->
             <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div class="lg:col-span-6 flex flex-col items-center justify-center">
                 <div class="relative w-full h-[380px] sm:h-[420px] max-w-[440px]">
@@ -981,7 +999,6 @@
               </div>
             </div>
 
-            <!-- Filtros directos de Año, Mes y Tipo de Producto para la Matriz -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
               <div>
                 <label class="block text-[10px] font-bold uppercase text-teal-700 mb-1">Año en Matriz</label>
@@ -1019,7 +1036,6 @@
               </div>
             </div>
 
-            <!-- Selectores Simétricos de Filas y Columnas -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
               <div>
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Filas (Agrupar por)</label>
@@ -1067,6 +1083,7 @@
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Valor / Métrica</label>
                 <select id="pivotMetric" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900">
                   <option value="amount" selected>Importe Neto ($ MXN)</option>
+                  <option value="gross">Importe Bruto ($ MXN)</option>
                   <option value="units">Volumen (Piezas)</option>
                   <option value="BOTH">Importe ($) & Piezas (Ambos)</option>
                 </select>
@@ -1270,6 +1287,192 @@
         </section>
 
         <!-- ======================================================= -->
+        <!-- MÓDULO SUPERVISORES • SUPER COLCHONES (GNC)             -->
+        <!-- ======================================================= -->
+        <section id="module-supervisores" class="module-section hidden space-y-5">
+          <div class="bg-[#081226] text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-slate-800 shadow-sm">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30">PORTAL SUPERVISORES POS</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-400/30">314116 GRUPO NACIONAL COLCHONERO</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-black tracking-tight mt-1.5">Super Colchones (GNC) • Desplazamiento Sell Out</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 bg-white/5 p-1.5 rounded-2xl border border-white/10">
+              <button type="button" id="supTabBtn_resumen" onclick="switchSupervisorSubTab('resumen')" class="sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white transition">Resumen & Modelos</button>
+              <button type="button" id="supTabBtn_tiendas" onclick="switchSupervisorSubTab('tiendas')" class="sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">Ranking Tiendas</button>
+              <button type="button" id="supTabBtn_crecimiento" onclick="switchSupervisorSubTab('crecimiento')" class="sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">2025 vs 2026</button>
+              <button type="button" id="supTabBtn_zonas" onclick="switchSupervisorSubTab('zonas')" class="sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">Zonas</button>
+              <button type="button" id="supTabBtn_detalle" onclick="switchSupervisorSubTab('detalle')" class="sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">Detalle</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
+            <div class="rounded-2xl p-4 bg-[#0B1933] text-white shadow-sm">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-300">Venta Sell Out GNC MXN</span>
+              <p id="supKpiMxn" class="text-xl sm:text-2xl font-black mt-2">$0</p>
+              <span id="supKpiMxnSub" class="block text-[11px] font-bold text-teal-300 mt-1">vs Año Ant: —</span>
+            </div>
+            <div class="rounded-2xl p-4 bg-[#0B1933] text-white shadow-sm">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-300">Desplazamiento Piezas</span>
+              <p id="supKpiPcs" class="text-xl sm:text-2xl font-black mt-2">0</p>
+              <span id="supKpiPcsSub" class="block text-[11px] font-bold text-sky-300 mt-1">vs Año Ant: —</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Ticket Promedio POS</span>
+              <p id="supKpiTicket" class="text-xl sm:text-2xl font-black text-navy-900 mt-2">$0</p>
+              <span class="block text-[11px] text-slate-500 mt-1">Precio público GNC</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Sucursales Activas</span>
+              <p id="supKpiStores" class="text-xl sm:text-2xl font-black text-teal-700 mt-2">0</p>
+              <span id="supKpiTopZone" class="block text-[11px] font-bold text-slate-600 mt-1">Zona líder: —</span>
+            </div>
+          </div>
+
+          <div id="supSubPanel_resumen" class="sup-subpanel space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-xs font-black uppercase tracking-wider text-navy-900">Share × Modelo GNC (Piezas PCS)</h3>
+                  <span id="supDonutPcsTotal" class="text-xs font-black text-teal-700">0 pcs</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="relative h-[240px] w-1/2 shrink-0">
+                    <canvas id="chartSupModelPcsDonut"></canvas>
+                  </div>
+                  <div id="legendSupModelPcsDonut" class="w-1/2 space-y-1.5 text-xs"></div>
+                </div>
+              </div>
+              <div class="bg-[#0B1933] rounded-2xl p-5 text-white shadow-xs">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-xs font-black uppercase tracking-wider text-sky-300">Share × Modelo GNC (Importe MXN)</h3>
+                  <span id="supDonutMxnTotal" class="text-xs font-black text-teal-300">$0</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="relative h-[240px] w-1/2 shrink-0">
+                    <canvas id="chartSupModelMxnDonut"></canvas>
+                  </div>
+                  <div id="legendSupModelMxnDonut" class="w-1/2 space-y-1.5 text-xs"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="supSubPanel_tiendas" class="sup-subpanel hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+              <div class="px-5 py-3.5 bg-[#0B1933] text-white flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-black">Ranking de Tiendas GNC • Piezas (PCS) & Importe ($ MXN)</h3>
+                <span id="supStoresRankBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-500/20 text-teal-300">0 tiendas</span>
+              </div>
+              <div class="overflow-x-auto max-h-[500px]">
+                <table class="w-full text-left border-collapse text-xs tabular-nums">
+                  <thead>
+                    <tr class="bg-slate-50 text-slate-600 text-[10px] font-extrabold uppercase border-b border-slate-200 sticky top-0 z-10">
+                      <th class="py-2.5 px-3 border-r border-slate-200">#</th>
+                      <th class="py-2.5 px-3 border-r border-slate-200"># Sucursal</th>
+                      <th class="py-2.5 px-4 border-r border-slate-200">Nombre de Tienda</th>
+                      <th class="py-2.5 px-3 border-r border-slate-200">Zona</th>
+                      <th class="py-2.5 px-3 text-right border-r border-slate-200">Piezas (PCS)</th>
+                      <th class="py-2.5 px-4 text-right border-r border-slate-200">Importe ($ MXN)</th>
+                      <th class="py-2.5 px-3 text-right">Share (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="supStoresRankingBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="supSubPanel_crecimiento" class="sup-subpanel hidden space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+              <div class="px-5 py-3.5 bg-[#0B1933] text-white flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 id="supGrowthTitle" class="text-sm font-black">Comparativo por Tienda: 2025 vs 2026</h3>
+                  <p id="supGrowthSub" class="text-[11px] text-teal-300">Cruce por # Sucursal • Semáforo de crecimiento y supervisor asignado</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <select id="supGrowthMetric" onchange="renderSupervisoresModule()" class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-xs font-extrabold focus:outline-none">
+                    <option value="units" class="text-navy-900">Comparar: Piezas (PCS)</option>
+                    <option value="amount" class="text-navy-900">Comparar: Importe ($ MXN)</option>
+                  </select>
+                  <select id="supGrowthSupervisorFilter" onchange="renderSupervisoresModule()" class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-xs font-extrabold focus:outline-none">
+                    <option value="ALL" class="text-navy-900">Supervisor: Todos</option>
+                    <option value="ISRAEL SOLANO" class="text-navy-900">ISRAEL SOLANO</option>
+                    <option value="JONATHAN MORALES" class="text-navy-900">JONATHAN MORALES</option>
+                  </select>
+                  <span id="supGrowthSummaryChip" class="px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-navy-950">0 / 0 (0%)</span>
+                </div>
+              </div>
+              <div class="overflow-x-auto max-h-[520px]">
+                <table class="w-full text-left border-collapse text-xs tabular-nums">
+                  <thead>
+                    <tr class="bg-slate-50 text-slate-600 text-[10px] font-extrabold uppercase border-b border-slate-200 sticky top-0 z-10">
+                      <th class="py-2.5 px-3 border-r border-slate-200">Suc</th>
+                      <th class="py-2.5 px-4 border-r border-slate-200">Tienda / Sucursal</th>
+                      <th id="supThPrevYr" class="py-2.5 px-3 text-right border-r border-slate-200">2025</th>
+                      <th id="supThCurrYr" class="py-2.5 px-3 text-right border-r border-slate-200">2026</th>
+                      <th class="py-2.5 px-2 text-center border-r border-slate-200">Semáforo</th>
+                      <th class="py-2.5 px-3 text-right border-r border-slate-200">Crecimiento</th>
+                      <th class="py-2.5 px-4">Supervisor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="supGrowthTableBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="supSubPanel_zonas" class="sup-subpanel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs">
+                <h3 class="text-xs font-black uppercase tracking-wider text-navy-900 mb-3">Share GNC × Zona (Piezas PCS)</h3>
+                <div class="flex items-center gap-4">
+                  <div class="relative h-[240px] w-1/2 shrink-0">
+                    <canvas id="chartSupZonePcsDonut"></canvas>
+                  </div>
+                  <div id="legendSupZonePcsDonut" class="w-1/2 space-y-1.5 text-xs"></div>
+                </div>
+              </div>
+              <div class="bg-[#0B1933] rounded-2xl p-5 text-white shadow-xs">
+                <h3 class="text-xs font-black uppercase tracking-wider text-sky-300 mb-3">Share GNC × Zona (Importe MXN)</h3>
+                <div class="flex items-center gap-4">
+                  <div class="relative h-[240px] w-1/2 shrink-0">
+                    <canvas id="chartSupZoneMxnDonut"></canvas>
+                  </div>
+                  <div id="legendSupZoneMxnDonut" class="w-1/2 space-y-1.5 text-xs"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="supSubPanel_detalle" class="sup-subpanel hidden">
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+              <div class="px-5 py-3.5 bg-[#0B1933] text-white flex items-center justify-between">
+                <h3 class="text-sm font-black">Sell Out GNC a Detalle</h3>
+                <span id="supDetailCount" class="text-xs font-bold text-teal-300">0 movimientos</span>
+              </div>
+              <div class="overflow-x-auto max-h-[500px]">
+                <table class="w-full text-left border-collapse text-xs tabular-nums whitespace-nowrap">
+                  <thead>
+                    <tr class="bg-slate-50 text-slate-600 text-[10px] font-extrabold uppercase border-b border-slate-200 sticky top-0 z-10">
+                      <th class="py-2.5 px-3 border-r border-slate-200">Fecha</th>
+                      <th class="py-2.5 px-3 border-r border-slate-200"># Suc</th>
+                      <th class="py-2.5 px-4 border-r border-slate-200">Tienda</th>
+                      <th class="py-2.5 px-3 border-r border-slate-200">Zona</th>
+                      <th class="py-2.5 px-3 border-r border-slate-200">Modelo</th>
+                      <th class="py-2.5 px-3 text-right border-r border-slate-200">Piezas</th>
+                      <th class="py-2.5 px-4 text-right">Importe ($)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="supDetailTableBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
         <!-- MÓDULO 8: CARGAR EXCEL (.XLSX)                          -->
         <!-- ======================================================= -->
         <section id="module-excel" class="module-section hidden space-y-5">
@@ -1277,7 +1480,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-base font-black text-navy-900">Importación de Archivo Maestro Excel (.xlsx / .xls)</h2>
-                <p class="text-xs text-slate-500">Lee automáticamente <strong>BD SELL IN</strong>, <strong>BD SELL OUT</strong>, <strong>DIRECTORIO DE TIENDAS</strong>, <strong>BASE AGENTES & CLIENTES</strong>, <strong>SHARE</strong> y <strong>LOGOS</strong>.</p>
+                <p class="text-xs text-slate-500">Lee automáticamente <strong>BD SELL IN</strong> (incl. Columna P <em>Val.Netos</em> como Importe Bruto), <strong>BD SELL OUT</strong>, <strong>DIRECTORIO DE TIENDAS</strong>, <strong>BASE AGENTES & CLIENTES</strong>, <strong>SHARE</strong> y <strong>LOGOS</strong>.</p>
               </div>
               <button onclick="clearSavedDatabase()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
                 Limpiar Base Guardada
@@ -1336,25 +1539,9 @@
       { user: 'SUPER2.JONA',   pass: 'America.2026$', role: 'Supervisor',    cred: '2001', name: 'JONATHAN MORALES', canEdit: false, canDownload: false }
     ];
 
-    const SESSION_KEY = 'colchoboard_session_v3232';
+    const SESSION_KEY = 'colchoboard_session_v3250';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
-    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3232';
-    const APP_ICON_FALLBACKS = [
-      './ColchoBoard_icon_app_8.png?v=3232',
-      './ColchoBoard_icon_app_7.png',
-      './ColchoBoard_icon_app_6.png',
-      './ColchoBoard_icon_app_5.png',
-      './ColchoBoard_icon_app.png'
-    ];
-
-    function handleAppIconFallback(imgEl) {
-      if (!imgEl) return;
-      const step = Number(imgEl.dataset.fallbackStep || '0') + 1;
-      if (step < APP_ICON_FALLBACKS.length) {
-        imgEl.dataset.fallbackStep = String(step);
-        imgEl.src = APP_ICON_FALLBACKS[step];
-      }
-    }
+    const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3250';
 
     let currentUser = null;
     let activeModule = 'resumen';
@@ -1501,7 +1688,17 @@
       document.getElementById('sidebarUserName').textContent = userObj.name;
       document.getElementById('sidebarUserCode').textContent = userObj.user;
 
-      const canLoadExcel = Boolean(userObj.canEdit || String(userObj.cred) === '3001' || normalizeText(userObj.role).includes('gerente'));
+      const isSupervisor = String(userObj.cred) === '2001' || normalizeText(userObj.role).includes('supervisor');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const nav = btn.dataset.nav;
+        if (isSupervisor) {
+          btn.style.display = nav === 'supervisores' ? 'flex' : 'none';
+        } else {
+          btn.style.display = 'flex';
+        }
+      });
+
+      const canLoadExcel = !isSupervisor && Boolean(userObj.canEdit || String(userObj.cred) === '3001' || normalizeText(userObj.role).includes('gerente'));
 
       const adminBlock = document.getElementById('sidebarAdminBlock');
       const hdrExcel = document.getElementById('headerExcelBtn');
@@ -1533,7 +1730,11 @@
 
       populateFilterDropdowns();
       refreshShareSelectors();
-      renderActiveModule();
+      if (isSupervisor) {
+        switchModule('supervisores');
+      } else {
+        renderActiveModule();
+      }
     }
 
     function logoutUser() {
@@ -1965,6 +2166,7 @@
       clientes:  { title: 'Clientes & Tiendas',   sub: 'Desempeño por cliente, ejecutivo asignado y ranking por No. de Sucursal' },
       modelos:   { title: 'Modelos & Zonas',      sub: 'Rentabilidad y desplazamiento por modelo y región' },
       fecha:     { title: 'Consulta por Fecha',   sub: 'Búsqueda puntual por día exacto o periodo, # sucursal, tienda, tipo o modelo' },
+      supervisores: { title: 'Portal Supervisores POS', sub: 'Sell Out exclusivo 314116 Grupo Nacional Colchonero (GNC)' },
       excel:     { title: 'Cargar Excel (.xlsx)', sub: 'Importa tu template maestro ColchoBoard para actualizar el sistema' }
     };
 
@@ -1976,6 +2178,8 @@
     }
 
     function switchModule(modId) {
+      const isSupervisor = currentUser && (String(currentUser.cred) === '2001' || normalizeText(currentUser.role).includes('supervisor'));
+      if (isSupervisor && modId !== 'supervisores') modId = 'supervisores';
       activeModule = modId;
       document.querySelectorAll('.module-section').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById(`module-${modId}`);
@@ -2220,6 +2424,7 @@
       else if (activeModule === 'clientes') renderClientsModule();
       else if (activeModule === 'modelos') renderModelsZonesModule();
       else if (activeModule === 'fecha') renderDateQueryModule();
+      else if (activeModule === 'supervisores') renderSupervisoresModule();
     }
 
     // ---------------------------------------------------------
@@ -2292,7 +2497,7 @@
     }
 
     // ---------------------------------------------------------
-    // 6. MÓDULO 1: DASHBOARD EJECUTIVO
+    // 6. MÓDULO 1: DASHBOARD EJECUTIVO (CON GRÁFICAS MENSUALES Y TICKET PROMEDIO)
     // ---------------------------------------------------------
     function onLyCompareControlChange(manual = false) {
       if (manual) lyDateManuallySet = true;
@@ -2321,8 +2526,6 @@
 
       const inCurr = rowsCurr.filter(r => r.channel === 'SELL_IN');
       const outCurr = rowsCurr.filter(r => r.channel === 'SELL_OUT');
-      const inPrev = rowsPrev.filter(r => r.channel === 'SELL_IN');
-      const outPrev = rowsPrev.filter(r => r.channel === 'SELL_OUT');
 
       const inMxn = inCurr.reduce((s, r) => s + r.amount, 0);
       const inPcs = inCurr.reduce((s, r) => s + r.units, 0);
@@ -2344,9 +2547,197 @@
       elOutPcs.textContent = fmtInt.format(outPcs);
       elOutPcs.className = `text-xl sm:text-2xl font-black mt-2 tracking-tight tabular-nums ${outPcs < 0 ? 'text-rose-400' : 'text-white'}`;
 
-      const mTag = f.month === 'ALL' ? '' : ` ${MONTH_SHORT_ES[Number(f.month)].toUpperCase()}`;
-      document.getElementById('lblSellInCompPeriod').textContent = `${prevYr}${mTag} vs ${currYr}${mTag}`;
-      document.getElementById('lblSellOutCompPeriod').textContent = `${prevYr}${mTag} vs ${currYr}${mTag}`;
+      document.getElementById('lblSellInCompPeriod').textContent = `${prevYr} vs ${currYr}`;
+      document.getElementById('lblSellOutCompPeriod').textContent = `${prevYr} vs ${currYr}`;
+
+      // Series mensuales (Ene - Dic) respondiendo a filtros globales (Cliente, Agente, Zona, Categoría, Segmento)
+      const fullYrInCurr = getFilteredRecords({ year: String(currYr), month: 'ALL' }).filter(r => r.channel === 'SELL_IN');
+      const fullYrInPrev = getFilteredRecords({ year: String(prevYr), month: 'ALL' }).filter(r => r.channel === 'SELL_IN');
+      const fullYrOutCurr = getFilteredRecords({ year: String(currYr), month: 'ALL' }).filter(r => r.channel === 'SELL_OUT');
+      const fullYrOutPrev = getFilteredRecords({ year: String(prevYr), month: 'ALL' }).filter(r => r.channel === 'SELL_OUT');
+
+      const buildMonthlySeries = (currList, prevList) => {
+        const months = [1,2,3,4,5,6,7,8,9,10,11,12];
+        const prevAmt = [], currAmt = [], ticketAvg = [], diffPct = [];
+        months.forEach(m => {
+          const pRows = prevList.filter(r => r.month === m);
+          const cRows = currList.filter(r => r.month === m);
+          const pA = pRows.reduce((s, r) => s + r.amount, 0);
+          const cA = cRows.reduce((s, r) => s + r.amount, 0);
+          const cU = cRows.reduce((s, r) => s + r.units, 0);
+          prevAmt.push(pA);
+          currAmt.push(cA);
+          ticketAvg.push(cU > 0 && cA > 0 ? Math.round(cA / cU) : null);
+          diffPct.push(pA !== 0 ? Math.round(((cA - pA) / Math.abs(pA)) * 100) : (cA > 0 ? 100 : 0));
+        });
+        return { labels: MONTH_SHORT_ES.slice(1), prevAmt, currAmt, ticketAvg, diffPct };
+      };
+
+      const inSeries = buildMonthlySeries(fullYrInCurr, fullYrInPrev);
+      const outSeries = buildMonthlySeries(fullYrOutCurr, fullYrOutPrev);
+      const selMonthIdx = f.month === 'ALL' ? -1 : Number(f.month) - 1;
+
+      renderChart('chartExecSellInBar', {
+        data: {
+          labels: inSeries.labels,
+          datasets: [
+            {
+              type: 'line',
+              label: `Ticket Prom. ${currYr}`,
+              data: inSeries.ticketAvg,
+              yAxisID: 'yTicket',
+              borderColor: '#0B1933',
+              backgroundColor: '#F59E0B',
+              borderWidth: 2,
+              pointRadius: 3,
+              pointHoverRadius: 5,
+              tension: 0.3,
+              spanGaps: true,
+              order: 0
+            },
+            {
+              type: 'bar',
+              label: `Sell In ${prevYr}`,
+              data: inSeries.prevAmt,
+              yAxisID: 'y',
+              backgroundColor: 'rgba(148, 163, 184, 0.35)',
+              borderColor: 'rgba(100, 116, 139, 0.55)',
+              borderWidth: 1,
+              borderRadius: 4,
+              maxBarThickness: 12,
+              order: 2
+            },
+            {
+              type: 'bar',
+              label: `Sell In ${currYr}`,
+              data: inSeries.currAmt,
+              yAxisID: 'y',
+              backgroundColor: inSeries.currAmt.map((_, idx) => idx === selMonthIdx ? '#0F766E' : '#00999E'),
+              borderRadius: 4,
+              maxBarThickness: 14,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { boxWidth: 9, padding: 8, font: { size: 9.5, weight: '700' }, color: '#475569' } },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0]?.dataIndex ?? 0;
+                  const dif = inSeries.diffPct[idx];
+                  return `Crecimiento YoY: ${dif >= 0 ? '+' : ''}${dif}%`;
+                },
+                label: (c) => {
+                  if (c.dataset.yAxisID === 'yTicket') {
+                    return c.raw !== null ? ` Ticket Promedio: ${fmtMXN.format(c.raw)} / pza` : ' Ticket Promedio: —';
+                  }
+                  return ` ${c.dataset.label}: ${fmtMXN.format(Number(c.raw || 0))}`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#F1F5F9' },
+              ticks: { font: { size: 9.5 }, callback: v => Math.abs(v) >= 1000000 ? `$${(v / 1000000).toFixed(1)}M` : `$${Math.round(v / 1000)}k` }
+            },
+            yTicket: {
+              position: 'right',
+              beginAtZero: true,
+              grid: { drawOnChartArea: false },
+              ticks: { font: { size: 9 }, color: '#B45309', callback: v => `$${fmtInt.format(v)}` }
+            },
+            x: { grid: { display: false }, ticks: { font: { size: 9.5, weight: '700' } } }
+          }
+        }
+      });
+
+      renderChart('chartExecSellOutBar', {
+        data: {
+          labels: outSeries.labels,
+          datasets: [
+            {
+              type: 'line',
+              label: `Ticket Prom. ${currYr}`,
+              data: outSeries.ticketAvg,
+              yAxisID: 'yTicket',
+              borderColor: '#FACC15',
+              backgroundColor: '#FACC15',
+              borderWidth: 2,
+              pointRadius: 3,
+              pointHoverRadius: 5,
+              tension: 0.3,
+              spanGaps: true,
+              order: 0
+            },
+            {
+              type: 'bar',
+              label: `Sell Out ${prevYr}`,
+              data: outSeries.prevAmt,
+              yAxisID: 'y',
+              backgroundColor: 'rgba(148, 163, 184, 0.25)',
+              borderColor: 'rgba(148, 163, 184, 0.45)',
+              borderWidth: 1,
+              borderRadius: 4,
+              maxBarThickness: 12,
+              order: 2
+            },
+            {
+              type: 'bar',
+              label: `Sell Out ${currYr}`,
+              data: outSeries.currAmt,
+              yAxisID: 'y',
+              backgroundColor: outSeries.currAmt.map((_, idx) => idx === selMonthIdx ? '#0284C7' : '#38BDF8'),
+              borderRadius: 4,
+              maxBarThickness: 14,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { boxWidth: 9, padding: 8, font: { size: 9.5, weight: '700' }, color: '#CBD5E1' } },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0]?.dataIndex ?? 0;
+                  const dif = outSeries.diffPct[idx];
+                  return `Crecimiento YoY: ${dif >= 0 ? '+' : ''}${dif}%`;
+                },
+                label: (c) => {
+                  if (c.dataset.yAxisID === 'yTicket') {
+                    return c.raw !== null ? ` Ticket Promedio: ${fmtMXN.format(c.raw)} / pza` : ' Ticket Promedio: —';
+                  }
+                  return ` ${c.dataset.label}: ${fmtMXN.format(Number(c.raw || 0))}`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(255,255,255,0.08)' },
+              ticks: { color: '#94A3B8', font: { size: 9.5 }, callback: v => Math.abs(v) >= 1000000 ? `$${(v / 1000000).toFixed(1)}M` : `$${Math.round(v / 1000)}k` }
+            },
+            yTicket: {
+              position: 'right',
+              beginAtZero: true,
+              grid: { drawOnChartArea: false },
+              ticks: { color: '#FDE047', font: { size: 9 }, callback: v => `$${fmtInt.format(v)}` }
+            },
+            x: { grid: { display: false }, ticks: { color: '#E2E8F0', font: { size: 9.5, weight: '700' } } }
+          }
+        }
+      });
 
       const groupModel = (list) => {
         const m = new Map();
@@ -2360,110 +2751,7 @@
       };
 
       const inModels = groupModel(inCurr);
-      const inPrevList = groupModel(inPrev);
-      const inPrevMap = new Map(inPrevList);
-      const inPrevTotalAmt = inPrevList.reduce((s, x) => s + Math.max(0, x[1].amt), 0);
-      const inCurrTotalAmt = inModels.reduce((s, x) => s + Math.max(0, x[1].amt), 0);
-      const topIn = inModels.slice(0, 9);
-
-      renderChart('chartExecSellInBar', {
-        type: 'bar',
-        data: {
-          labels: topIn.map(x => x[0]),
-          datasets: [
-            {
-              label: `Sell In ${prevYr}${mTag}`,
-              data: topIn.map(x => (inPrevMap.get(x[0])?.amt || 0)),
-              backgroundColor: 'rgba(148, 163, 184, 0.35)',
-              borderColor: 'rgba(100, 116, 139, 0.55)',
-              borderWidth: 1,
-              borderRadius: 5,
-              maxBarThickness: 18
-            },
-            {
-              label: `Sell In ${currYr}${mTag}`,
-              data: topIn.map(x => x[1].amt),
-              backgroundColor: '#00999E',
-              borderRadius: 5,
-              maxBarThickness: 22
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'top', align: 'end', labels: { boxWidth: 10, font: { size: 10, weight: '700' }, color: '#475569' } },
-            tooltip: {
-              callbacks: {
-                label: c => {
-                  const val = Number(c.raw || 0);
-                  const denom = c.datasetIndex === 0 ? inPrevTotalAmt : inCurrTotalAmt;
-                  const pct = denom > 0 ? ((val / denom) * 100).toFixed(1) : '0.0';
-                  return ` ${c.dataset.label}: ${fmtMXN.format(val)} (${pct}%)`;
-                }
-              }
-            }
-          },
-          scales: {
-            y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 10 }, callback: v => `$${Math.round(v / 1000)}k` } },
-            x: { grid: { display: false }, ticks: { font: { size: 9.5, weight: '700' } } }
-          }
-        }
-      });
-
       const outModels = groupModel(outCurr);
-      const outPrevList = groupModel(outPrev);
-      const outPrevMap = new Map(outPrevList);
-      const outPrevTotalAmt = outPrevList.reduce((s, x) => s + Math.max(0, x[1].amt), 0);
-      const outCurrTotalAmt = outModels.reduce((s, x) => s + Math.max(0, x[1].amt), 0);
-      const topOut = outModels.slice(0, 9);
-
-      renderChart('chartExecSellOutBar', {
-        type: 'bar',
-        data: {
-          labels: topOut.map(x => x[0]),
-          datasets: [
-            {
-              label: `Sell Out ${prevYr}${mTag}`,
-              data: topOut.map(x => (outPrevMap.get(x[0])?.amt || 0)),
-              backgroundColor: 'rgba(148, 163, 184, 0.25)',
-              borderColor: 'rgba(148, 163, 184, 0.45)',
-              borderWidth: 1,
-              borderRadius: 5,
-              maxBarThickness: 18
-            },
-            {
-              label: `Sell Out ${currYr}${mTag}`,
-              data: topOut.map(x => x[1].amt),
-              backgroundColor: '#38BDF8',
-              borderRadius: 5,
-              maxBarThickness: 22
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'top', align: 'end', labels: { boxWidth: 10, font: { size: 10, weight: '700' }, color: '#CBD5E1' } },
-            tooltip: {
-              callbacks: {
-                label: c => {
-                  const val = Number(c.raw || 0);
-                  const denom = c.datasetIndex === 0 ? outPrevTotalAmt : outCurrTotalAmt;
-                  const pct = denom > 0 ? ((val / denom) * 100).toFixed(1) : '0.0';
-                  return ` ${c.dataset.label}: ${fmtMXN.format(val)} (${pct}%)`;
-                }
-              }
-            }
-          },
-          scales: {
-            y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#94A3B8', font: { size: 10 }, callback: v => `$${Math.round(v / 1000)}k` } },
-            x: { grid: { display: false }, ticks: { color: '#E2E8F0', font: { size: 9.5, weight: '700' } } }
-          }
-        }
-      });
 
       const buildSideLegendPcs = (items, colors, totalPcs, darkBg = false) => {
         if (!items.length || totalPcs <= 0) return `<p class="text-slate-400">Sin datos</p>`;
@@ -2541,15 +2829,10 @@
       });
       document.getElementById('legendExecSellOutDonut').innerHTML = buildSideLegendPcs(outModelsByPcs, PALETTE_BLUE, outTotalPcs, true);
 
-      const yrInCurr = getFilteredRecords({ month: 'ALL' }).filter(r => r.channel === 'SELL_IN');
-      const yrInPrev = getFilteredRecords({ year: String(prevYr), month: 'ALL' }).filter(r => r.channel === 'SELL_IN');
-      const yrOutCurr = getFilteredRecords({ month: 'ALL' }).filter(r => r.channel === 'SELL_OUT');
-      const yrOutPrev = getFilteredRecords({ year: String(prevYr), month: 'ALL' }).filter(r => r.channel === 'SELL_OUT');
-
-      const yInC_A = yrInCurr.reduce((s, r) => s + r.amount, 0), yInC_U = yrInCurr.reduce((s, r) => s + r.units, 0);
-      const yInP_A = yrInPrev.reduce((s, r) => s + r.amount, 0), yInP_U = yrInPrev.reduce((s, r) => s + r.units, 0);
-      const yOutC_A = yrOutCurr.reduce((s, r) => s + r.amount, 0), yOutC_U = yrOutCurr.reduce((s, r) => s + r.units, 0);
-      const yOutP_A = yrOutPrev.reduce((s, r) => s + r.amount, 0), yOutP_U = yrOutPrev.reduce((s, r) => s + r.units, 0);
+      const yInC_A = fullYrInCurr.reduce((s, r) => s + r.amount, 0), yInC_U = fullYrInCurr.reduce((s, r) => s + r.units, 0);
+      const yInP_A = fullYrInPrev.reduce((s, r) => s + r.amount, 0), yInP_U = fullYrInPrev.reduce((s, r) => s + r.units, 0);
+      const yOutC_A = fullYrOutCurr.reduce((s, r) => s + r.amount, 0), yOutC_U = fullYrOutCurr.reduce((s, r) => s + r.units, 0);
+      const yOutP_A = fullYrOutPrev.reduce((s, r) => s + r.amount, 0), yOutP_U = fullYrOutPrev.reduce((s, r) => s + r.units, 0);
 
       document.getElementById('yoyBadgeYears').textContent = `${prevYr} vs ${currYr}`;
       document.getElementById('lblInPrevYr').textContent = `Sell In ${prevYr}`;
@@ -2782,7 +3065,7 @@
     }
 
     // ---------------------------------------------------------
-    // 7. MÓDULO 2: SCORECARD COMERCIAL (SIMÉTRICO Y REFINADO)
+    // 7. MÓDULO 2: SCORECARD COMERCIAL
     // ---------------------------------------------------------
     function renderScorecardModule() {
       const f = getGlobalFilters();
@@ -3665,7 +3948,7 @@
     }
 
     // ---------------------------------------------------------
-    // 8B. GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN (DONA GRANDE)
+    // 8B. GRÁFICA DINÁMICA DE PARTICIPACIÓN SELL IN
     // ---------------------------------------------------------
     let lastSellInShareSummary = null;
     const PALETTE_SELL_IN_SHARE = [
@@ -3738,7 +4021,7 @@
       };
       const metricLabels = {
         net: 'Facturación Neta ($ MXN)',
-        gross: 'Facturación Bruta ($ MXN)',
+        gross: 'Importe Bruto ($ MXN • Col. P Val.Netos)',
         units: 'Volumen (Piezas)'
       };
 
@@ -3751,7 +4034,7 @@
       if (titleEl) titleEl.textContent = `Participación Sell In por ${groupLabels[groupBy] || 'Cliente'}`;
       if (subEl) subEl.textContent = `${metricLabels[metric]} • ${mText}${ag !== 'ALL' ? ` • Agente: ${ag}` : ''}${seg !== 'ALL' ? ` • ${seg}` : ''}`;
       if (thEnt) thEnt.textContent = groupLabels[groupBy] || 'Concepto';
-      if (thAmt) thAmt.textContent = metric === 'gross' ? 'Facturación Bruta' : (metric === 'units' ? 'Importe Neto' : 'Facturación Neta');
+      if (thAmt) thAmt.textContent = metric === 'gross' ? 'Importe Bruto' : (metric === 'units' ? 'Importe Neto' : 'Facturación Neta');
 
       const filtered = allRecords.filter(r => {
         if (r.channel !== 'SELL_IN') return false;
@@ -4197,7 +4480,7 @@
     }
 
     // ---------------------------------------------------------
-    // 9. MÓDULO 4: MATRIZ DINÁMICA BI
+    // 9. MÓDULO 4: MATRIZ DINÁMICA BI (SOPORTA IMPORTE BRUTO)
     // ---------------------------------------------------------
     let lastPivotExportMatrix = [];
 
@@ -4330,7 +4613,7 @@
       let rowKeys = [...new Set(records.map(r => String(r[rowDim] || 'N/A')))];
       let colKeys = colDim === 'NONE' ? ['TOTAL'] : sortPivotKeys([...new Set(records.map(r => String(r[colDim] || 'N/A')))], colDim);
 
-      const makeBucket = () => ({ inA: 0, inU: 0, outA: 0, outU: 0 });
+      const makeBucket = () => ({ inA: 0, inG: 0, inU: 0, outA: 0, outG: 0, outU: 0 });
       const matrix = {};
       const colTotals = {};
       colKeys.forEach(ck => { colTotals[ck] = makeBucket(); });
@@ -4345,9 +4628,10 @@
         const rk = String(r[rowDim] || 'N/A');
         const ck = colDim === 'NONE' ? 'TOTAL' : String(r[colDim] || 'N/A');
         const isIn = r.channel === 'SELL_IN';
+        const grossVal = r.grossAmount !== undefined ? r.grossAmount : r.amount;
         const addTo = (b) => {
-          if (isIn) { b.inA += r.amount; b.inU += r.units; }
-          else { b.outA += r.amount; b.outU += r.units; }
+          if (isIn) { b.inA += r.amount; b.inG += grossVal; b.inU += r.units; }
+          else { b.outA += r.amount; b.outG += grossVal; b.outU += r.units; }
         };
         addTo(matrix[rk][ck]);
         addTo(matrix[rk]._total);
@@ -4356,9 +4640,9 @@
       });
 
       const getSortScore = (b) => {
-        if (flow === 'SELL_IN') return metric === 'units' ? b.inU : b.inA;
-        if (flow === 'SELL_OUT') return metric === 'units' ? b.outU : b.outA;
-        return metric === 'units' ? (b.inU + b.outU) : (b.inA + b.outA);
+        if (flow === 'SELL_IN') return metric === 'units' ? b.inU : (metric === 'gross' ? b.inG : b.inA);
+        if (flow === 'SELL_OUT') return metric === 'units' ? b.outU : (metric === 'gross' ? b.outG : b.outA);
+        return metric === 'units' ? (b.inU + b.outU) : (metric === 'gross' ? (b.inG + b.outG) : (b.inA + b.outA));
       };
 
       if (rowDim === 'monthName' || rowDim === 'year' || rowDim === 'size') {
@@ -4395,7 +4679,7 @@
       const fmtPcs = (v) => v === 0 ? '—' : fmtInt.format(v);
 
       const renderCellContent = (amt, pcs, isTotalCell = false, isDarkRow = false) => {
-        if (metric === 'amount') {
+        if (metric === 'amount' || metric === 'gross') {
           if (amt === 0) return `<span class="${isDarkRow ? 'text-slate-600' : 'text-slate-300'}">—</span>`;
           const negCls = amt < 0 ? (isDarkRow ? 'text-rose-400 font-bold' : 'text-rose-600 font-bold') : (isDarkRow ? '' : 'font-bold text-navy-900');
           return `<span class="${negCls}">${fmtMoney(amt)}</span>`;
@@ -4427,15 +4711,20 @@
       else if (isBothMetric) csvHeaders.push('TOTAL ($)', 'TOTAL (Pzas)');
       else csvHeaders.push('TOTAL GENERAL');
 
+      const getBucketMoney = (b, isIn) => {
+        if (metric === 'gross') return isIn ? b.inG : b.outG;
+        return isIn ? b.inA : b.outA;
+      };
+
       const pushBucketCsv = (arr, b) => {
         if (isBothFlow && isBothMetric) arr.push(Math.round(b.inA), Math.round(b.inU), Math.round(b.outA), Math.round(b.outU));
-        else if (isBothFlow) arr.push(Math.round(metric === 'units' ? b.inU : b.inA), Math.round(metric === 'units' ? b.outU : b.outA));
+        else if (isBothFlow) arr.push(Math.round(metric === 'units' ? b.inU : getBucketMoney(b, true)), Math.round(metric === 'units' ? b.outU : getBucketMoney(b, false)));
         else if (isBothMetric) {
           const a = flow === 'SELL_IN' ? b.inA : b.outA;
           const u = flow === 'SELL_IN' ? b.inU : b.outU;
           arr.push(Math.round(a), Math.round(u));
         } else {
-          const v = flow === 'SELL_IN' ? (metric === 'units' ? b.inU : b.inA) : (metric === 'units' ? b.outU : b.outA);
+          const v = flow === 'SELL_IN' ? (metric === 'units' ? b.inU : getBucketMoney(b, true)) : (metric === 'units' ? b.outU : getBucketMoney(b, false));
           arr.push(Math.round(v));
         }
       };
@@ -4491,8 +4780,9 @@
 
       const renderBucketCells = (b, isTotal = false, isDark = false, colIdx = 0) => {
         if (!isBothFlow) {
-          const amt = flow === 'SELL_IN' ? b.inA : b.outA;
-          const pcs = flow === 'SELL_IN' ? b.inU : b.outU;
+          const isIn = flow === 'SELL_IN';
+          const amt = getBucketMoney(b, isIn);
+          const pcs = isIn ? b.inU : b.outU;
           const zebra = !isDark && !isTotal && (colIdx % 2 === 1) ? 'bg-slate-50/45' : '';
           const vBorder = !isTotal ? (isDark ? 'border-r border-slate-800' : 'border-r border-slate-200/75') : '';
           const baseCls = isTotal
@@ -4507,8 +4797,8 @@
           ? `min-w-[78px] font-black ${isDark ? 'bg-slate-900 text-white' : 'bg-slate-50 text-navy-900'}`
           : `${dataColWidthCls} border-r ${isDark ? 'border-slate-800 bg-slate-900 text-white' : 'border-slate-200/80 text-navy-900'}`;
         return `
-          <td class="${cellPadCls} ${inCls} text-right whitespace-nowrap">${renderCellContent(b.inA, b.inU, isTotal, isDark)}</td>
-          <td class="${cellPadCls} ${outCls} text-right whitespace-nowrap">${renderCellContent(b.outA, b.outU, isTotal, isDark)}</td>
+          <td class="${cellPadCls} ${inCls} text-right whitespace-nowrap">${renderCellContent(getBucketMoney(b, true), b.inU, isTotal, isDark)}</td>
+          <td class="${cellPadCls} ${outCls} text-right whitespace-nowrap">${renderCellContent(getBucketMoney(b, false), b.outU, isTotal, isDark)}</td>
         `;
       };
 
@@ -4541,7 +4831,7 @@
     }
 
     // ---------------------------------------------------------
-    // 10. MÓDULOS 5, 6 Y 7
+    // 10. MÓDULOS 5, 6, 7 Y MÓDULO SUPERVISORES (GNC POS)
     // ---------------------------------------------------------
     function renderClientsModule() {
       const f = getGlobalFilters();
@@ -4763,8 +5053,281 @@
       downloadBlob(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }), 'Consulta_Fecha_ColchoBoard.csv');
     }
 
+    let currentSupervisorSubTab = 'resumen';
+    function switchSupervisorSubTab(tabId) {
+      currentSupervisorSubTab = tabId;
+      document.querySelectorAll('.sup-subpanel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`supSubPanel_${tabId}`)?.classList.remove('hidden');
+      document.querySelectorAll('.sup-tab-btn').forEach(btn => {
+        if (btn.id === `supTabBtn_${tabId}`) {
+          btn.className = 'sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white transition';
+        } else {
+          btn.className = 'sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition';
+        }
+      });
+    }
+
+    function getAssignedSupervisorForStore(storeId, zone) {
+      const dir = (masterCatalog.storesById || {})[String(storeId || '')];
+      if (dir && dir.supervisor) return dir.supervisor;
+      const z = normalizeText(zone || (dir && dir.zone) || '');
+      if (z.includes('occidente') || z.includes('guadalajara') || z.includes('jalisco') || z.includes('bajio') || z.includes('leon') || z.includes('centro') || z.includes('cdmx') || z.includes('mexico') || z.includes('sur')) {
+        return 'JONATHAN MORALES';
+      }
+      return 'ISRAEL SOLANO';
+    }
+
+    function renderSupervisoresModule() {
+      const f = getGlobalFilters();
+      const currYr = Number(f.year);
+      const prevYr = currYr - 1;
+      const storesDir = masterCatalog.storesById || {};
+
+      const isGncRecord = (r) => {
+        if (r.channel !== 'SELL_OUT') return false;
+        const c = normalizeText(r.client);
+        return !c || c.includes('314116') || c.includes('grupo nacional colchonero') || c.includes('super colchones') || c.includes('gnc');
+      };
+
+      const gncCurr = getFilteredRecords({ client: 'ALL', segment: 'ALL', agent: 'ALL' }).filter(isGncRecord);
+      const gncPrev = getFilteredRecords({ year: String(prevYr), client: 'ALL', segment: 'ALL', agent: 'ALL' }).filter(isGncRecord);
+
+      const totMxn = gncCurr.reduce((s, r) => s + r.amount, 0);
+      const totPcs = gncCurr.reduce((s, r) => s + r.units, 0);
+      const prevMxn = gncPrev.reduce((s, r) => s + r.amount, 0);
+      const prevPcs = gncPrev.reduce((s, r) => s + r.units, 0);
+
+      const gMxn = prevMxn > 0 ? Math.round(((totMxn - prevMxn) / prevMxn) * 100) : 0;
+      const gPcs = prevPcs > 0 ? Math.round(((totPcs - prevPcs) / prevPcs) * 100) : 0;
+
+      document.getElementById('supKpiMxn').textContent = fmtMXN.format(totMxn);
+      document.getElementById('supKpiMxnSub').textContent = prevMxn > 0 ? `vs ${prevYr}: ${gMxn >= 0 ? '+' : ''}${gMxn}%` : `vs ${prevYr}: Sin base`;
+      document.getElementById('supKpiPcs').textContent = fmtInt.format(totPcs);
+      document.getElementById('supKpiPcsSub').textContent = prevPcs > 0 ? `vs ${prevYr}: ${gPcs >= 0 ? '+' : ''}${gPcs}%` : `vs ${prevYr}: Sin base`;
+      document.getElementById('supKpiTicket').textContent = totPcs > 0 ? fmtMXN.format(totMxn / totPcs) : '$0';
+
+      const storeAgg = new Map();
+      const modelAgg = new Map();
+      const zoneAgg = new Map();
+
+      gncCurr.forEach(r => {
+        const sKey = normalizeStoreKey(r.storeId) || r.storeName || '0';
+        const dir = storesDir[sKey];
+        const cleanName = (dir && dir.storeName) || r.storeName || (sKey !== '0' ? `Sucursal ${sKey}` : 'Sin Sucursal');
+        const cleanZone = (dir && isValidZoneName(dir.zone)) ? dir.zone : (isValidZoneName(r.zone) ? r.zone : 'SIN ZONA');
+
+        const sObj = storeAgg.get(sKey) || { storeId: sKey, storeName: cleanName, zone: cleanZone, units: 0, amount: 0 };
+        sObj.units += r.units;
+        sObj.amount += r.amount;
+        storeAgg.set(sKey, sObj);
+
+        const mObj = modelAgg.get(r.model) || { units: 0, amount: 0 };
+        mObj.units += r.units;
+        mObj.amount += r.amount;
+        modelAgg.set(r.model, mObj);
+
+        if (isValidZoneName(cleanZone)) {
+          const zObj = zoneAgg.get(cleanZone) || { units: 0, amount: 0 };
+          zObj.units += r.units;
+          zObj.amount += r.amount;
+          zoneAgg.set(cleanZone, zObj);
+        }
+      });
+
+      const storeList = [...storeAgg.values()].sort((a, b) => b.units - a.units || b.amount - a.amount);
+      const zoneList = [...zoneAgg.entries()].sort((a, b) => b[1].units - a[1].units);
+      document.getElementById('supKpiStores').textContent = fmtInt.format(storeList.length);
+      document.getElementById('supKpiTopZone').textContent = zoneList.length ? `Zona líder: ${zoneList[0][0]}` : 'Zona líder: —';
+
+      const mByPcs = [...modelAgg.entries()].filter(x => x[1].units > 0).sort((a, b) => b[1].units - a[1].units);
+      const mByMxn = [...modelAgg.entries()].filter(x => x[1].amount > 0).sort((a, b) => b[1].amount - a[1].amount);
+      document.getElementById('supDonutPcsTotal').textContent = `${fmtInt.format(totPcs)} pcs`;
+      document.getElementById('supDonutMxnTotal').textContent = fmtMXN.format(totMxn);
+
+      renderChart('chartSupModelPcsDonut', {
+        type: 'doughnut',
+        data: {
+          labels: mByPcs.slice(0, 7).map(x => x[0]),
+          datasets: [{ data: mByPcs.slice(0, 7).map(x => x[1].units), backgroundColor: PALETTE_TEAL, borderWidth: 2, borderColor: '#FFFFFF' }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: { display: false },
+            donutPercentPlugin: { enabled: true, minPct: 5, centerLabel: 'GNC PCS', centerValue: fmtInt.format(totPcs), centerValColor: '#007D84' }
+          }
+        }
+      });
+      document.getElementById('legendSupModelPcsDonut').innerHTML = mByPcs.slice(0, 7).map((x, i) => `
+        <div class="flex items-center justify-between gap-2">
+          <span class="flex items-center gap-1.5 truncate font-bold text-slate-700"><span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${PALETTE_TEAL[i % PALETTE_TEAL.length]}"></span><span class="truncate">${x[0]}</span></span>
+          <span class="font-extrabold text-navy-900 shrink-0">${totPcs > 0 ? Math.round((x[1].units / totPcs) * 100) : 0}%</span>
+        </div>
+      `).join('') || '<p class="text-slate-400">Sin datos</p>';
+
+      renderChart('chartSupModelMxnDonut', {
+        type: 'doughnut',
+        data: {
+          labels: mByMxn.slice(0, 7).map(x => x[0]),
+          datasets: [{ data: mByMxn.slice(0, 7).map(x => x[1].amount), backgroundColor: PALETTE_BLUE, borderWidth: 2, borderColor: '#0B1933' }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: { display: false },
+            donutPercentPlugin: { enabled: true, minPct: 5, centerLabel: 'GNC MXN', centerSubColor: '#94A3B8', centerValue: fmtMXN.format(totMxn), centerValColor: '#FFFFFF' }
+          }
+        }
+      });
+      document.getElementById('legendSupModelMxnDonut').innerHTML = mByMxn.slice(0, 7).map((x, i) => `
+        <div class="flex items-center justify-between gap-2">
+          <span class="flex items-center gap-1.5 truncate font-bold text-slate-200"><span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${PALETTE_BLUE[i % PALETTE_BLUE.length]}"></span><span class="truncate">${x[0]}</span></span>
+          <span class="font-extrabold text-sky-300 shrink-0">${totMxn > 0 ? Math.round((x[1].amount / totMxn) * 100) : 0}%</span>
+        </div>
+      `).join('') || '<p class="text-slate-400">Sin datos</p>';
+
+      document.getElementById('supStoresRankBadge').textContent = `${storeList.length} tiendas`;
+      document.getElementById('supStoresRankingBody').innerHTML = storeList.map((s, idx) => {
+        const sh = totPcs > 0 ? ((s.units / totPcs) * 100).toFixed(1) : '0.0';
+        return `
+          <tr class="hover:bg-teal-50/30">
+            <td class="py-2.5 px-3 font-bold text-slate-400 border-r border-slate-200/75">${idx + 1}</td>
+            <td class="py-2.5 px-3 font-mono font-extrabold text-teal-700 border-r border-slate-200/75">${s.storeId}</td>
+            <td class="py-2.5 px-4 font-extrabold text-navy-900 border-r border-slate-200/75">${s.storeName}</td>
+            <td class="py-2.5 px-3 text-[11px] text-slate-500 border-r border-slate-200/75">${s.zone}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold text-navy-900 border-r border-slate-200/75 bg-slate-50/45">${fmtInt.format(s.units)}</td>
+            <td class="py-2.5 px-4 text-right font-extrabold text-teal-700 border-r border-slate-200/75">${fmtMXN.format(s.amount)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-slate-600">${sh}%</td>
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin datos Sell Out GNC</td></tr>`;
+
+      const gMetric = document.getElementById('supGrowthMetric')?.value || 'units';
+      const supFilter = document.getElementById('supGrowthSupervisorFilter')?.value || 'ALL';
+      document.getElementById('supGrowthTitle').textContent = `Comparativo por Tienda: ${prevYr} vs ${currYr}`;
+      document.getElementById('supThPrevYr').textContent = String(prevYr);
+      document.getElementById('supThCurrYr').textContent = String(currYr);
+
+      const growthMap = new Map();
+      const upsertStoreGrowth = (r, isCurr) => {
+        const sKey = normalizeStoreKey(r.storeId) || r.storeName || '0';
+        const dir = storesDir[sKey];
+        const cleanName = (dir && dir.storeName) || r.storeName || (sKey !== '0' ? `Sucursal ${sKey}` : 'Sin Sucursal');
+        const cleanZone = (dir && isValidZoneName(dir.zone)) ? dir.zone : (isValidZoneName(r.zone) ? r.zone : 'SIN ZONA');
+        const supName = getAssignedSupervisorForStore(sKey, cleanZone);
+        const cur = growthMap.get(sKey) || { storeId: sKey, storeName: cleanName, zone: cleanZone, supervisor: supName, pU: 0, pA: 0, cU: 0, cA: 0 };
+        if (isCurr) { cur.cU += r.units; cur.cA += r.amount; }
+        else { cur.pU += r.units; cur.pA += r.amount; }
+        growthMap.set(sKey, cur);
+      };
+      gncPrev.forEach(r => upsertStoreGrowth(r, false));
+      gncCurr.forEach(r => upsertStoreGrowth(r, true));
+
+      const growthRows = [...growthMap.values()]
+        .filter(x => supFilter === 'ALL' || x.supervisor === supFilter)
+        .sort((a, b) => (gMetric === 'amount' ? b.cA - a.cA : b.cU - a.cU));
+
+      let growingCount = 0;
+      document.getElementById('supGrowthTableBody').innerHTML = growthRows.map(x => {
+        const prevV = gMetric === 'amount' ? x.pA : x.pU;
+        const currV = gMetric === 'amount' ? x.cA : x.cU;
+        const pct = prevV > 0 ? Math.round(((currV - prevV) / prevV) * 100) : (currV > 0 ? 100 : 0);
+        if (currV > prevV) growingCount++;
+        const light = currV > prevV ? '🟢' : (currV === prevV ? '🟡' : '🔴');
+        const fmtV = (v) => gMetric === 'amount' ? fmtMXN.format(v) : fmtInt.format(v);
+        return `
+          <tr class="hover:bg-teal-50/30">
+            <td class="py-2.5 px-3 font-mono font-extrabold text-teal-700 border-r border-slate-200/75">${x.storeId}</td>
+            <td class="py-2.5 px-4 font-extrabold text-navy-900 border-r border-slate-200/75">${x.storeName}</td>
+            <td class="py-2.5 px-3 text-right text-slate-600 font-semibold border-r border-slate-200/75 bg-slate-50/45">${fmtV(prevV)}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold text-navy-900 border-r border-slate-200/75">${fmtV(currV)}</td>
+            <td class="py-2.5 px-2 text-center border-r border-slate-200/75">${light}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold border-r border-slate-200/75 ${pct >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${pct >= 0 ? '+' : ''}${pct}%</td>
+            <td class="py-2.5 px-4 text-[11px] font-bold text-slate-700">${x.supervisor}</td>
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin tiendas para comparar</td></tr>`;
+
+      const growRate = growthRows.length ? Math.round((growingCount / growthRows.length) * 100) : 0;
+      document.getElementById('supGrowthSummaryChip').textContent = `${growingCount} / ${growthRows.length} tiendas creciendo (${growRate}%)`;
+
+      const zTotalPcs = zoneList.reduce((s, x) => s + x[1].units, 0);
+      const zTotalMxn = zoneList.reduce((s, x) => s + x[1].amount, 0);
+      renderChart('chartSupZonePcsDonut', {
+        type: 'doughnut',
+        data: {
+          labels: zoneList.map(x => x[0]),
+          datasets: [{ data: zoneList.map(x => x[1].units), backgroundColor: PALETTE_ZONE, borderWidth: 2, borderColor: '#FFFFFF' }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: { display: false },
+            donutPercentPlugin: { enabled: true, minPct: 5, centerLabel: 'ZONAS PCS', centerValue: fmtInt.format(zTotalPcs) }
+          }
+        }
+      });
+      document.getElementById('legendSupZonePcsDonut').innerHTML = zoneList.map((z, i) => `
+        <div class="flex items-center justify-between gap-2">
+          <span class="flex items-center gap-1.5 truncate font-bold text-slate-700"><span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${PALETTE_ZONE[i % PALETTE_ZONE.length]}"></span><span class="truncate">${z[0]}</span></span>
+          <span class="font-extrabold text-navy-900 shrink-0">${zTotalPcs > 0 ? Math.round((z[1].units / zTotalPcs) * 100) : 0}%</span>
+        </div>
+      `).join('') || '<p class="text-slate-400">Sin zonas</p>';
+
+      renderChart('chartSupZoneMxnDonut', {
+        type: 'doughnut',
+        data: {
+          labels: zoneList.map(x => x[0]),
+          datasets: [{ data: zoneList.map(x => x[1].amount), backgroundColor: PALETTE_BLUE, borderWidth: 2, borderColor: '#0B1933' }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: { display: false },
+            donutPercentPlugin: { enabled: true, minPct: 5, centerLabel: 'ZONAS MXN', centerSubColor: '#94A3B8', centerValue: fmtMXN.format(zTotalMxn), centerValColor: '#FFFFFF' }
+          }
+        }
+      });
+      document.getElementById('legendSupZoneMxnDonut').innerHTML = zoneList.map((z, i) => `
+        <div class="flex items-center justify-between gap-2">
+          <span class="flex items-center gap-1.5 truncate font-bold text-slate-200"><span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${PALETTE_BLUE[i % PALETTE_BLUE.length]}"></span><span class="truncate">${z[0]}</span></span>
+          <span class="font-extrabold text-sky-300 shrink-0">${zTotalMxn > 0 ? Math.round((z[1].amount / zTotalMxn) * 100) : 0}%</span>
+        </div>
+      `).join('') || '<p class="text-slate-400">Sin zonas</p>';
+
+      document.getElementById('supDetailCount').textContent = `${fmtInt.format(gncCurr.length)} movimientos`;
+      document.getElementById('supDetailTableBody').innerHTML = [...gncCurr]
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .slice(0, 400)
+        .map(r => {
+          const sKey = normalizeStoreKey(r.storeId) || r.storeName || '0';
+          const dir = storesDir[sKey];
+          const cleanName = (dir && dir.storeName) || r.storeName || '—';
+          const cleanZone = (dir && isValidZoneName(dir.zone)) ? dir.zone : (r.zone || '—');
+          return `
+            <tr class="hover:bg-teal-50/30">
+              <td class="py-2 px-3 font-mono text-slate-600 border-r border-slate-200/75">${r.date}</td>
+              <td class="py-2 px-3 font-mono font-extrabold text-teal-700 border-r border-slate-200/75">${r.storeId || '—'}</td>
+              <td class="py-2 px-4 font-bold text-navy-900 border-r border-slate-200/75">${cleanName}</td>
+              <td class="py-2 px-3 text-slate-600 border-r border-slate-200/75">${cleanZone}</td>
+              <td class="py-2 px-3 font-extrabold text-navy-900 border-r border-slate-200/75">${r.model} <span class="text-slate-400 font-normal">${r.size}</span></td>
+              <td class="py-2 px-3 text-right font-bold border-r border-slate-200/75 bg-slate-50/45">${fmtInt.format(r.units)}</td>
+              <td class="py-2 px-4 text-right font-extrabold text-navy-900">${fmtMXN.format(r.amount)}</td>
+            </tr>
+          `;
+        }).join('') || `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin movimientos</td></tr>`;
+    }
+
     // ---------------------------------------------------------
-    // 11. MOTOR DE CARGA EXCEL (.XLSX)
+    // 11. MOTOR DE CARGA EXCEL (.XLSX) — INCLUYE COLUMNA P (VAL.NETOS) COMO IMPORTE BRUTO
     // ---------------------------------------------------------
     function parseDirectoryAndAgentsFromWorkbook(wb) {
       const storeDirById = new Map();
@@ -5016,7 +5579,7 @@
             return isSellIn ? 'CORPORATIVO' : 'SIN ZONA';
           };
 
-          // 2) BD SELL IN
+          // 2) BD SELL IN (Columna P / Val.Netos = Facturación Bruta)
           const sellInModelToType = new Map();
           const inSheets = wb.SheetNames.filter(n => {
             const u = normalizeText(n).replace(/\s+/g, '');
@@ -5024,16 +5587,16 @@
           });
 
           inSheets.forEach(sn => {
-            const { headers, rows, rawRows } = sheetToSmartData(wb.Sheets[sn], ['cliente', 'modelo', 'mes', 'ano', 'neto', 'unidades', 'piezas', 'cantidad', 'fecha', 'pcs', 'segmento', 'vendedor', 'agente', 'categoria', 'tipo']);
+            const { headers, rows, rawRows } = sheetToSmartData(wb.Sheets[sn], ['cliente', 'modelo', 'mes', 'ano', 'neto', 'val.netos', 'unidades', 'piezas', 'cantidad', 'fecha', 'pcs', 'segmento', 'vendedor', 'agente', 'categoria', 'tipo']);
             const normHeaders = headers.map(h => normalizeText(h));
 
-            const findColByHeader = (exactList, partialList = []) => {
+            const findColByHeader = (exactList, partialList = [], excludeIndices = []) => {
               for (const ex of exactList) {
-                const idx = normHeaders.findIndex(h => h === normalizeText(ex));
+                const idx = normHeaders.findIndex((h, i) => !excludeIndices.includes(i) && h === normalizeText(ex));
                 if (idx >= 0) return idx;
               }
               for (const pt of partialList) {
-                const idx = normHeaders.findIndex(h => h.includes(normalizeText(pt)));
+                const idx = normHeaders.findIndex((h, i) => !excludeIndices.includes(i) && h.includes(normalizeText(pt)));
                 if (idx >= 0) return idx;
               }
               return -1;
@@ -5048,16 +5611,21 @@
               ['unidades netas', 'suma de unidades netas', 'uds netas', 'pcs', 'piezas', 'unidades', 'cantidad'],
               ['unidades netas', 'uds netas', 'pieza', 'pcs', 'unid', 'cant']
             );
+            // Columna P (índice 15) = "Val.Netos" en template ColchoBoard -> Facturación Bruta
+            let grossColIdx = findColByHeader(
+              ['val.netos', 'val netos', 'valor neto', 'bruto', 'suma de bruto', 'importe bruto', 'subtotal', 'venta bruta'],
+              ['val.netos', 'val netos', 'bruto', 'subtotal']
+            );
+            if (grossColIdx < 0 && headers.length > 15) {
+              grossColIdx = 15; // Columna P (0-indexed: A=0 ... P=15)
+            }
             const amountColIdx = findColByHeader(
               ['neto', 'suma de neto', 'importe neto', 'venta neta', 'importe', 'total', 'monto'],
-              ['neto', 'importe', 'venta', 'monto']
-            );
-            const grossColIdx = findColByHeader(
-              ['bruto', 'suma de bruto', 'importe bruto', 'subtotal', 'venta bruta'],
-              ['bruto', 'subtotal']
+              ['neto', 'importe', 'venta', 'monto'],
+              grossColIdx >= 0 ? [grossColIdx] : []
             );
 
-            let cnt = 0, totPcs = 0, totAmt = 0;
+            let cnt = 0, totPcs = 0, totAmt = 0, totGross = 0;
             const uniqueClientsIn = new Set();
             const uniqueAgentsIn = new Set();
             let lastYear = new Date().getFullYear(), lastMonth = 1;
@@ -5120,9 +5688,9 @@
                 ? parseNum(rawArr[amountColIdx])
                 : (rawArr.length > 19 ? parseNum(rawArr[19]) : 0);
 
-              const grossAmount = grossColIdx >= 0
+              const grossAmount = (grossColIdx >= 0 && rawArr.length > grossColIdx && String(rawArr[grossColIdx] ?? '').trim() !== '')
                 ? parseNum(rawArr[grossColIdx])
-                : amount;
+                : (rawArr.length > 15 && String(rawArr[15] ?? '').trim() !== '' ? parseNum(rawArr[15]) : amount);
 
               const rawUen = getSmartCell(r, ['Nombre UEN', 'Zona', 'Plaza', 'UEN'], ['zona', 'plaza']);
               const resolvedZ = resolveZone(rawUen, null, true);
@@ -5131,6 +5699,7 @@
               if (rawAgent) uniqueAgentsIn.add(rawAgent);
               totPcs += units;
               totAmt += amount;
+              totGross += grossAmount;
               parsed.push({
                 folio: `SI-${seq++}`,
                 channel: 'SELL_IN',
@@ -5145,7 +5714,7 @@
               });
               cnt++;
             });
-            diagLines.push(`• SELL IN [${sn}]: ${cnt} filas | ${uniqueClientsIn.size} clientes | ${uniqueAgentsIn.size} agentes | ${fmtInt.format(totPcs)} pzas | ${fmtMXN.format(totAmt)}`);
+            diagLines.push(`• SELL IN [${sn}]: ${cnt} filas | ${uniqueClientsIn.size} clientes | ${fmtInt.format(totPcs)} pzas | Neto: ${fmtMXN.format(totAmt)} | Bruto (Col P): ${fmtMXN.format(totGross)}`);
           });
 
           // 3) BD SELL OUT
@@ -5248,7 +5817,8 @@
                 storeName: finalStoreName,
                 zone: resolvedZ,
                 model, size, units,
-                amount: Math.round(amount * 100) / 100
+                amount: Math.round(amount * 100) / 100,
+                grossAmount: Math.round(amount * 100) / 100
               });
               cnt++;
             });
