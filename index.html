@@ -3089,7 +3089,6 @@
 
       const allYears = [...new Set(baseRows.map(r => r.year).filter(y => y >= 2018 && y <= 2100))].sort((a, b) => a - b);
       const years = allYears.length ? allYears.slice(-5) : [targetYr - 4, targetYr - 3, targetYr - 2, targetYr - 1, targetYr];
-      const highlightM = f.month === 'ALL' ? 11 : Number(f.month);
 
       const spanBadge = document.getElementById('scorecardYearsSpanBadge');
       if (spanBadge) spanBadge.textContent = `${years[0]} - ${years[years.length - 1]} (Últimos 5 años)`;
@@ -3141,6 +3140,11 @@
         const hdrBgCls = isSellIn ? 'bg-[#007D84]' : 'bg-[#0B1933]';
         const hdrBorderCls = isSellIn ? 'border-teal-600/50' : 'border-slate-700/80';
         const hdrMonthTextCls = isSellIn ? 'text-white' : 'text-sky-300';
+
+        // Mes resaltado dinámico: usa el mes filtrado o el último mes con datos reales de esta sección en el año actual
+        const activeMonthsSec = [1,2,3,4,5,6,7,8,9,10,11,12].filter(m => sumMetric(sec.ch, targetYr, [m], sec.field) !== 0);
+        const lastSecMonth = activeMonthsSec.length ? Math.max(...activeMonthsSec) : maxActiveM;
+        const highlightM = f.month === 'ALL' ? lastSecMonth : Number(f.month);
 
         const fmt = (v) => v === 0 ? '—' : (sec.isMoney ? fmtMXN.format(v) : fmtInt.format(v));
         const getMonthColGuide = (idx, isDark = false) => {
