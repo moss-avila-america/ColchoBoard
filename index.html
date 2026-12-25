@@ -34,6 +34,24 @@
         }
       }
     };
+
+    const APP_ICON_FALLBACKS = [
+      './ColchoBoard_icon_app_8.png?v=3300',
+      './ColchoBoard_icon_app_7.png',
+      './ColchoBoard_icon_app_6.png',
+      './ColchoBoard_icon_app_5.png',
+      './ColchoBoard_icon_app.png'
+    ];
+    window.handleAppIconFallback = function (imgEl) {
+      if (!imgEl) return;
+      const step = Number(imgEl.dataset.fallbackStep || '0') + 1;
+      if (step < APP_ICON_FALLBACKS.length) {
+        imgEl.dataset.fallbackStep = String(step);
+        imgEl.src = APP_ICON_FALLBACKS[step];
+      } else {
+        imgEl.onerror = null;
+      }
+    };
   </script>
 
   <style>
@@ -1411,22 +1429,6 @@
     const SESSION_KEY = 'colchoboard_session_v3300';
     const OFFICIAL_GNC_CLIENT = '314116 GRUPO NACIONAL COLCHONERO';
     const DEFAULT_APP_ICON_FILE = './ColchoBoard_icon_app_8.png?v=3300';
-    const APP_ICON_FALLBACKS = [
-      './ColchoBoard_icon_app_8.png?v=3300',
-      './ColchoBoard_icon_app_7.png',
-      './ColchoBoard_icon_app_6.png',
-      './ColchoBoard_icon_app_5.png',
-      './ColchoBoard_icon_app.png'
-    ];
-
-    function handleAppIconFallback(imgEl) {
-      if (!imgEl) return;
-      const step = Number(imgEl.dataset.fallbackStep || '0') + 1;
-      if (step < APP_ICON_FALLBACKS.length) {
-        imgEl.dataset.fallbackStep = String(step);
-        imgEl.src = APP_ICON_FALLBACKS[step];
-      }
-    }
 
     let currentUser = null;
     let activeModule = 'resumen';
@@ -2627,12 +2629,17 @@
     }
 
     function getStoreMeta(storeId) {
-      const dir = (masterCatalog.storesById || {})[String(storeId || '')];
+      const key = normalizeStoreKey(storeId) || String(storeId || '').trim();
+      const dir = (masterCatalog.storesById || {})[key] || (masterCatalog.storesById || {})[String(storeId || '').trim()];
+      const cleanName = dir?.storeName && !isPureNumber(dir.storeName)
+        ? dir.storeName
+        : (key ? `Sucursal ${key}` : 'Sin Sucursal');
       return {
-        storeName: dir?.storeName || (storeId ? `Sucursal ${storeId}` : 'Sin Sucursal'),
-        zone: dir?.zone || 'SIN ZONA',
+        storeName: cleanName,
+        zone: dir?.zone && isValidZoneName(dir.zone) ? dir.zone : 'SIN ZONA',
         status: String(dir?.status || 'ACTIVE').toUpperCase(),
-        supervisor: String(dir?.supervisor || 'SIN ASIGNAR').toUpperCase()
+        supervisor: String(dir?.supervisor || 'SIN ASIGNAR').toUpperCase(),
+        supervisorCode: String(dir?.supervisorCode || '').trim()
       };
     }
 
@@ -2643,8 +2650,19 @@
       const zoneFilter = document.getElementById('supZoneFilter')?.value || 'ALL';
 
       const baseGnc = allRecords.filter(r => r.channel === 'SELL_OUT' && r.client === OFFICIAL_GNC_CLIENT).map(r => {
-        const meta = getStoreMeta(r.storeId);
-        return { ...r, storeName: r.storeName || meta.storeName, zone: isValidZoneName(r.zone) ? r.zone : meta.zone, status: meta.status, supervisor: meta.supervisor };
+        const sKey = normalizeStoreKey(r.storeId) || String(r.storeId || '').trim();
+        const meta = getStoreMeta(sKey);
+        const resolvedName = (meta.storeName && !isPureNumber(meta.storeName))
+          ? meta.storeName
+          : ((r.storeName && !isPureNumber(r.storeName)) ? r.storeName : (sKey ? `Sucursal ${sKey}` : 'Sin Sucursal'));
+        return {
+          ...r,
+          storeId: sKey || r.storeId,
+          storeName: resolvedName,
+          zone: isValidZoneName(r.zone) ? r.zone : meta.zone,
+          status: meta.status,
+          supervisor: meta.supervisor !== 'SIN ASIGNAR' ? meta.supervisor : (r.supervisor || 'SIN ASIGNAR')
+        };
       }).filter(r => {
         if (supFilter !== 'ALL' && r.supervisor !== supFilter) return false;
         if (zoneFilter !== 'ALL' && r.zone !== zoneFilter) return false;
@@ -2652,8 +2670,8 @@
         return true;
       });
 
-      const currRows = baseGnc.filter(r => r.year === currYr && (f.month === 'ALL' || r.month === Number(f.month)));
-      const prevRows = baseGnc.filter(r => r.year === prevYr && (f.month === 'ALL' || r.month === Number(f.month)));
+      const currRows = baseGnc.filter(r => String(r.year) === String(currYr) && (f.month === 'ALL' || String(r.month) === String(f.month)));
+      const prevRows = baseGnc.filter(r => String(r.year) === String(prevYr) && (f.month === 'ALL' || String(r.month) === String(f.month)));
 
       const cAmt = currRows.reduce((s, r) => s + r.amount, 0), cPcs = currRows.reduce((s, r) => s + r.units, 0);
       const pAmt = prevRows.reduce((s, r) => s + r.amount, 0), pPcs = prevRows.reduce((s, r) => s + r.units, 0);
@@ -2668,31 +2686,41 @@
       document.getElementById('supKpiPcsYoY').className = `block text-[11px] font-bold mt-1 ${gPcs >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
       document.getElementById('supKpiTicket').textContent = cPcs > 0 ? fmtMXN.format(cAmt / cPcs) : '$0';
 
-      const dirStores = Object.values(masterCatalog.storesById || {}).filter(s => (supFilter === 'ALL' || String(s.supervisor || 'SIN ASIGNAR').toUpperCase() === supFilter) && (zoneFilter === 'ALL' || s.zone === zoneFilter));
-      const activeDirCount = dirStores.filter(s => !String(s.status || 'ACTIVE').toUpperCase().includes('CLOSE')).length;
-      const soldStoresSet = new Set(currRows.map(r => r.storeId).filter(Boolean));
-      document.getElementById('supKpiStores').textContent = `${activeDirCount || soldStoresSet.size} / ${soldStoresSet.size} con venta`;
+      const dirStores = Object.values(masterCatalog.storesById || {}).filter(d => {
+        if (supFilter !== 'ALL' && String(d.supervisor || 'SIN ASIGNAR').toUpperCase() !== supFilter) return false;
+        if (zoneFilter !== 'ALL' && String(d.zone || 'SIN ZONA').toUpperCase() !== zoneFilter) return false;
+        return true;
+      });
+      const activeDirCount = dirStores.filter(d => !String(d.status || '').toUpperCase().includes('CLOSE')).length;
+      const storesWithSales = new Set(currRows.map(r => String(r.storeId || r.storeName)));
+      document.getElementById('supKpiStores').textContent = `${activeDirCount || storesWithSales.size} / ${storesWithSales.size} con venta`;
 
-      const statusBadge = (st) => String(st).toUpperCase().includes('CLOSE')
-        ? `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200">CLOSE</span>`
-        : `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">ACTIVE</span>`;
+      const statusBadge = (st) => {
+        const isClosed = String(st || '').toUpperCase().includes('CLOSE');
+        return `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${isClosed ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${isClosed ? 'CLOSE' : 'ACTIVE'}</span>`;
+      };
 
-      // Tab 1: Resumen Modelos
-      const modMap = new Map(); currRows.forEach(r => { const o = modMap.get(r.model) || { pcs:0,amt:0 }; o.pcs += r.units; o.amt += r.amount; modMap.set(r.model, o); });
-      const modPcs = [...modMap.entries()].sort((a,b) => b[1].pcs - a[1].pcs);
-      const modAmt = [...modMap.entries()].sort((a,b) => b[1].amt - a[1].amt);
-      const renderMiniLegend = (arr, key, tot) => arr.slice(0,8).map((x,i) => `<div class="flex justify-between gap-2"><span class="flex items-center gap-1.5 truncate font-bold text-slate-700"><span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${PALETTE_BLUE[i%PALETTE_BLUE.length]}"></span><span class="truncate">${x[0]}</span></span><span class="font-extrabold text-navy-900">${tot > 0 ? Math.round((x[1][key]/tot)*100) : 0}%</span></div>`).join('') || '<p class="text-slate-400">Sin datos</p>';
-      renderChart('chartSupModelPcs', { type:'doughnut', data:{ labels:modPcs.slice(0,8).map(x=>x[0]), datasets:[{ data:modPcs.slice(0,8).map(x=>x[1].pcs), backgroundColor:PALETTE_BLUE, borderWidth:2, borderColor:'#FFF' }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'58%', plugins:{ legend:{ display:false }, donutPercentPlugin:{ enabled:true, minPct:6, centerLabel:'GNC PCS', centerValue:fmtInt.format(cPcs) } } } });
-      document.getElementById('legendSupModelPcs').innerHTML = renderMiniLegend(modPcs, 'pcs', cPcs);
-      renderChart('chartSupModelAmt', { type:'doughnut', data:{ labels:modAmt.slice(0,8).map(x=>x[0]), datasets:[{ data:modAmt.slice(0,8).map(x=>x[1].amt), backgroundColor:PALETTE_TEAL, borderWidth:2, borderColor:'#FFF' }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'58%', plugins:{ legend:{ display:false }, donutPercentPlugin:{ enabled:true, minPct:6, centerLabel:'GNC MXN', centerValue:fmtMXN.format(cAmt) } } } });
-      document.getElementById('legendSupModelAmt').innerHTML = renderMiniLegend(modAmt, 'amt', cAmt);
+      const renderMiniLegend = (items, field, total) => items.slice(0, 8).map((it, i) => {
+        const v = it[1][field];
+        const pct = total > 0 ? Math.round((v / total) * 100) : 0;
+        return `<div class="flex items-center justify-between gap-2"><span class="flex items-center gap-1.5 truncate font-bold text-slate-700"><span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${PALETTE_ZONE[i % PALETTE_ZONE.length]}"></span><span class="truncate">${it[0]}</span></span><span class="font-extrabold text-navy-900 shrink-0">${pct}%</span></div>`;
+      }).join('') || `<p class="text-slate-400">Sin datos</p>`;
+
+      // Tab 1: Resumen & Modelos
+      const mMap = new Map();
+      currRows.forEach(r => { const o = mMap.get(r.model) || { pcs: 0, amt: 0 }; o.pcs += r.units; o.amt += r.amount; mMap.set(r.model, o); });
+      const mPcs = [...mMap.entries()].sort((a, b) => b[1].pcs - a[1].pcs);
+      const mAmt = [...mMap.entries()].sort((a, b) => b[1].amt - a[1].amt);
+      renderChart('chartSupModelPcs', { type: 'doughnut', data: { labels: mPcs.slice(0, 8).map(x => x[0]), datasets: [{ data: mPcs.slice(0, 8).map(x => x[1].pcs), backgroundColor: PALETTE_ZONE, borderWidth: 2, borderColor: '#FFF' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { display: false }, donutPercentPlugin: { enabled: true, minPct: 6, centerLabel: 'MODELOS PCS', centerValue: fmtInt.format(cPcs) } } } });
+      document.getElementById('legendSupModelPcs').innerHTML = renderMiniLegend(mPcs, 'pcs', cPcs);
+      renderChart('chartSupModelAmt', { type: 'doughnut', data: { labels: mAmt.slice(0, 8).map(x => x[0]), datasets: [{ data: mAmt.slice(0, 8).map(x => x[1].amt), backgroundColor: PALETTE_TEAL, borderWidth: 2, borderColor: '#FFF' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { display: false }, donutPercentPlugin: { enabled: true, minPct: 6, centerLabel: 'MODELOS MXN', centerValue: fmtMXN.format(cAmt) } } } });
+      document.getElementById('legendSupModelAmt').innerHTML = renderMiniLegend(mAmt, 'amt', cAmt);
 
       // Tab 2: Ranking Tiendas
       const stMap = new Map();
-      dirStores.forEach(d => stMap.set(String(d.storeId), { storeId:String(d.storeId), storeName:d.storeName, zone:d.zone, status:d.status||'ACTIVE', supervisor:d.supervisor||'SIN ASIGNAR', pcs:0, amt:0 }));
       currRows.forEach(r => {
         const k = String(r.storeId || r.storeName);
-        const o = stMap.get(k) || { storeId:r.storeId||'—', storeName:r.storeName, zone:r.zone, status:r.status, supervisor:r.supervisor, pcs:0, amt:0 };
+        const o = stMap.get(k) || { storeId: r.storeId || '—', storeName: r.storeName, status: r.status, zone: r.zone, supervisor: r.supervisor, pcs: 0, amt: 0 };
         o.pcs += r.units; o.amt += r.amount; stMap.set(k, o);
       });
       const ranking = [...stMap.values()].sort((a,b) => b.amt - a.amt || b.pcs - a.pcs);
@@ -2912,24 +2940,50 @@
 
           const outSheets = wb.SheetNames.filter(n => { const u = normalizeText(n).replace(/\s+/g,''); return !u.includes('ly') && (u.includes('sellout') || u === 'sout' || u.includes('pos')); });
           outSheets.forEach(sn => {
-            const { rows, rawRows } = sheetToSmartData(wb.Sheets[sn], ['tienda','sucursal','modelo','piezas','importe','fecha']);
-            let cnt = 0;
+            const { headers, rows, rawRows } = sheetToSmartData(wb.Sheets[sn], ['tienda','sucursal','modelo','piezas','importe','fecha','zona']);
+            const normH = headers.map(h => normalizeText(h));
+            const zoneColIdx = normH.findIndex(h => h === 'zona' || h.includes('zona') || h.includes('nombre uen') || h.includes('plaza'));
+            let cnt = 0, matched = 0;
             rows.forEach((r, idx) => {
+              const rawArr = rawRows[idx] || [];
               const rawM = String(getSmartCell(r, ['Modelo','Producto','Articulo'], ['modelo','producto'])).trim();
               if (!rawM) return;
               const pDate = parseFlexibleDate(getSmartCell(r, ['Fecha Conclusion','Fecha Venta','Fecha'], ['fecha']));
               const yr = pDate?.year || 2026, mo = pDate?.month || 1, dy = pDate?.day || 15;
-              const rawStore = String(getSmartCell(r, ['Tienda','Sucursal','# Sucursal','No. Sucursal'], ['tienda','sucursal'])).trim();
-              const sId = normalizeStoreKey(rawStore);
+              const rawStore = String(getSmartCell(r, ['Tienda','Sucursal','# Sucursal','No. Sucursal','No. Tienda','No Tienda'], ['tienda','sucursal'])).trim();
+              let sId = normalizeStoreKey(rawStore);
+              if (!sId && storeDirById.size > 0) {
+                for (let c = 0; c < Math.min(6, rawArr.length); c++) {
+                  const cand = normalizeStoreKey(rawArr[c]);
+                  if (cand && storeDirById.has(cand)) { sId = cand; break; }
+                }
+              }
               const dir = sId ? storeDirById.get(sId) : storeDirByName.get(normalizeText(rawStore));
+              if (dir) matched++;
+              const rawZoneColM = rawArr.length > 12 ? cleanZoneText(rawArr[12]) : '';
+              const rawZoneHdr = zoneColIdx >= 0 ? cleanZoneText(rawArr[zoneColIdx]) : cleanZoneText(getSmartCell(r, ['Zona','Nombre UEN','Plaza','UEN'], ['zona','plaza']));
+              const finalZone = isValidZoneName(rawZoneColM)
+                ? rawZoneColM
+                : (isValidZoneName(rawZoneHdr) ? rawZoneHdr : (dir && isValidZoneName(dir.zone) ? dir.zone : 'SIN ZONA'));
+              const finalStoreId = dir?.storeId || sId;
+              const finalStoreName = dir?.storeName || (rawStore && !isPureNumber(rawStore) ? rawStore : (finalStoreId ? `Sucursal ${finalStoreId}` : 'Sin Sucursal'));
               const cInfo = normalizeClientInfo(dir?.chain || OFFICIAL_GNC_CLIENT, '');
               const units = Math.round(parseNum(getSmartCell(r, ['Piezas','Unidades','Cantidad'], ['pieza','unid','cant'])));
               const amount = parseNum(getSmartCell(r, ['Importe','Total','Venta'], ['importe','venta','total']));
               if (!units && !amount) return;
-              parsed.push({ folio:`SO-${seq++}`, channel:'SELL_OUT', date:`${yr}-${String(mo).padStart(2,'0')}-${String(dy).padStart(2,'0')}`, year:yr, month:mo, day:dy, client:cInfo.client, segment:cInfo.segment, agent:agentByClient[cInfo.client]||'', category:'COLCHONES', productType:'COLCHÓN', storeId:dir?.storeId||sId, storeName:dir?.storeName||rawStore, zone:dir?.zone||'SIN ZONA', status:dir?.status||'ACTIVE', supervisor:dir?.supervisor||'SIN ASIGNAR', model:normalizeModelLabel(rawM), size:String(getSmartCell(r,['Medida','Tamaño'])||'MAT').trim(), units, amount });
+              parsed.push({
+                folio:`SO-${seq++}`, channel:'SELL_OUT',
+                date:`${yr}-${String(mo).padStart(2,'0')}-${String(dy).padStart(2,'0')}`,
+                year:yr, month:mo, day:dy, client:cInfo.client, segment:cInfo.segment,
+                agent:agentByClient[cInfo.client]||'', category:'COLCHONES', productType:'COLCHÓN',
+                storeId: finalStoreId, storeName: finalStoreName, zone: finalZone,
+                status: dir?.status || 'ACTIVE', supervisor: dir?.supervisor || 'SIN ASIGNAR',
+                model: normalizeModelLabel(rawM), size: String(getSmartCell(r,['Medida','Tamaño'])||'MAT').trim(),
+                units, amount
+              });
               cnt++;
             });
-            diagLines.push(`• SELL OUT [${sn}]: ${cnt} filas cruzadas con Directorio`);
+            diagLines.push(`• SELL OUT [${sn}]: ${cnt} filas (${matched} cruzadas con Directorio | Zona Col M / Directorio)`);
           });
 
           wb.SheetNames.filter(n => normalizeText(n).includes('share')).forEach(sn => {
