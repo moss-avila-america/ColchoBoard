@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ColchoBoard" />
-  <title>ColchoBoard v3.30.0 | Colchones América</title>
+  <title>ColchoBoard v3.30.2 | Colchones América</title>
 
-  <link rel="manifest" href="./manifest.json?v=3300" />
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3300" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3300" />
+  <link rel="manifest" href="./manifest.json?v=3302" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./ColchoBoard_icon_app_8.png?v=3302" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./ColchoBoard_icon_app_8.png?v=3302" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -2747,52 +2747,106 @@
       }).join('') || `<tr><td colspan="8" class="py-6 text-center text-slate-400">Sin registros</td></tr>`;
 
       // Tab 4: Zonas
-      const zMap = new Map(); currRows.forEach(r => { const o = zMap.get(r.zone)||{ pcs:0,amt:0 }; o.pcs+=r.units; o.amt+=r.amount; zMap.set(r.zone, o); });
-      const zPcs = [...zMap.entries()].sort((a,b)=>b[1].pcs-a[1].pcs);
-      const zAmt = [...zMap.entries()].sort((a,b)=>b[1].amt-a[1].amt);
-      document.getElementById('supKpiZoneLeader').textContent = zPcs.length ? `Zona líder: ${zPcs[0][0]}` : 'Zona líder: —';
-      renderChart('chartSupZonePcs', { type:'doughnut', data:{ labels:zPcs.map(x=>x[0]), datasets:[{ data:zPcs.map(x=>x[1].pcs), backgroundColor:PALETTE_ZONE, borderWidth:2, borderColor:'#FFF' }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'58%', plugins:{ legend:{ display:false }, donutPercentPlugin:{ enabled:true, minPct:6, centerLabel:'ZONAS PCS', centerValue:fmtInt.format(cPcs) } } } });
+      const zMap = new Map();
+      currRows.forEach(r => {
+        const zName = isValidZoneName(r.zone) ? r.zone : 'SIN ZONA';
+        const o = zMap.get(zName) || { pcs: 0, amt: 0 };
+        o.pcs += r.units;
+        o.amt += r.amount;
+        zMap.set(zName, o);
+      });
+      const zPcs = [...zMap.entries()].sort((a, b) => b[1].pcs - a[1].pcs);
+      const zAmt = [...zMap.entries()].sort((a, b) => b[1].amt - a[1].amt);
+      const leaderEl = document.getElementById('supKpiZoneLeader');
+      if (leaderEl) leaderEl.textContent = zPcs.length ? `Zona líder: ${zPcs[0][0]}` : 'Zona líder: —';
+
+      renderChart('chartSupZonePcs', {
+        type: 'doughnut',
+        data: { labels: zPcs.slice(0, 8).map(x => x[0]), datasets: [{ data: zPcs.slice(0, 8).map(x => x[1].pcs), backgroundColor: PALETTE_ZONE, borderWidth: 2, borderColor: '#FFF' }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { display: false }, donutPercentPlugin: { enabled: true, minPct: 6, centerLabel: 'ZONAS PCS', centerValue: fmtInt.format(cPcs) } } }
+      });
       document.getElementById('legendSupZonePcs').innerHTML = renderMiniLegend(zPcs, 'pcs', cPcs);
-      renderChart('chartSupZoneAmt', { type:'doughnut', data:{ labels:zAmt.map(x=>x[0]), datasets:[{ data:zAmt.map(x=>x[1].amt), backgroundColor:PALETTE_TEAL, borderWidth:2, borderColor:'#FFF' }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'58%', plugins:{ legend:{ display:false }, donutPercentPlugin:{ enabled:true, minPct:6, centerLabel:'ZONAS MXN', centerValue:fmtMXN.format(cAmt) } } } });
+
+      renderChart('chartSupZoneAmt', {
+        type: 'doughnut',
+        data: { labels: zAmt.slice(0, 8).map(x => x[0]), datasets: [{ data: zAmt.slice(0, 8).map(x => x[1].amt), backgroundColor: PALETTE_TEAL, borderWidth: 2, borderColor: '#FFF' }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { display: false }, donutPercentPlugin: { enabled: true, minPct: 6, centerLabel: 'ZONAS MXN', centerValue: fmtMXN.format(cAmt) } } }
+      });
       document.getElementById('legendSupZoneAmt').innerHTML = renderMiniLegend(zAmt, 'amt', cAmt);
 
       // Tab 5: Detalle
-      document.getElementById('supDetailCountBadge').textContent = `${currRows.length} movimientos`;
-      document.getElementById('supDetailBody').innerHTML = currRows.slice(0, 400).map(r => `<tr class="hover:bg-teal-50/30"><td class="py-2 px-3 font-mono">${r.date}</td><td class="py-2 px-3 font-mono font-extrabold text-teal-700">${r.storeId||'—'}</td><td class="py-2 px-3 font-bold">${r.storeName}</td><td class="py-2 px-3">${r.zone}</td><td class="py-2 px-3 text-[11px] font-bold">${r.supervisor}</td><td class="py-2 px-3">${r.model} ${r.size}</td><td class="py-2 px-3 text-right font-bold">${fmtInt.format(r.units)}</td><td class="py-2 px-4 text-right font-extrabold">${fmtMXN.format(r.amount)}</td></tr>`).join('') || `<tr><td colspan="8" class="py-6 text-center text-slate-400">Sin movimientos</td></tr>`;
+      const detailRows = [...currRows].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      document.getElementById('supDetailCountBadge').textContent = `${fmtInt.format(detailRows.length)} movimientos`;
+      document.getElementById('supDetailBody').innerHTML = detailRows.slice(0, 500).map(r => `
+        <tr class="hover:bg-teal-50/30">
+          <td class="py-2 px-3 font-mono text-slate-600">${r.date}</td>
+          <td class="py-2 px-3 font-mono font-extrabold text-teal-700">${r.storeId || '—'}</td>
+          <td class="py-2 px-3 font-bold text-navy-900">${r.storeName}</td>
+          <td class="py-2 px-3 text-slate-600">${r.zone}</td>
+          <td class="py-2 px-3 text-[11px] font-bold text-slate-700">${r.supervisor}</td>
+          <td class="py-2 px-3"><strong>${r.model}</strong> <span class="text-slate-400">${r.size}</span></td>
+          <td class="py-2 px-3 text-right font-semibold">${fmtInt.format(r.units)}</td>
+          <td class="py-2 px-4 text-right font-extrabold text-navy-900">${fmtMXN.format(r.amount)}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="8" class="py-6 text-center text-slate-400">Sin movimientos</td></tr>`;
+
+      window._lastSupExportData = { currYr, prevYr, ranking, yArr, detailRows };
     }
 
     function exportSupervisoresToExcel() {
-      const f = getGlobalFilters();
-      const supFilter = document.getElementById('supSupervisorFilter')?.value || 'ALL';
-      const zoneFilter = document.getElementById('supZoneFilter')?.value || 'ALL';
-      const rows = allRecords.filter(r => r.channel === 'SELL_OUT' && r.client === OFFICIAL_GNC_CLIENT).map(r => {
-        const meta = getStoreMeta(r.storeId);
-        return { Fecha: r.date, Sucursal: r.storeId, Tienda: r.storeName||meta.storeName, Estatus: meta.status, Zona: r.zone||meta.zone, Supervisor: meta.supervisor, Modelo: r.model, Medida: r.size, Piezas: r.units, Importe: r.amount };
-      }).filter(r => (supFilter==='ALL' || r.Supervisor===supFilter) && (zoneFilter==='ALL' || r.Zona===zoneFilter));
-      if (!rows.length) return showToast('Sin datos para exportar');
+      const data = window._lastSupExportData;
+      if (!data || (!data.ranking.length && !data.detailRows.length)) {
+        return showToast('No hay datos de Supervisores para exportar.');
+      }
+      if (typeof XLSX === 'undefined') return showToast('Librería Excel no disponible');
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Detalle_SellOut_GNC');
-      XLSX.writeFile(wb, `Supervisores_GNC_${f.year}.xlsx`);
-      showToast('Reporte Excel de Supervisores descargado');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(data.ranking.map((s, i) => ({
+        Rank: i + 1, Sucursal: s.storeId, Tienda: s.storeName, Estatus: s.status, Zona: s.zone, Supervisor: s.supervisor, Piezas: s.pcs, Importe_MXN: s.amt
+      }))), 'Ranking_Tiendas');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(data.yArr.map(s => ({
+        Sucursal: s.storeId, Tienda: s.storeName, Estatus: s.status, [`_${data.prevYr}`]: s.p, [`_${data.currYr}`]: s.c, Supervisor: s.supervisor
+      }))), 'Comparativo_YoY');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(data.detailRows.map(r => ({
+        Fecha: r.date, Sucursal: r.storeId, Tienda: r.storeName, Zona: r.zone, Supervisor: r.supervisor, Modelo: r.model, Medida: r.size, Piezas: r.units, Importe_MXN: r.amount
+      }))), 'Detalle_SellOut');
+      XLSX.writeFile(wb, `Supervisores_GNC_${data.currYr}.xlsx`);
+      showToast('Reporte de Supervisores exportado a Excel');
     }
 
     async function captureSupervisoresFullScrollPng() {
       const el = document.getElementById('module-supervisores');
-      if (!el || typeof html2canvas === 'undefined') return showToast('Generador de imagen no disponible');
-      const scrollContainers = [...el.querySelectorAll('.sup-scroll-container')];
-      const origStyles = scrollContainers.map(c => ({ el: c, maxH: c.style.maxHeight, ov: c.style.overflow }));
-      scrollContainers.forEach(c => { c.style.maxHeight = 'none'; c.style.overflow = 'visible'; });
+      if (!el || typeof html2canvas === 'undefined') return showToast('No se pudo generar la captura');
+      const containers = [...el.querySelectorAll('.sup-scroll-container')];
+      const prevStyles = containers.map(c => ({ maxH: c.style.maxHeight, overflow: c.style.overflow }));
       try {
         showToast('Generando captura scroll completa en HD...');
-        const canvas = await html2canvas(el, { scale: 1.5, backgroundColor: '#F3F6FA', useCORS: true, logging: false });
-        canvas.toBlob(blob => { if (blob) downloadBlob(blob, `Supervisores_GNC_Scroll_${new Date().toISOString().slice(0,10)}.png`); }, 'image/png');
-        showToast('Captura Scroll HD descargada');
+        containers.forEach(c => { c.style.maxHeight = 'none'; c.style.overflow = 'visible'; });
+        const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#F3F6FA', useCORS: true, logging: false });
+        canvas.toBlob(blob => {
+          if (blob) {
+            downloadBlob(blob, `Supervisores_GNC_${new Date().toISOString().slice(0, 10)}.png`);
+            showToast('Captura Scroll HD descargada');
+          }
+        }, 'image/png');
+      } catch (err) {
+        console.error(err);
+        showToast('Error generando captura Scroll HD');
       } finally {
-        origStyles.forEach(s => { s.el.style.maxHeight = s.maxH; s.el.style.overflow = s.ov; });
+        containers.forEach((c, idx) => { c.style.maxHeight = prevStyles[idx].maxH; c.style.overflow = prevStyles[idx].overflow; });
       }
     }
 
-    // EXCEL ENGINE (COL B STATUS, COL C # SUC, COL J SUPERVISOR, COL P BRUTO)
+    // EXCEL ENGINE (DETECCIÓN DINÁMICA DE COLUMNAS + # SUPERVISOR)
+    function mapSupervisorByCode(code, fallbackText) {
+      const n = String(code ?? '').trim();
+      if (n === '1') return 'ISRAEL SOLANO';
+      if (n === '2') return 'JONATHAN MORALES';
+      if (n === '0') return 'SIN ASIGNAR';
+      const txt = String(fallbackText ?? '').trim().toUpperCase();
+      if (txt && !/^\d+$/.test(txt)) return txt;
+      return 'SIN ASIGNAR';
+    }
+
     function parseDirectoryAndAgentsFromWorkbook(wb) {
       const storeDirById = new Map(), storeDirByName = new Map(), uenIdToZoneName = new Map(), validZones = new Set();
       const agentByClient = {}, clientsSet = new Set(), agentsSet = new Set(), logs = [];
@@ -2804,24 +2858,59 @@
           const norm = (aoa[i] || []).map(c => normalizeText(c));
           if (norm.filter(h => h.includes('sucursal') || h.includes('tienda') || h.includes('status') || h.includes('supervisor')).length >= 2) { headerRowIdx = i; break; }
         }
+        const hdrNorm = (aoa[headerRowIdx] || []).map(c => normalizeText(c));
+        const findCol = (exact, partial = [], exclude = []) => {
+          for (const ex of exact) {
+            const idx = hdrNorm.findIndex((h, i) => !exclude.includes(i) && h === normalizeText(ex));
+            if (idx >= 0) return idx;
+          }
+          for (const pt of partial) {
+            const idx = hdrNorm.findIndex((h, i) => !exclude.includes(i) && h.includes(normalizeText(pt)));
+            if (idx >= 0) return idx;
+          }
+          return -1;
+        };
+
+        const cStatus  = findCol(['status', 'estatus', 'estado'], ['status', 'estatus']);
+        const cId      = findCol(['# sucursal', 'no. sucursal', 'no sucursal', '#sucursal', 'num sucursal'], ['sucursal'], [cStatus]);
+        const cName    = findCol(['nombre sucursal', 'nombre de sucursal', 'nombre de la sucursal', 'nombre tienda'], ['nombre sucursal', 'nombre tienda', 'nombre'], [cStatus, cId]);
+        const cUen     = findCol(['uen', 'no. uen'], ['uen'], [cStatus, cId, cName]);
+        const cZone    = findCol(['zona', 'nombre uen', 'plaza', 'region'], ['zona', 'plaza'], [cStatus, cId, cName, cUen]);
+        const cChain   = findCol(['cadena', 'cliente', 'grupo'], ['cadena'], [cStatus, cId, cName, cUen, cZone]);
+        const cSupCode = findCol(['# supervisor', '#supervisor', 'no supervisor', 'id supervisor', 'num supervisor'], ['# supervisor', 'id supervisor']);
+        const cSupName = findCol(['supervisor', 'nombre supervisor'], ['supervisor'], [cSupCode]);
+
+        const iStatus  = cStatus  >= 0 ? cStatus  : 1;
+        const iId      = cId      >= 0 ? cId      : 2;
+        const iName    = cName    >= 0 ? cName    : 3;
+        const iUen     = cUen     >= 0 ? cUen     : 4;
+        const iZone    = cZone    >= 0 ? cZone    : 5;
+        const iChain   = cChain   >= 0 ? cChain   : 6;
+        const iSupName = cSupName >= 0 ? cSupName : 9;
+        const iSupCode = cSupCode >= 0 ? cSupCode : 10;
+
         let cnt = 0;
         for (let r = headerRowIdx + 1; r < aoa.length; r++) {
           const row = aoa[r] || [];
-          const sId = normalizeStoreKey(row[2]);
+          const sId = normalizeStoreKey(row[iId]);
           if (!sId) continue;
-          const status = String(row[1] ?? 'ACTIVE').trim().toUpperCase() || 'ACTIVE';
-          const storeName = String(row[3] ?? '').trim() || `Sucursal ${sId}`;
-          const uenNum = isPureNumber(row[4]) ? String(Number(row[4])) : '';
-          const zRaw = cleanZoneText(row[5]);
+          const status = String(row[iStatus] ?? 'ACTIVE').trim().toUpperCase() || 'ACTIVE';
+          const rawName = String(row[iName] ?? '').trim();
+          const storeName = (rawName && !isPureNumber(rawName)) ? rawName : `Sucursal ${sId}`;
+          const uenNum = isPureNumber(row[iUen]) ? String(Number(row[iUen])) : '';
+          const zRaw = cleanZoneText(row[iZone]);
           const zone = isValidZoneName(zRaw) ? zRaw : (uenNum && uenIdToZoneName.get(uenNum) || 'SIN ZONA');
           if (uenNum && isValidZoneName(zRaw)) uenIdToZoneName.set(uenNum, zRaw);
           if (isValidZoneName(zone)) validZones.add(zone);
-          const chain = String(row[6] ?? '').trim();
-          const supervisor = String(row[9] ?? 'SIN ASIGNAR').trim().toUpperCase() || 'SIN ASIGNAR';
-          const entry = { storeId: sId, storeName, status, chain, uenNum, zone, supervisor };
-          storeDirById.set(sId, entry); storeDirByName.set(normalizeText(storeName), entry); cnt++;
+          const chain = String(row[iChain] ?? '').trim();
+          const supervisorCode = String(row[iSupCode] ?? '').trim();
+          const supervisor = mapSupervisorByCode(supervisorCode, row[iSupName]);
+          const entry = { storeId: sId, storeName, status, chain, uenNum, zone, supervisor, supervisorCode };
+          storeDirById.set(sId, entry);
+          storeDirByName.set(normalizeText(storeName), entry);
+          cnt++;
         }
-        logs.push(`• Directorio [${sn}]: ${cnt} sucursales (Col B Status, Col C #Suc, Col J Supervisor)`);
+        logs.push(`• Directorio [${sn}]: ${cnt} sucursales | #Suc col ${iId}, Nombre col ${iName}, Zona col ${iZone}, Sup col ${iSupName}/${iSupCode}`);
       });
       const acSheets = wb.SheetNames.filter(n => { const u = normalizeText(n); return (u.includes('agente') && u.includes('cliente')) || u.includes('ejecutivo'); });
       acSheets.forEach(sn => {
