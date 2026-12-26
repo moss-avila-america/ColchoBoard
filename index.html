@@ -1503,7 +1503,7 @@
           });
 
           wb.SheetNames.filter(n => { const u=normalizeText(n).replace(/\s+/g,''); return !u.includes('ly') && u.includes('sellout'); }).forEach(sn => {
-            const { rows, rawRows } = sheetToSmartData(wb.Sheets[sn], ['tienda','sucursal','modelo','piezas','importe','fecha']);
+            const { rows, rawRows } = sheetToSmartData(wb.Sheets[sn], ['tienda','sucursal','modelo','piezas','pzas','cantidad','importe','fecha']);
             let cnt = 0, matched = 0;
             rows.forEach((r, idx) => {
               const raw = rawRows[idx]||[], rawM = String(getSmartCell(r,['Modelo'],['modelo'])).trim(); if (!rawM) return;
@@ -1513,7 +1513,9 @@
               if (dir) matched++;
               const zColM = raw.length>12 ? cleanZoneText(raw[12]) : '';
               const finalZone = isValidZoneName(zColM) ? zColM : (dir&&isValidZoneName(dir.zone)?dir.zone:'SIN ZONA');
-              parsed.push({ folio:`SO-${seq++}`, channel:'SELL_OUT', date:pD.dateISO, year:pD.year, month:pD.month, day:pD.day, client:OFFICIAL_GNC_CLIENT, segment:'Cuentas Corporativas', agent:'', category:'COLCHONES', productType:'COLCHÓN', storeId:dir?.storeId||sid, storeName:dir?.storeName||rawSt||`Sucursal ${sid}`, zone:finalZone, status:dir?.status||'ACTIVE', supervisor:dir?.supervisor||'SIN ASIGNAR', model:normalizeModelLabel(rawM), size:'MAT', units:Math.round(parseNum(getSmartCell(r,['Piezas','Unidades'],['pieza','unid']))), amount:parseNum(getSmartCell(r,['Importe','Total'],['importe','venta'])) });
+              const units = Math.round(parseNum(getSmartCell(r,['Piezas','Pzas','Unidades','Cantidad','Cant','Cant.','PCS','Qty'],['pieza','pza','unid','cant','pcs'])));
+              const amount = parseNum(getSmartCell(r,['Importe','Total','Venta'],['importe','venta','total']));
+              parsed.push({ folio:`SO-${seq++}`, channel:'SELL_OUT', date:pD.dateISO, year:pD.year, month:pD.month, day:pD.day, client:OFFICIAL_GNC_CLIENT, segment:'Cuentas Corporativas', agent:'', category:'COLCHONES', productType:'COLCHÓN', storeId:dir?.storeId||sid, storeName:dir?.storeName||rawSt||`Sucursal ${sid}`, zone:finalZone, status:dir?.status||'ACTIVE', supervisor:dir?.supervisor||'SIN ASIGNAR', model:normalizeModelLabel(rawM), size:'MAT', units, amount });
               cnt++;
             });
             diag.push(`• SELL OUT [${sn}]: ${cnt} filas (${matched} cruzadas con Directorio)`);
