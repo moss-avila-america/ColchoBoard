@@ -1092,8 +1092,18 @@
     function renderChart(id, cfg) { if (chartInstances[id]) chartInstances[id].destroy(); const c = document.getElementById(id); if (c) chartInstances[id] = new Chart(c.getContext('2d'), cfg); }
 
     // 1. DASHBOARD EJECUTIVO
-    function onLyCompareControlChange(m) { if (m) lyDateManuallySet = true; document.getElementById('lyStartDate').classList.toggle('hidden', document.getElementById('lyCompareMode').value !== 'range'); renderDashboardExecutive(); }
-    function resetLyCompareToLatest() { lyDateManuallySet = false; document.getElementById('lyEndDate').value = ''; renderDashboardExecutive(); }
+    function onLyCompareControlChange(m) {
+      if (m) lyDateManuallySet = true;
+      document.getElementById('lyStartDate').classList.toggle('hidden', document.getElementById('lyCompareMode').value !== 'range');
+      renderDashboardExecutive();
+    }
+    function resetLyCompareToLatest() {
+      lyDateManuallySet = false;
+      document.getElementById('lyCompareMode').value = 'mtd';
+      document.getElementById('lyStartDate').classList.add('hidden');
+      document.getElementById('lyEndDate').value = '';
+      renderDashboardExecutive();
+    }
     function renderDashboardExecutive() {
       const f = getGlobalFilters(), cY = Number(f.year), pY = cY - 1;
       const rows = getFilteredRecords(), inC = rows.filter(r => r.channel === 'SELL_IN'), outC = rows.filter(r => r.channel === 'SELL_OUT');
@@ -1102,10 +1112,51 @@
       document.getElementById('kpiSellOutMxn').textContent = fmtMXN.format(outC.reduce((s,r) => s+r.amount, 0));
       document.getElementById('kpiSellOutPcs').textContent = fmtInt.format(outC.reduce((s,r) => s+r.units, 0));
       const allC = getFilteredRecords({ year:String(cY), month:'ALL' }), allP = getFilteredRecords({ year:String(pY), month:'ALL' });
-      const series = (ch, yrArr) => [1,2,3,4,5,6,7,8,9,10,11,12].map(m => { const s = yrArr.filter(r => r.channel===ch && r.month===m); const a = s.reduce((x,r)=>x+r.amount,0), u = s.reduce((x,r)=>x+r.units,0); return { a, t: u>0?a/u:0 }; });
+      const series = (ch, yrArr) => [1,2,3,4,5,6,7,8,9,10,11,12].map(m => { const s = yrArr.filter(r => r.channel===ch && r.month===m); const a = s.reduce((x,r)=>x+r.amount,0), u = s.reduce((x,r)=>x+r.units,0); return { a, t: u>0?Math.round(a/u):null }; });
       const sInC = series('SELL_IN', allC), sInP = series('SELL_IN', allP), sOutC = series('SELL_OUT', allC), sOutP = series('SELL_OUT', allP);
-      renderChart('chartExecSellInBar', { data: { labels: MONTH_SHORT_ES.slice(1), datasets: [{ type:'bar', label:`${pY}`, data:sInP.map(x=>x.a), backgroundColor:'rgba(148,163,184,0.35)', yAxisID:'y' }, { type:'bar', label:`${cY}`, data:sInC.map(x=>x.a), backgroundColor:'#00999E', yAxisID:'y' }, { type:'line', label:'Ticket', data:sInC.map(x=>x.t), borderColor:'#0B1933', tension:0.3, yAxisID:'y1' }] }, options: { responsive:true, maintainAspectRatio:false, scales:{ y:{ ticks:{ callback:v=>`$${Math.round(v/1000)}k` } }, y1:{ position:'right', grid:{ drawOnChartArea:false } } } } });
-      renderChart('chartExecSellOutBar', { data: { labels: MONTH_SHORT_ES.slice(1), datasets: [{ type:'bar', label:`${pY}`, data:sOutP.map(x=>x.a), backgroundColor:'rgba(148,163,184,0.28)', yAxisID:'y' }, { type:'bar', label:`${cY}`, data:sOutC.map(x=>x.a), backgroundColor:'#38BDF8', yAxisID:'y' }, { type:'line', label:'Ticket', data:sOutC.map(x=>x.t), borderColor:'#FACC15', tension:0.3, yAxisID:'y1' }] }, options: { responsive:true, maintainAspectRatio:false, scales:{ y:{ ticks:{ color:'#94A3B8', callback:v=>`$${Math.round(v/1000)}k` } }, y1:{ position:'right', grid:{ drawOnChartArea:false }, ticks:{ color:'#FACC15' } } } } });
+
+      renderChart('chartExecSellInBar', {
+        data: {
+          labels: MONTH_SHORT_ES.slice(1),
+          datasets: [
+            { type:'bar', label:`${pY}`, data:sInP.map(x=>x.a), backgroundColor:'rgba(148,163,184,0.35)', borderRadius:4, maxBarThickness:14, yAxisID:'y' },
+            { type:'bar', label:`${cY}`, data:sInC.map(x=>x.a), backgroundColor:'#00999E', borderRadius:4, maxBarThickness:14, yAxisID:'y' },
+            { type:'line', label:'Ticket', data:sInC.map(x=>x.t), borderColor:'#0B1933', backgroundColor:'#0B1933', borderWidth:2, pointRadius:2.5, tension:0.35, spanGaps:true, yAxisID:'y1' }
+          ]
+        },
+        options: {
+          responsive:true, maintainAspectRatio:false,
+          interaction: { mode:'index', intersect:false },
+          plugins: { legend: { position:'top', align:'end', labels: { boxWidth:10, font:{ size:10, weight:'700' }, color:'#475569' } } },
+          scales: {
+            x: { grid:{ display:false }, ticks:{ font:{ size:9.5, weight:'700' }, color:'#64748B' } },
+            y: { beginAtZero:true, grid:{ color:'#F1F5F9', drawBorder:false }, ticks:{ font:{ size:9.5 }, color:'#64748B', callback:v=>`$${Math.round(v/1000)}k` } },
+            y1: { position:'right', beginAtZero:true, grid:{ display:false, drawBorder:false }, ticks:{ font:{ size:9.5 }, color:'#0B1933', callback:v=>`$${fmtInt.format(v)}` } }
+          }
+        }
+      });
+
+      renderChart('chartExecSellOutBar', {
+        data: {
+          labels: MONTH_SHORT_ES.slice(1),
+          datasets: [
+            { type:'bar', label:`${pY}`, data:sOutP.map(x=>x.a), backgroundColor:'rgba(148,163,184,0.28)', borderRadius:4, maxBarThickness:14, yAxisID:'y' },
+            { type:'bar', label:`${cY}`, data:sOutC.map(x=>x.a), backgroundColor:'#38BDF8', borderRadius:4, maxBarThickness:14, yAxisID:'y' },
+            { type:'line', label:'Ticket', data:sOutC.map(x=>x.t), borderColor:'#FACC15', backgroundColor:'#FACC15', borderWidth:2, pointRadius:2.5, tension:0.35, spanGaps:true, yAxisID:'y1' }
+          ]
+        },
+        options: {
+          responsive:true, maintainAspectRatio:false,
+          interaction: { mode:'index', intersect:false },
+          plugins: { legend: { position:'top', align:'end', labels: { boxWidth:10, font:{ size:10, weight:'700' }, color:'#CBD5E1' } } },
+          scales: {
+            x: { grid:{ display:false }, ticks:{ font:{ size:9.5, weight:'700' }, color:'#CBD5E1' } },
+            y: { beginAtZero:true, grid:{ color:'rgba(255,255,255,0.06)', drawBorder:false }, ticks:{ font:{ size:9.5 }, color:'#94A3B8', callback:v=>`$${Math.round(v/1000)}k` } },
+            y1: { position:'right', beginAtZero:true, grid:{ display:false, drawBorder:false }, ticks:{ font:{ size:9.5 }, color:'#FACC15', callback:v=>`$${fmtInt.format(v)}` } }
+          }
+        }
+      });
+
       const grp = (l, k) => { const m = new Map(); l.forEach(r => { const key = r[k]||'OTROS'; m.set(key, (m.get(key)||0) + Math.max(0, r.units)); }); return [...m.entries()].sort((a,b)=>b[1]-a[1]); };
       const mkD = (id, leg, arr, pal, dark, lbl) => {
         const tot = arr.reduce((s,x)=>s+x[1],0), top = arr.slice(0,7);
@@ -1130,12 +1181,78 @@
       document.getElementById('yoySellInGrowth').textContent = `${gP(sA(yInC),sA(yInP))}% MXN`;
       document.getElementById('yoySellOutGrowth').textContent = `${gP(sA(yOutC),sA(yOutP))}% MXN`;
 
+      renderLySameDayTable(cY, pY);
+    }
+
+    function renderLySameDayTable(currYr, prevYr) {
+      const f = getGlobalFilters();
       const ch = document.getElementById('lyCompareChannel')?.value || 'SELL_OUT';
+      const isIn = ch === 'SELL_IN', chLabel = isIn ? 'Sell In' : 'Sell Out';
+      const mode = document.getElementById('lyCompareMode')?.value || 'mtd';
+      const endInput = document.getElementById('lyEndDate'), startInput = document.getElementById('lyStartDate');
+      const hdrBar = document.getElementById('lyCompareHeaderBar');
+      if (hdrBar) hdrBar.className = isIn
+        ? 'px-5 py-4 bg-gradient-to-r from-[#007D84] to-[#00999E] text-white flex flex-wrap items-center justify-between gap-3 transition-colors'
+        : 'px-5 py-4 bg-[#0B1933] text-white flex flex-wrap items-center justify-between gap-3 transition-colors';
+      document.getElementById('lyCompareTitle').textContent = `Comparativo ${chLabel} Mismo Día Año Anterior por Modelo`;
+
+      const pool = getFilteredRecords({ year: String(currYr), month: 'ALL' }).filter(r => r.channel === ch);
+      let refEnd = lyDateManuallySet ? parseFlexibleDate(endInput?.value) : null;
+      if (!refEnd) {
+        const latest = [...(f.month !== 'ALL' ? pool.filter(r => r.month === Number(f.month)) : pool)].sort((a, b) => b.date.localeCompare(a.date))[0];
+        if (latest) {
+          refEnd = { year: latest.year, month: latest.month, day: latest.day, dateISO: latest.date };
+          if (endInput) endInput.value = latest.date;
+        }
+      }
+      if (!refEnd) {
+        document.getElementById('lyCompareBadge').textContent = `SIN DATOS ${chLabel.toUpperCase()}`;
+        document.getElementById('lyCompareSubtitle').textContent = `Sin ventas ${chLabel} para los filtros activos`;
+        document.getElementById('lyCompareTableBody').innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin ventas ${chLabel} para los filtros activos</td></tr>`;
+        return;
+      }
+      const refStart = parseFlexibleDate(startInput?.value) || { year: refEnd.year, month: refEnd.month, day: 1 };
+      const cY = refEnd.year, pY = cY - 1;
+      document.getElementById('thLyPzasPrev').textContent = `Pzas ${pY}`;
+      document.getElementById('thLyPzasCurr').textContent = `Pzas ${cY}`;
+      document.getElementById('thLyAmtPrev').textContent = `Importe ${pY}`;
+      document.getElementById('thLyAmtCurr').textContent = `Importe ${cY}`;
+
+      const cScope = getFilteredRecords({ year: String(cY), month: 'ALL' }).filter(r => r.channel === ch);
+      const pScope = getFilteredRecords({ year: String(pY), month: 'ALL' }).filter(r => r.channel === ch);
+      const filterCut = (arr) => mode === 'exact'
+        ? arr.filter(r => r.month === refEnd.month && r.day === refEnd.day)
+        : (mode === 'range'
+            ? arr.filter(r => { const md = r.month * 100 + r.day; return md >= refStart.month * 100 + refStart.day && md <= refEnd.month * 100 + refEnd.day; })
+            : arr.filter(r => r.month === refEnd.month && r.day <= refEnd.day));
+      const cCut = filterCut(cScope), pCut = filterCut(pScope);
+
+      const mName = MONTH_NAMES_ES[refEnd.month] || '';
+      if (mode === 'exact') {
+        document.getElementById('lyCompareBadge').textContent = `${refEnd.day} ${MONTH_SHORT_ES[refEnd.month].toUpperCase()} (${pY} VS ${cY})`;
+        document.getElementById('lyCompareSubtitle').textContent = `${chLabel}: Corte exacto del ${refEnd.day} de ${mName} de ${cY} contra mismo día de ${pY}`;
+      } else if (mode === 'range') {
+        document.getElementById('lyCompareBadge').textContent = `RANGO (${pY} VS ${cY})`;
+        document.getElementById('lyCompareSubtitle').textContent = `${chLabel}: Del ${refStart.day} ${MONTH_SHORT_ES[refStart.month]} al ${refEnd.day} ${MONTH_SHORT_ES[refEnd.month]} de ${cY} contra ${pY}`;
+      } else {
+        document.getElementById('lyCompareBadge').textContent = `1-${refEnd.day} ${mName.toUpperCase()} (${pY} VS ${cY})`;
+        document.getElementById('lyCompareSubtitle').textContent = `${chLabel}: Corte acumulado del 1 al ${refEnd.day} de ${mName} de ${cY} contra mismo periodo de ${pY}`;
+      }
+
       const mMap = new Map();
-      allP.filter(r=>r.channel===ch).forEach(r=>{ const o=mMap.get(r.model)||{pP:0,cP:0,pA:0,cA:0}; o.pP+=r.units; o.pA+=r.amount; mMap.set(r.model,o); });
-      allC.filter(r=>r.channel===ch).forEach(r=>{ const o=mMap.get(r.model)||{pP:0,cP:0,pA:0,cA:0}; o.cP+=r.units; o.cA+=r.amount; mMap.set(r.model,o); });
-      document.getElementById('lyCompareBadge').textContent = `${pY} VS ${cY}`;
-      document.getElementById('lyCompareTableBody').innerHTML = [...mMap.entries()].sort((a,b)=>b[1].cA-a[1].cA).map(([m,v]) => `<tr class="hover:bg-teal-50/30"><td class="py-2 px-4 font-extrabold border-r">${m}</td><td class="py-2 px-3 text-right border-r">${fmtInt.format(v.pP)}</td><td class="py-2 px-3 text-right font-bold border-r">${fmtInt.format(v.cP)}</td><td class="py-2 px-3 text-right font-extrabold border-r ${gP(v.cP,v.pP)>=0?'text-emerald-600':'text-rose-600'}">${gP(v.cP,v.pP)}%</td><td class="py-2 px-3 text-right border-r">${fmtMXN.format(v.pA)}</td><td class="py-2 px-3 text-right font-bold border-r">${fmtMXN.format(v.cA)}</td><td class="py-2 px-4 text-right font-extrabold ${gP(v.cA,v.pA)>=0?'text-emerald-600':'text-rose-600'}">${gP(v.cA,v.pA)}%</td></tr>`).join('') || `<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin datos</td></tr>`;
+      pCut.forEach(r => { const o = mMap.get(r.model) || { pPcs:0,cPcs:0,pAmt:0,cAmt:0 }; o.pPcs += r.units; o.pAmt += r.amount; mMap.set(r.model, o); });
+      cCut.forEach(r => { const o = mMap.get(r.model) || { pPcs:0,cPcs:0,pAmt:0,cAmt:0 }; o.cPcs += r.units; o.cAmt += r.amount; mMap.set(r.model, o); });
+      const rows = [...mMap.entries()].sort((a, b) => b[1].cAmt - a[1].cAmt || b[1].pAmt - a[1].pAmt);
+      let tPP=0,tCP=0,tPA=0,tCA=0;
+      const html = rows.map(([mod, v]) => {
+        tPP+=v.pPcs; tCP+=v.cPcs; tPA+=v.pAmt; tCA+=v.cAmt;
+        const gP = v.pPcs > 0 ? Math.round(((v.cPcs - v.pPcs) / v.pPcs) * 100) : (v.cPcs > 0 ? 100 : 0);
+        const gA = v.pAmt > 0 ? Math.round(((v.cAmt - v.pAmt) / v.pAmt) * 100) : (v.cAmt > 0 ? 100 : 0);
+        return `<tr class="hover:bg-teal-50/30"><td class="py-2.5 px-4 font-extrabold text-navy-900 border-r border-slate-200/75">${mod}</td><td class="py-2.5 px-3 text-right border-r border-slate-200/75 bg-slate-50/45">${v.pPcs ? fmtInt.format(v.pPcs) : '—'}</td><td class="py-2.5 px-3 text-right border-r border-slate-200/75 font-extrabold">${v.cPcs ? fmtInt.format(v.cPcs) : '—'}</td><td class="py-2.5 px-3 text-right border-r border-slate-200/75 bg-slate-50/45 font-extrabold ${gP >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${gP >= 0 ? '▲' : '▼'} ${gP}%</td><td class="py-2.5 px-3 text-right border-r border-slate-200/75">${v.pAmt ? fmtMXN.format(v.pAmt) : '—'}</td><td class="py-2.5 px-3 text-right border-r border-slate-200/75 bg-slate-50/45 font-extrabold">${v.cAmt ? fmtMXN.format(v.cAmt) : '—'}</td><td class="py-2.5 px-4 text-right font-extrabold ${gA >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${gA >= 0 ? '▲' : '▼'} ${gA}%</td></tr>`;
+      }).join('');
+      const tgP = tPP > 0 ? Math.round(((tCP - tPP) / tPP) * 100) : (tCP > 0 ? 100 : 0);
+      const tgA = tPA > 0 ? Math.round(((tCA - tPA) / tPA) * 100) : (tCA > 0 ? 100 : 0);
+      document.getElementById('lyCompareTableBody').innerHTML = html + `<tr class="bg-[#0B1933] text-white font-black"><td class="py-3 px-4 border-r border-slate-700/80">TOTAL GENERAL</td><td class="py-3 px-3 text-right border-r border-slate-700/80">${fmtInt.format(tPP)}</td><td class="py-3 px-3 text-right border-r border-slate-700/80">${fmtInt.format(tCP)}</td><td class="py-3 px-3 text-right border-r border-slate-700/80 ${tgP < 0 ? 'text-rose-400' : 'text-teal-300'}">${tgP}%</td><td class="py-3 px-3 text-right border-r border-slate-700/80">${fmtMXN.format(tPA)}</td><td class="py-3 px-3 text-right border-r border-slate-700/80">${fmtMXN.format(tCA)}</td><td class="py-3 px-4 text-right ${tgA < 0 ? 'text-rose-400' : 'text-teal-300'}">${tgA}%</td></tr>`;
     }
 
     // 2. SCORECARD COMERCIAL (CON FILA DIF % RESTAURADA)
@@ -1298,9 +1415,15 @@
       document.getElementById('pivotDimensionsBadge').textContent = `${rKeys.length} × ${cKeys.length}`;
       const val = r => met==='gross'?(r.grossAmount!==undefined?r.grossAmount:r.amount):(met==='units'?r.units:r.amount);
       const tbl = {}; rKeys.forEach(rk=>{ tbl[rk]={_t:0}; cKeys.forEach(ck=>tbl[rk][ck]=0); });
-      recs.forEach(r=>{ const rk=String(r[rDim]||'N/A'), ck=cDim==='NONE'?'TOTAL':String(r[cDim]||'N/A'), v=val(r); tbl[rk][ck]+=v; tbl[rk]._t+=v; });
+      const colTotals = {}; cKeys.forEach(ck => colTotals[ck] = 0);
+      let grandTotal = 0;
+      recs.forEach(r=>{
+        const rk=String(r[rDim]||'N/A'), ck=cDim==='NONE'?'TOTAL':String(r[cDim]||'N/A'), v=val(r);
+        tbl[rk][ck]+=v; tbl[rk]._t+=v; colTotals[ck]+=v; grandTotal+=v;
+      });
       const fmt = v => met==='units'?fmtInt.format(v):fmtMXN.format(v);
-      document.getElementById('pivotTableContainer').innerHTML = `<table class="min-w-full text-xs border-collapse tabular-nums"><thead><tr class="bg-[#0B1933] text-white"><th class="p-2.5 text-left">${rDim}</th>${cKeys.map(k=>`<th class="p-2.5 text-right">${k}</th>`).join('')}<th class="p-2.5 text-right bg-[#007D84]">TOTAL</th></tr></thead><tbody>${rKeys.map(rk=>`<tr class="border-b"><td class="p-2 font-bold">${rk}</td>${cKeys.map(ck=>`<td class="p-2 text-right">${fmt(tbl[rk][ck])}</td>`).join('')}<td class="p-2 text-right font-black bg-slate-50">${fmt(tbl[rk]._t)}</td></tr>`).join('')}</tbody></table>`;
+      const totalRowHtml = `<tr class="bg-[#0B1933] text-white font-black"><td class="p-2.5 sticky left-0 bg-[#0B1933]">TOTAL GENERAL</td>${cKeys.map(ck=>`<td class="p-2.5 text-right">${fmt(colTotals[ck])}</td>`).join('')}<td class="p-2.5 text-right bg-[#007D84]">${fmt(grandTotal)}</td></tr>`;
+      document.getElementById('pivotTableContainer').innerHTML = `<table class="min-w-full text-xs border-collapse tabular-nums"><thead><tr class="bg-[#0B1933] text-white"><th class="p-2.5 text-left sticky left-0 bg-[#0B1933]">${rDim}</th>${cKeys.map(k=>`<th class="p-2.5 text-right">${k}</th>`).join('')}<th class="p-2.5 text-right bg-[#007D84]">TOTAL</th></tr></thead><tbody>${rKeys.map(rk=>`<tr class="border-b hover:bg-teal-50/20"><td class="p-2 font-bold sticky left-0 bg-white border-r">${rk}</td>${cKeys.map(ck=>`<td class="p-2 text-right">${fmt(tbl[rk][ck])}</td>`).join('')}<td class="p-2 text-right font-black bg-slate-50">${fmt(tbl[rk]._t)}</td></tr>`).join('')}${totalRowHtml}</tbody></table>`;
     }
     function exportPivotToCSV() { showToast('Exportando CSV...'); }
 
