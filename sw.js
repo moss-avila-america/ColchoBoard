@@ -1,2 +1,2 @@
-const CACHE_NAME = 'colchoboard-v102';
+const CACHE_NAME = 'colchoboard-v103';
 // ... existing code ...

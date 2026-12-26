@@ -1115,13 +1115,16 @@
       const series = (ch, yrArr) => [1,2,3,4,5,6,7,8,9,10,11,12].map(m => { const s = yrArr.filter(r => r.channel===ch && r.month===m); const a = s.reduce((x,r)=>x+r.amount,0), u = s.reduce((x,r)=>x+r.units,0); return { a, t: u>0?Math.round(a/u):null }; });
       const sInC = series('SELL_IN', allC), sInP = series('SELL_IN', allP), sOutC = series('SELL_OUT', allC), sOutP = series('SELL_OUT', allP);
 
+      document.getElementById('lblSellInCompPeriod').textContent = `${pY} vs ${cY} (Ene–Dic)`;
+      document.getElementById('lblSellOutCompPeriod').textContent = `${pY} vs ${cY} (Ene–Dic)`;
+
       renderChart('chartExecSellInBar', {
         data: {
           labels: MONTH_SHORT_ES.slice(1),
           datasets: [
             { type:'bar', label:`${pY}`, data:sInP.map(x=>x.a), backgroundColor:'rgba(148,163,184,0.35)', borderRadius:4, maxBarThickness:14, yAxisID:'y' },
             { type:'bar', label:`${cY}`, data:sInC.map(x=>x.a), backgroundColor:'#00999E', borderRadius:4, maxBarThickness:14, yAxisID:'y' },
-            { type:'line', label:'Ticket', data:sInC.map(x=>x.t), borderColor:'#0B1933', backgroundColor:'#0B1933', borderWidth:2, pointRadius:2.5, tension:0.35, spanGaps:true, yAxisID:'y1' }
+            { type:'line', label:`Ticket Prom ${cY}`, data:sInC.map(x=>x.t), borderColor:'#0B1933', backgroundColor:'#0B1933', borderWidth:2, pointRadius:2.5, tension:0.35, spanGaps:true, yAxisID:'y1' }
           ]
         },
         options: {
@@ -1142,7 +1145,7 @@
           datasets: [
             { type:'bar', label:`${pY}`, data:sOutP.map(x=>x.a), backgroundColor:'rgba(148,163,184,0.28)', borderRadius:4, maxBarThickness:14, yAxisID:'y' },
             { type:'bar', label:`${cY}`, data:sOutC.map(x=>x.a), backgroundColor:'#38BDF8', borderRadius:4, maxBarThickness:14, yAxisID:'y' },
-            { type:'line', label:'Ticket', data:sOutC.map(x=>x.t), borderColor:'#FACC15', backgroundColor:'#FACC15', borderWidth:2, pointRadius:2.5, tension:0.35, spanGaps:true, yAxisID:'y1' }
+            { type:'line', label:`Ticket Prom ${cY}`, data:sOutC.map(x=>x.t), borderColor:'#FACC15', backgroundColor:'#FACC15', borderWidth:2, pointRadius:2.5, tension:0.35, spanGaps:true, yAxisID:'y1' }
           ]
         },
         options: {
@@ -1317,7 +1320,7 @@
 
         const difRow = `<tr class="bg-slate-50 border-t-2 border-slate-200 font-black text-[10.5px]"><td class="py-1.5 px-3 text-navy-900 border-r">DIF</td>${cV.map((v,i)=>`<td class="py-1.5 px-1.5 text-right border-r border-slate-200/60 ${difCls(v,pV[i])}">${difBadge(v,pV[i])}</td>`).join('')}<td class="py-1.5 px-2 text-right bg-[#0B1933] ${cH1>=pH1?'text-emerald-400':'text-rose-400'}">${difBadge(cH1,pH1)}</td><td class="py-1.5 px-2 text-right bg-[#0B1933] ${cH2>=pH2?'text-emerald-400':'text-rose-400'}">${difBadge(cH2,pH2)}</td><td class="py-1.5 px-2 text-right bg-[#0B1933] ${cTot>=pTot?'text-emerald-400':'text-rose-400'}">${difBadge(cTot,pTot)}</td><td class="py-1.5 px-2 text-right bg-sky-100 ${difCls(cYtd,pYtd)}">${difBadge(cYtd,pYtd)}</td></tr>`;
 
-        return `<div class="rounded-xl border border-slate-200 overflow-hidden"><table class="w-full min-w-[1360px] table-fixed text-[11px] border-collapse tabular-nums"><thead><tr class="${hdrBg} text-white font-extrabold uppercase text-[10px]"><th class="py-2 px-2.5 text-left border-r border-white/15 w-[110px]">${sec.title}</th>${['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'].map(m=>`<th class="py-2 px-2 text-right border-r border-white/10 w-[72px]">${m}</th>`).join('')}<th class="py-2 px-2.5 text-right bg-slate-700 w-[90px]">1H</th><th class="py-2 px-2.5 text-right bg-slate-700 w-[90px]">2H</th><th class="py-2 px-2.5 text-right bg-sky-600 w-[100px]">TOTAL</th><th class="py-2 px-2.5 text-right bg-slate-900 w-[108px]">ACUMULADO</th></tr></thead><tbody>${rowsHtml}${difRow}</tbody></table></div>`;
+        return `<div class="rounded-xl border border-slate-200 overflow-hidden"><table class="w-full min-w-[1360px] table-fixed text-[11px] border-collapse tabular-nums"><thead><tr class="${hdrBg} text-white font-extrabold uppercase text-[10px]"><th class="py-2 px-2 text-left border-r border-white/15 w-[88px]">${sec.title}</th>${['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'].map(m=>`<th class="py-2 px-2 text-right border-r border-white/10 w-[72px]">${m}</th>`).join('')}<th class="py-2 px-2.5 text-right bg-slate-700 w-[90px]">1H</th><th class="py-2 px-2.5 text-right bg-slate-700 w-[90px]">2H</th><th class="py-2 px-2.5 text-right bg-sky-600 w-[100px]">TOTAL</th><th class="py-2 px-2.5 text-right bg-slate-900 w-[108px]">ACUMULADO</th></tr></thead><tbody>${rowsHtml}${difRow}</tbody></table></div>`;
       }).join('');
     }
     function exportScorecardToExcel() { showToast('Exportando Scorecard...'); }
@@ -1460,9 +1463,23 @@
       document.getElementById('zonesFullBody').innerHTML = [...zM.entries()].map(([n,v])=>`<tr><td class="p-2.5 font-bold">${n}</td><td class="p-2.5 text-right">${fmtMXN.format(v.iA)}</td><td class="p-2.5 text-right">${fmtInt.format(v.oU)}</td><td class="p-2.5 text-right">${fmtMXN.format(v.oA)}</td></tr>`).join('');
     }
     function renderDateQueryModule() {
-      const rows = getFilteredRecords().slice(0,500);
-      document.getElementById('dateQueryCountLabel').textContent = `${rows.length} registros`;
-      document.getElementById('dateQueryTableBody').innerHTML = rows.map(r=>`<tr><td class="p-2">${r.date}</td><td class="p-2">${r.channel}</td><td class="p-2">${r.client}</td><td class="p-2">${r.agent||'—'}</td><td class="p-2">${r.storeId||'—'}</td><td class="p-2">${r.storeName||'—'}</td><td class="p-2">${r.zone||'—'}</td><td class="p-2">${r.productType}</td><td class="p-2">${r.model}</td><td class="p-2 text-right">${fmtInt.format(r.units)}</td><td class="p-2 text-right font-bold">${fmtMXN.format(r.amount)}</td></tr>`).join('');
+      const sd = document.getElementById('exactDateStart')?.value || '';
+      const ed = document.getElementById('exactDateEnd')?.value || '';
+      const flow = document.getElementById('dateFlowSelect')?.value || 'ALL';
+      const pt = document.getElementById('dateTypeSelect')?.value || 'ALL';
+      const q = normalizeText(document.getElementById('dateSearchText')?.value || '');
+      const ov = (sd || ed) ? { year: 'ALL', month: 'ALL' } : {};
+      const rows = getFilteredRecords(ov).filter(r => {
+        if (sd && ed) { if (r.date < sd || r.date > ed) return false; }
+        else if (sd && r.date !== sd) return false;
+        else if (ed && r.date > ed) return false;
+        if (flow !== 'ALL' && r.channel !== flow) return false;
+        if (pt !== 'ALL' && r.productType !== pt) return false;
+        if (q && !normalizeText(`${r.client} ${r.agent || ''} ${r.storeId || ''} ${r.storeName || ''} ${r.zone || ''} ${r.model || ''}`).includes(q)) return false;
+        return true;
+      }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      document.getElementById('dateQueryCountLabel').textContent = `${fmtInt.format(rows.length)} registros encontrados`;
+      document.getElementById('dateQueryTableBody').innerHTML = rows.slice(0, 500).map(r => `<tr><td class="p-2 font-mono">${r.date}</td><td class="p-2">${r.channel === 'SELL_IN' ? 'Sell In' : 'Sell Out'}</td><td class="p-2 font-bold">${r.client}</td><td class="p-2">${r.agent || '—'}</td><td class="p-2 font-mono font-bold text-teal-700">${r.storeId || '—'}</td><td class="p-2 font-bold">${r.storeName || '—'}</td><td class="p-2">${r.zone || '—'}</td><td class="p-2">${r.productType || 'COLCHÓN'}</td><td class="p-2">${r.model}</td><td class="p-2 text-right font-semibold">${fmtInt.format(r.units)}</td><td class="p-2 text-right font-extrabold">${fmtMXN.format(r.amount)}</td></tr>`).join('') || `<tr><td colspan="11" class="py-6 text-center text-slate-400">Sin coincidencias</td></tr>`;
     }
     function exportDateQueryCSV() { showToast('Exportando CSV...'); }
 
