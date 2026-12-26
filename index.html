@@ -583,7 +583,7 @@
               </div>
               <div class="p-6 sm:p-8 grid grid-cols-12 gap-6 items-center bg-white">
                 <div class="col-span-5 flex flex-col items-center justify-center">
-                  <div class="relative w-full h-[350px] max-w-[360px]"><canvas id="chartShareBrandDonut"></canvas></div>
+                  <div class="relative w-full h-[430px] max-w-[430px]"><canvas id="chartShareBrandDonut"></canvas></div>
                 </div>
                 <div class="col-span-7">
                   <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
@@ -1078,12 +1078,29 @@
         ctx.save();
         meta.data.forEach((arc, i) => {
           const pct = Math.round((Number(data[i]||0) / total) * 100);
-          if (pct >= (opts.minPct || 4)) { const p = arc.tooltipPosition(); ctx.fillStyle = '#FFFFFF'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`${pct}%`, p.x, p.y); }
+          if (pct >= (opts.minPct || 4)) {
+            const p = arc.tooltipPosition();
+            ctx.fillStyle = (opts.darkSliceIndices && opts.darkSliceIndices.includes(i)) ? '#0F172A' : '#FFFFFF';
+            ctx.font = `800 ${opts.fontSize || 11}px Inter, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`${pct}%`, p.x, p.y);
+          }
         });
         if (opts.centerLabel) {
           const { left, right, top, bottom } = chart.chartArea, cx = (left+right)/2, cy = (top+bottom)/2;
-          ctx.fillStyle = opts.centerSubColor || '#64748B'; ctx.font = '800 10px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(opts.centerLabel, cx, cy - 10);
-          ctx.fillStyle = opts.centerValColor || '#0F172A'; ctx.font = '900 14px Inter, sans-serif'; ctx.fillText(opts.centerValue || '$0', cx, cy + 10);
+          if (opts.mode === 'share') {
+            ctx.fillStyle = '#0F172A'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('TOTAL MERCADO', cx, cy - 22);
+            const amtText = opts.centerValue || '$0';
+            ctx.fillStyle = '#0056B8'; ctx.font = `900 ${amtText.length > 10 ? 18 : 22}px Inter, sans-serif`;
+            ctx.fillText(amtText, cx, cy + 2);
+            ctx.fillStyle = '#64748B'; ctx.font = '800 12px Inter, sans-serif';
+            ctx.fillText('100%', cx, cy + 24);
+          } else {
+            ctx.fillStyle = opts.centerSubColor || '#64748B'; ctx.font = '800 10px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(opts.centerLabel, cx, cy - 10);
+            ctx.fillStyle = opts.centerValColor || '#0F172A'; ctx.font = '900 14px Inter, sans-serif'; ctx.fillText(opts.centerValue || '$0', cx, cy + 10);
+          }
         }
         ctx.restore();
       }
@@ -1181,8 +1198,9 @@
       document.getElementById('valOutPrevYr').textContent = fmtMXN.format(sA(yOutP)); document.getElementById('pcsOutPrevYr').textContent = `${fmtInt.format(sU(yOutP))} pzas`;
       document.getElementById('valOutCurrYr').textContent = fmtMXN.format(sA(yOutC)); document.getElementById('pcsOutCurrYr').textContent = `${fmtInt.format(sU(yOutC))} pzas`;
       const gP = (c,p) => p>0?Math.round(((c-p)/p)*100):0;
-      document.getElementById('yoySellInGrowth').textContent = `${gP(sA(yInC),sA(yInP))}% MXN`;
-      document.getElementById('yoySellOutGrowth').textContent = `${gP(sA(yOutC),sA(yOutP))}% MXN`;
+      const pairHtml = (a, b) => `<span class="${a < 0 ? 'text-rose-600' : 'text-emerald-600'}">${a >= 0 ? '+' : ''}${a}% MXN</span> <span class="text-slate-400">·</span> <span class="${b < 0 ? 'text-rose-600' : 'text-emerald-600'}">${b >= 0 ? '+' : ''}${b}% PCS</span>`;
+      document.getElementById('yoySellInGrowth').innerHTML = pairHtml(gP(sA(yInC), sA(yInP)), gP(sU(yInC), sU(yInP)));
+      document.getElementById('yoySellOutGrowth').innerHTML = pairHtml(gP(sA(yOutC), sA(yOutP)), gP(sU(yOutC), sU(yOutP)));
 
       renderLySameDayTable(cY, pY);
     }
@@ -1381,7 +1399,19 @@
       }).filter(x => x.sales > 0).sort((a,b)=>b.sales-a.sales);
       const tot = arr.reduce((s,x)=>s+x.sales, 0);
       if (!tot) { document.getElementById('shareRankingTableBody').innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-400">Sin datos de Share cargados para este cliente/periodo</td></tr>`; return; }
-      renderChart('chartShareBrandDonut', { type:'doughnut', data:{ labels:arr.map(x=>x.name), datasets:[{ data:arr.map(x=>x.sales), backgroundColor:arr.map(x=>x.color), borderWidth:3, borderColor:'#FFF' }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'53%', plugins:{ legend:{display:false}, donutPercentPlugin:{ enabled:true, minPct:4, centerLabel:'TOTAL MERCADO', centerValue:fmtMXN.format(tot) } } } });
+      renderChart('chartShareBrandDonut', {
+        type: 'doughnut',
+        data: { labels: arr.map(x => x.name), datasets: [{ data: arr.map(x => x.sales), backgroundColor: arr.map(x => x.color), borderWidth: 3, borderColor: '#FFF' }] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '50%',
+          plugins: {
+            legend: { display: false },
+            donutPercentPlugin: { enabled: true, mode: 'share', minPct: 4, fontSize: 13, centerLabel: 'TOTAL MERCADO', centerValue: fmtMXN.format(tot) }
+          }
+        }
+      });
       document.getElementById('shareRankingTableBody').innerHTML = arr.map(x => {
         const f = customBrandLogosMap[x.id] || (DEFAULT_BRAND_LOGO_FILES[x.id] ? `./${encodeURI(DEFAULT_BRAND_LOGO_FILES[x.id])}` : '');
         return `<tr class="hover:bg-teal-50/30 transition-colors">
