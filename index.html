@@ -740,7 +740,7 @@
               <div class="flex flex-wrap items-center gap-1.5 bg-white/5 border border-white/10 rounded-2xl p-1">
                 <button onclick="setSupTab('resumen')" data-suptab="resumen" class="sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white">Resumen & Modelos</button>
                 <button onclick="setSupTab('ranking')" data-suptab="ranking" class="sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300">Ranking Tiendas</button>
-                <button onclick="setSupTab('yoy')" data-suptab="yoy" class="sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300">2025 vs 2026</button>
+                <button id="supTabBtnYoY" onclick="setSupTab('yoy')" data-suptab="yoy" class="sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300">2025 vs 2026</button>
                 <button onclick="setSupTab('zonas')" data-suptab="zonas" class="sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300">Zonas</button>
                 <button onclick="setSupTab('detalle')" data-suptab="detalle" class="sup-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300">Detalle</button>
               </div>
@@ -1200,7 +1200,7 @@
 
         const difRow = `<tr class="bg-slate-50 border-t-2 border-slate-200 font-black text-[10.5px]"><td class="py-1.5 px-3 text-navy-900 border-r">DIF</td>${cV.map((v,i)=>`<td class="py-1.5 px-1.5 text-right border-r border-slate-200/60 ${difCls(v,pV[i])}">${difBadge(v,pV[i])}</td>`).join('')}<td class="py-1.5 px-2 text-right bg-[#0B1933] ${cH1>=pH1?'text-emerald-400':'text-rose-400'}">${difBadge(cH1,pH1)}</td><td class="py-1.5 px-2 text-right bg-[#0B1933] ${cH2>=pH2?'text-emerald-400':'text-rose-400'}">${difBadge(cH2,pH2)}</td><td class="py-1.5 px-2 text-right bg-[#0B1933] ${cTot>=pTot?'text-emerald-400':'text-rose-400'}">${difBadge(cTot,pTot)}</td><td class="py-1.5 px-2 text-right bg-sky-100 ${difCls(cYtd,pYtd)}">${difBadge(cYtd,pYtd)}</td></tr>`;
 
-        return `<div class="rounded-xl border border-slate-200 overflow-hidden"><table class="w-full min-w-[1120px] text-[11px] border-collapse tabular-nums"><thead><tr class="${hdrBg} text-white font-extrabold uppercase text-[10px]"><th class="py-2 px-3 text-left border-r border-white/15">${sec.title}</th>${['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'].map(m=>`<th class="py-2 px-1.5 text-right border-r border-white/10">${m}</th>`).join('')}<th class="py-2 px-2 text-right bg-slate-700">1H</th><th class="py-2 px-2 text-right bg-slate-700">2H</th><th class="py-2 px-2 text-right bg-sky-600">TOTAL</th><th class="py-2 px-2 text-right bg-slate-900">ACUMULADO</th></tr></thead><tbody>${rowsHtml}${difRow}</tbody></table></div>`;
+        return `<div class="rounded-xl border border-slate-200 overflow-hidden"><table class="w-full min-w-[1220px] table-fixed text-[11px] border-collapse tabular-nums"><thead><tr class="${hdrBg} text-white font-extrabold uppercase text-[10px]"><th class="py-2 px-3 text-left border-r border-white/15 w-[132px]">${sec.title}</th>${['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'].map(m=>`<th class="py-2 px-1.5 text-right border-r border-white/10 w-[64px]">${m}</th>`).join('')}<th class="py-2 px-2 text-right bg-slate-700 w-[84px]">1H</th><th class="py-2 px-2 text-right bg-slate-700 w-[84px]">2H</th><th class="py-2 px-2 text-right bg-sky-600 w-[92px]">TOTAL</th><th class="py-2 px-2 text-right bg-slate-900 w-[96px]">ACUMULADO</th></tr></thead><tbody>${rowsHtml}${difRow}</tbody></table></div>`;
       }).join('');
     }
     function exportScorecardToExcel() { showToast('Exportando Scorecard...'); }
@@ -1395,6 +1395,60 @@
       const ranking = [...sMap.values()].sort((a,b)=>b.a-a.a);
       document.getElementById('supRankingCountBadge').textContent = `${ranking.length} tiendas`;
       document.getElementById('supRankingBody').innerHTML = ranking.map((s,i)=>`<tr><td class="p-2">${i+1}</td><td class="p-2 font-mono font-bold text-teal-700">${s.sid}</td><td class="p-2 font-bold">${s.name}</td><td class="p-2">${s.status}</td><td class="p-2">${s.zone}</td><td class="p-2">${s.supervisor}</td><td class="p-2 text-right">${fmtInt.format(s.u)}</td><td class="p-2 text-right font-extrabold">${fmtMXN.format(s.a)}</td><td class="p-2 text-right font-bold text-teal-700">${mxnC>0?((s.a/mxnC)*100).toFixed(1):0}%</td></tr>`).join('');
+
+      const tabBtnYoY = document.getElementById('supTabBtnYoY');
+      if (tabBtnYoY) tabBtnYoY.textContent = `${prevYr} vs ${currYr}`;
+
+      const renderMiniLegend = (items, field, total) => items.slice(0, 8).map((it, i) => {
+        const v = it[1][field];
+        const pct = total > 0 ? Math.round((v / total) * 100) : 0;
+        return `<div class="flex items-center justify-between gap-2"><span class="flex items-center gap-1.5 truncate font-bold text-slate-700"><span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${PALETTE_ZONE[i % PALETTE_ZONE.length]}"></span><span class="truncate">${it[0]}</span></span><span class="font-extrabold text-navy-900 shrink-0">${pct}%</span></div>`;
+      }).join('') || `<p class="text-slate-400">Sin datos</p>`;
+
+      // Resumen & Modelos
+      const mMap = new Map();
+      currRows.forEach(r => { const o = mMap.get(r.model) || { pcs: 0, amt: 0 }; o.pcs += r.units; o.amt += r.amount; mMap.set(r.model, o); });
+      const mPcs = [...mMap.entries()].sort((a, b) => b[1].pcs - a[1].pcs);
+      const mAmt = [...mMap.entries()].sort((a, b) => b[1].amt - a[1].amt);
+      renderChart('chartSupModelPcs', { type: 'doughnut', data: { labels: mPcs.slice(0, 8).map(x => x[0]), datasets: [{ data: mPcs.slice(0, 8).map(x => x[1].pcs), backgroundColor: PALETTE_ZONE, borderWidth: 2, borderColor: '#FFF' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { display: false }, donutPercentPlugin: { enabled: true, minPct: 6, centerLabel: 'MODELOS PCS', centerValue: fmtInt.format(pcsC) } } } });
+      document.getElementById('legendSupModelPcs').innerHTML = renderMiniLegend(mPcs, 'pcs', pcsC);
+      renderChart('chartSupModelAmt', { type: 'doughnut', data: { labels: mAmt.slice(0, 8).map(x => x[0]), datasets: [{ data: mAmt.slice(0, 8).map(x => x[1].amt), backgroundColor: PALETTE_TEAL, borderWidth: 2, borderColor: '#FFF' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { display: false }, donutPercentPlugin: { enabled: true, minPct: 6, centerLabel: 'MODELOS MXN', centerValue: fmtMXN.format(mxnC) } } } });
+      document.getElementById('legendSupModelAmt').innerHTML = renderMiniLegend(mAmt, 'amt', mxnC);
+
+      // Comparativo Dinámico (prevYr vs currYr)
+      const yoyMetric = document.getElementById('supYoYMetric')?.value || 'units';
+      document.getElementById('supYoYTitleYears').textContent = `${prevYr} vs ${currYr}`;
+      document.getElementById('thSupYoYPrev').textContent = String(prevYr);
+      document.getElementById('thSupYoYCurr').textContent = String(currYr);
+      const yMap = new Map();
+      dirStores.forEach(d => yMap.set(String(d.storeId), { sid: String(d.storeId), name: d.storeName, status: d.status || 'ACTIVE', supervisor: d.supervisor || 'SIN ASIGNAR', p: 0, c: 0 }));
+      prevRows.forEach(r => { const m = getMeta(r), k = String(m.sid || m.name); const o = yMap.get(k) || { sid: m.sid || '—', name: m.name, status: m.status, supervisor: m.supervisor, p: 0, c: 0 }; o.p += (yoyMetric === 'units' ? r.units : r.amount); yMap.set(k, o); });
+      currRows.forEach(r => { const m = getMeta(r), k = String(m.sid || m.name); const o = yMap.get(k) || { sid: m.sid || '—', name: m.name, status: m.status, supervisor: m.supervisor, p: 0, c: 0 }; o.c += (yoyMetric === 'units' ? r.units : r.amount); yMap.set(k, o); });
+      const yArr = [...yMap.values()].filter(x => x.p !== 0 || x.c !== 0 || !String(x.status).toUpperCase().includes('CLOSE')).sort((a, b) => b.c - a.c || b.p - a.p);
+      const growing = yArr.filter(x => x.c > x.p).length;
+      document.getElementById('supYoYGrowthBadge').textContent = `${growing} / ${yArr.length} creciendo (${yArr.length ? Math.round((growing / yArr.length) * 100) : 0}%)`;
+      const fmtY = v => yoyMetric === 'units' ? fmtInt.format(v) : fmtMXN.format(v);
+      document.getElementById('supYoYBody').innerHTML = yArr.map(s => {
+        const g = s.p > 0 ? Math.round(((s.c - s.p) / s.p) * 100) : (s.c > 0 ? 100 : 0);
+        const light = s.c > s.p ? '🟢' : (s.c === s.p ? '🟡' : '🔴');
+        return `<tr class="hover:bg-teal-50/30"><td class="p-2 font-mono font-extrabold text-teal-700">${s.sid}</td><td class="p-2 font-bold text-navy-900">${s.name}</td><td class="p-2">${s.status}</td><td class="p-2 text-right text-slate-500">${fmtY(s.p)}</td><td class="p-2 text-right font-extrabold text-navy-900">${fmtY(s.c)}</td><td class="p-2 text-center">${light}</td><td class="p-2 text-right font-extrabold ${g >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${g >= 0 ? '+' : ''}${g}%</td><td class="p-2 text-[11px] font-bold text-slate-700">${s.supervisor}</td></tr>`;
+      }).join('') || `<tr><td colspan="8" class="py-6 text-center text-slate-400">Sin registros</td></tr>`;
+
+      // Zonas
+      const zPcs = [...zMap.entries()].sort((a, b) => b[1].u - a[1].u);
+      const zAmt = [...zMap.entries()].sort((a, b) => b[1].a - a[1].a);
+      renderChart('chartSupZonePcs', { type: 'doughnut', data: { labels: zPcs.slice(0, 8).map(x => x[0]), datasets: [{ data: zPcs.slice(0, 8).map(x => x[1].u), backgroundColor: PALETTE_ZONE, borderWidth: 2, borderColor: '#FFF' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { display: false }, donutPercentPlugin: { enabled: true, minPct: 6, centerLabel: 'ZONAS PCS', centerValue: fmtInt.format(pcsC) } } } });
+      document.getElementById('legendSupZonePcs').innerHTML = renderMiniLegend(zPcs.map(([k, v]) => [k, { pcs: v.u, amt: v.a }]), 'pcs', pcsC);
+      renderChart('chartSupZoneAmt', { type: 'doughnut', data: { labels: zAmt.slice(0, 8).map(x => x[0]), datasets: [{ data: zAmt.slice(0, 8).map(x => x[1].a), backgroundColor: PALETTE_TEAL, borderWidth: 2, borderColor: '#FFF' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { display: false }, donutPercentPlugin: { enabled: true, minPct: 6, centerLabel: 'ZONAS MXN', centerValue: fmtMXN.format(mxnC) } } } });
+      document.getElementById('legendSupZoneAmt').innerHTML = renderMiniLegend(zAmt.map(([k, v]) => [k, { pcs: v.u, amt: v.a }]), 'amt', mxnC);
+
+      // Detalle
+      const detailRows = [...currRows].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      document.getElementById('supDetailCountBadge').textContent = `${fmtInt.format(detailRows.length)} movimientos`;
+      document.getElementById('supDetailBody').innerHTML = detailRows.slice(0, 500).map(r => {
+        const m = getMeta(r);
+        return `<tr class="hover:bg-teal-50/30"><td class="p-2 font-mono text-slate-600">${r.date}</td><td class="p-2 font-mono font-extrabold text-teal-700">${m.sid || '—'}</td><td class="p-2 font-bold text-navy-900">${m.name}</td><td class="p-2 text-slate-600">${m.zone}</td><td class="p-2 text-[11px] font-bold text-slate-700">${m.supervisor}</td><td class="p-2 font-bold">${r.model}</td><td class="p-2 text-right font-semibold">${fmtInt.format(r.units)}</td><td class="p-2 text-right font-extrabold text-navy-900">${fmtMXN.format(r.amount)}</td></tr>`;
+      }).join('') || `<tr><td colspan="8" class="py-6 text-center text-slate-400">Sin movimientos</td></tr>`;
     }
     function exportSupervisoresToExcel() { showToast('Exportando Supervisores...'); }
     function captureSupervisoresFullScrollPng() { showToast('Generando Captura Scroll HD...'); }
