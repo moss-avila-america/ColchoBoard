@@ -595,7 +595,7 @@
                           <th class="py-3 px-4 text-right">Share (%)</th>
                         </tr>
                       </thead>
-                      <tbody id="shareRankingTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+                      <tbody id="shareRankingTableBody" class="divide-y divide-slate-200/80 text-sm"></tbody>
                     </table>
                   </div>
                 </div>
@@ -1381,7 +1381,17 @@
       renderChart('chartShareBrandDonut', { type:'doughnut', data:{ labels:arr.map(x=>x.name), datasets:[{ data:arr.map(x=>x.sales), backgroundColor:arr.map(x=>x.color), borderWidth:3, borderColor:'#FFF' }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'53%', plugins:{ legend:{display:false}, donutPercentPlugin:{ enabled:true, minPct:4, centerLabel:'TOTAL MERCADO', centerValue:fmtMXN.format(tot) } } } });
       document.getElementById('shareRankingTableBody').innerHTML = arr.map(x => {
         const f = customBrandLogosMap[x.id] || (DEFAULT_BRAND_LOGO_FILES[x.id] ? `./${encodeURI(DEFAULT_BRAND_LOGO_FILES[x.id])}` : '');
-        return `<tr><td class="py-2.5 px-4 flex items-center gap-2"><span class="w-3 h-3 rounded-xs" style="background:${x.color}"></span>${f?`<img src="${f}" class="h-7 object-contain" onerror="this.style.display='none'"/>`:''}<span class="font-black">${x.name}</span></td><td class="py-2.5 px-4 text-right font-extrabold">${fmtMXN.format(x.sales)}</td><td class="py-2.5 px-4 text-right font-black" style="color:${x.textColorOnWhite}">${Math.round((x.sales/tot)*100)}%</td></tr>`;
+        return `<tr class="hover:bg-teal-50/30 transition-colors">
+          <td class="py-3 px-4 border-r border-slate-200/75">
+            <div class="flex items-center gap-3.5">
+              <span class="w-4 h-4 rounded-sm shrink-0" style="background:${x.color}"></span>
+              <div class="w-20 h-11 flex items-center justify-center shrink-0 overflow-hidden">${f?`<img src="${f}" class="max-w-full max-h-11 object-contain" onerror="this.style.display='none'"/>`:''}</div>
+              <span class="text-sm font-black text-navy-900 tracking-tight">${x.name}</span>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-right text-sm font-extrabold text-navy-900 border-r border-slate-200/75 bg-slate-50/40">${fmtMXN.format(x.sales)}</td>
+          <td class="py-3 px-4 text-right text-lg font-black" style="color:${x.textColorOnWhite}">${Math.round((x.sales/tot)*100)}%</td>
+        </tr>`;
       }).join('');
       document.getElementById('slideLeaderHeadline').textContent = `${arr[0].name} LIDERA EL MERCADO`;
       document.getElementById('slideLeaderSubtext').textContent = `con el ${Math.round((arr[0].sales/tot)*100)}% de participación.`;
