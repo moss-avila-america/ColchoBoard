@@ -583,7 +583,7 @@
               </div>
               <div class="p-6 sm:p-8 grid grid-cols-12 gap-6 items-center bg-white">
                 <div class="col-span-5 flex flex-col items-center justify-center">
-                  <div class="relative w-full h-[430px] max-w-[430px]"><canvas id="chartShareBrandDonut"></canvas></div>
+                  <div class="relative w-full h-[410px] max-w-[410px]"><canvas id="chartShareBrandDonut"></canvas></div>
                 </div>
                 <div class="col-span-7">
                   <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
@@ -614,6 +614,21 @@
                   <span class="text-[11px] font-semibold text-slate-500 shrink-0">Sell out en precios público sin IVA</span>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <div id="shareBottomInsightsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Posición Colchones América</span>
+                <p id="shareAmericaRankText" class="text-sm font-black text-navy-900 mt-1">—</p>
+              </div>
+              <span id="shareAmericaGapBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-800 border border-amber-200">Brecha líder: $0</span>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Variación vs Corte Anterior</span>
+              <p id="sharePrevCutSubtitle" class="text-[11px] text-slate-500 font-semibold mt-0.5 mb-2">Carga 2 o más meses de Share para ver la variación en puntos porcentuales (pp).</p>
+              <div id="sharePrevCutRows" class="space-y-1 text-xs tabular-nums"></div>
             </div>
           </div>
 
@@ -1415,19 +1430,69 @@
       document.getElementById('shareRankingTableBody').innerHTML = arr.map(x => {
         const f = customBrandLogosMap[x.id] || (DEFAULT_BRAND_LOGO_FILES[x.id] ? `./${encodeURI(DEFAULT_BRAND_LOGO_FILES[x.id])}` : '');
         return `<tr class="hover:bg-teal-50/30 transition-colors">
-          <td class="py-3.5 px-4 border-r border-slate-200/75">
+          <td class="py-3 px-4 border-r border-slate-200/75">
             <div class="flex items-center gap-4">
               <span class="w-4 h-4 rounded-sm shrink-0" style="background:${x.color}"></span>
-              <div class="w-28 h-14 flex items-center justify-center shrink-0 overflow-hidden">${f?`<img src="${f}" class="max-w-full max-h-14 object-contain" onerror="this.style.display='none'"/>`:''}</div>
+              <div class="w-28 h-12 flex items-center justify-center shrink-0 overflow-hidden">${f?`<img src="${f}" class="max-w-full max-h-12 object-contain" onerror="this.style.display='none'"/>`:''}</div>
               <span class="text-sm font-black text-navy-900 tracking-tight">${x.name}</span>
             </div>
           </td>
-          <td class="py-3.5 px-4 text-right text-sm font-extrabold text-navy-900 border-r border-slate-200/75 bg-slate-50/40 whitespace-nowrap">${fmtMXN.format(x.sales)}</td>
-          <td class="py-3.5 px-4 text-right text-lg font-black whitespace-nowrap" style="color:${x.textColorOnWhite}">${Math.round((x.sales/tot)*100)}%</td>
+          <td class="py-3 px-4 text-right text-sm font-extrabold text-navy-900 border-r border-slate-200/75 bg-slate-50/40 whitespace-nowrap">${fmtMXN.format(x.sales)}</td>
+          <td class="py-3 px-4 text-right text-lg font-black whitespace-nowrap" style="color:${x.textColorOnWhite}">${Math.round((x.sales/tot)*100)}%</td>
         </tr>`;
       }).join('');
+      const leaderPct = Math.round((arr[0].sales / tot) * 100);
+      const cutTxt = document.getElementById('slideCutDateText')?.textContent || '';
       document.getElementById('slideLeaderHeadline').textContent = `${arr[0].name} LIDERA EL MERCADO`;
-      document.getElementById('slideLeaderSubtext').textContent = `con el ${Math.round((arr[0].sales/tot)*100)}% de participación.`;
+      document.getElementById('slideLeaderSubtext').textContent = `con el ${leaderPct}% de participación en ventas${cutTxt ? ` al ${cutTxt}` : ''}.`;
+
+      // Posición Colchones América & Brecha Líder
+      const amIdx = arr.findIndex(x => x.id === 'america');
+      const amRankEl = document.getElementById('shareAmericaRankText');
+      const amGapEl = document.getElementById('shareAmericaGapBadge');
+      if (amIdx >= 0) {
+        const am = arr[amIdx];
+        const amPct = Math.round((am.sales / tot) * 100);
+        const gap = Math.max(0, arr[0].sales - am.sales);
+        if (amRankEl) amRankEl.textContent = `#${amIdx + 1} en el mercado • ${fmtMXN.format(am.sales)} (${amPct}%)`;
+        if (amGapEl) amGapEl.textContent = `Brecha líder: ${fmtMXN.format(gap)}`;
+      } else {
+        if (amRankEl) amRankEl.textContent = 'Sin participación en este corte';
+        if (amGapEl) amGapEl.textContent = 'Brecha líder: —';
+      }
+
+      // Variación vs Corte Anterior (pp)
+      const prevSubEl = document.getElementById('sharePrevCutSubtitle');
+      const prevRowsEl = document.getElementById('sharePrevCutRows');
+      if (prevSubEl && prevRowsEl) {
+        const clientMonths = [...new Set(
+          shareExcelReports
+            .filter(r => (r.client || OFFICIAL_GNC_CLIENT) === c && Number(r.year) === yr)
+            .map(r => Number(r.month))
+            .filter(Boolean)
+        )].sort((a, b) => a - b);
+        const curMoNum = mo === 'ALL' ? null : Number(mo);
+        const prevMoNum = curMoNum !== null
+          ? clientMonths.filter(m => m < curMoNum).pop()
+          : (clientMonths.length >= 2 ? clientMonths[clientMonths.length - 2] : null);
+        if (prevMoNum) {
+          const prevReps = shareExcelReports.filter(r => (r.client || OFFICIAL_GNC_CLIENT) === c && Number(r.year) === yr && Number(r.month) === prevMoNum);
+          const pMap = new Map();
+          prevReps.forEach(rep => Object.entries(rep.brands || {}).forEach(([k, v]) => pMap.set(k, (pMap.get(k) || 0) + Number(v || 0))));
+          const pTot = [...pMap.values()].reduce((s, v) => s + v, 0);
+          prevSubEl.textContent = `vs ${MONTH_SHORT_ES[prevMoNum].toUpperCase()} ${yr}:`;
+          prevRowsEl.innerHTML = arr.slice(0, 4).map(x => {
+            const curPctExact = (x.sales / tot) * 100;
+            const prevPctExact = pTot > 0 ? ((pMap.get(x.id) || 0) / pTot) * 100 : 0;
+            const diff = curPctExact - prevPctExact;
+            const cls = diff >= 0 ? 'text-emerald-600' : 'text-rose-600';
+            return `<div class="flex items-center justify-between font-bold"><span class="text-navy-900">${x.name}</span><span class="${cls}">${diff >= 0 ? '+' : ''}${diff.toFixed(1)} pp</span></div>`;
+          }).join('');
+        } else {
+          prevSubEl.textContent = 'Carga 2 o más meses de Share para ver la variación en puntos porcentuales (pp).';
+          prevRowsEl.innerHTML = '';
+        }
+      }
     }
     function resetSellInShareFilters() { document.getElementById('siShareGroupBy').value='client'; document.getElementById('siShareMetric').value='net'; renderSellInShareDonut(); }
     function renderSellInShareDonut() {
