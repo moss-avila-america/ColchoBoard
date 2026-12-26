@@ -1317,7 +1317,7 @@
 
         const difRow = `<tr class="bg-slate-50 border-t-2 border-slate-200 font-black text-[10.5px]"><td class="py-1.5 px-3 text-navy-900 border-r">DIF</td>${cV.map((v,i)=>`<td class="py-1.5 px-1.5 text-right border-r border-slate-200/60 ${difCls(v,pV[i])}">${difBadge(v,pV[i])}</td>`).join('')}<td class="py-1.5 px-2 text-right bg-[#0B1933] ${cH1>=pH1?'text-emerald-400':'text-rose-400'}">${difBadge(cH1,pH1)}</td><td class="py-1.5 px-2 text-right bg-[#0B1933] ${cH2>=pH2?'text-emerald-400':'text-rose-400'}">${difBadge(cH2,pH2)}</td><td class="py-1.5 px-2 text-right bg-[#0B1933] ${cTot>=pTot?'text-emerald-400':'text-rose-400'}">${difBadge(cTot,pTot)}</td><td class="py-1.5 px-2 text-right bg-sky-100 ${difCls(cYtd,pYtd)}">${difBadge(cYtd,pYtd)}</td></tr>`;
 
-        return `<div class="rounded-xl border border-slate-200 overflow-hidden"><table class="w-full min-w-[1220px] table-fixed text-[11px] border-collapse tabular-nums"><thead><tr class="${hdrBg} text-white font-extrabold uppercase text-[10px]"><th class="py-2 px-3 text-left border-r border-white/15 w-[132px]">${sec.title}</th>${['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'].map(m=>`<th class="py-2 px-1.5 text-right border-r border-white/10 w-[64px]">${m}</th>`).join('')}<th class="py-2 px-2 text-right bg-slate-700 w-[84px]">1H</th><th class="py-2 px-2 text-right bg-slate-700 w-[84px]">2H</th><th class="py-2 px-2 text-right bg-sky-600 w-[92px]">TOTAL</th><th class="py-2 px-2 text-right bg-slate-900 w-[96px]">ACUMULADO</th></tr></thead><tbody>${rowsHtml}${difRow}</tbody></table></div>`;
+        return `<div class="rounded-xl border border-slate-200 overflow-hidden"><table class="w-full min-w-[1360px] table-fixed text-[11px] border-collapse tabular-nums"><thead><tr class="${hdrBg} text-white font-extrabold uppercase text-[10px]"><th class="py-2 px-2.5 text-left border-r border-white/15 w-[110px]">${sec.title}</th>${['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'].map(m=>`<th class="py-2 px-2 text-right border-r border-white/10 w-[72px]">${m}</th>`).join('')}<th class="py-2 px-2.5 text-right bg-slate-700 w-[90px]">1H</th><th class="py-2 px-2.5 text-right bg-slate-700 w-[90px]">2H</th><th class="py-2 px-2.5 text-right bg-sky-600 w-[100px]">TOTAL</th><th class="py-2 px-2.5 text-right bg-slate-900 w-[108px]">ACUMULADO</th></tr></thead><tbody>${rowsHtml}${difRow}</tbody></table></div>`;
       }).join('');
     }
     function exportScorecardToExcel() { showToast('Exportando Scorecard...'); }
@@ -1382,15 +1382,15 @@
       document.getElementById('shareRankingTableBody').innerHTML = arr.map(x => {
         const f = customBrandLogosMap[x.id] || (DEFAULT_BRAND_LOGO_FILES[x.id] ? `./${encodeURI(DEFAULT_BRAND_LOGO_FILES[x.id])}` : '');
         return `<tr class="hover:bg-teal-50/30 transition-colors">
-          <td class="py-3 px-4 border-r border-slate-200/75">
-            <div class="flex items-center gap-3.5">
+          <td class="py-3.5 px-4 border-r border-slate-200/75">
+            <div class="flex items-center gap-4">
               <span class="w-4 h-4 rounded-sm shrink-0" style="background:${x.color}"></span>
-              <div class="w-20 h-11 flex items-center justify-center shrink-0 overflow-hidden">${f?`<img src="${f}" class="max-w-full max-h-11 object-contain" onerror="this.style.display='none'"/>`:''}</div>
+              <div class="w-28 h-14 flex items-center justify-center shrink-0 overflow-hidden">${f?`<img src="${f}" class="max-w-full max-h-14 object-contain" onerror="this.style.display='none'"/>`:''}</div>
               <span class="text-sm font-black text-navy-900 tracking-tight">${x.name}</span>
             </div>
           </td>
-          <td class="py-3 px-4 text-right text-sm font-extrabold text-navy-900 border-r border-slate-200/75 bg-slate-50/40">${fmtMXN.format(x.sales)}</td>
-          <td class="py-3 px-4 text-right text-lg font-black" style="color:${x.textColorOnWhite}">${Math.round((x.sales/tot)*100)}%</td>
+          <td class="py-3.5 px-4 text-right text-sm font-extrabold text-navy-900 border-r border-slate-200/75 bg-slate-50/40 whitespace-nowrap">${fmtMXN.format(x.sales)}</td>
+          <td class="py-3.5 px-4 text-right text-lg font-black whitespace-nowrap" style="color:${x.textColorOnWhite}">${Math.round((x.sales/tot)*100)}%</td>
         </tr>`;
       }).join('');
       document.getElementById('slideLeaderHeadline').textContent = `${arr[0].name} LIDERA EL MERCADO`;
