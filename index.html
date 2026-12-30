@@ -74,6 +74,7 @@
     body.whatsapp-snapshot-mode #whatsappExitBar { display: flex !important; }
     body.whatsapp-snapshot-mode #mainWrapper { margin-left: 0 !important; }
     body.whatsapp-snapshot-mode main { max-width: 1200px !important; padding-top: 0.75rem !important; }
+    body.whatsapp-snapshot-mode #pivotTableContainer { max-height: none !important; overflow-x: auto !important; overflow-y: visible !important; }
   </style>
 </head>
 <body class="bg-[#F3F6FA] text-slate-800 font-sans antialiased selection:bg-teal-500 selection:text-white">
@@ -690,11 +691,7 @@
                 <select id="pivotMonthFilter" onchange="renderPivotModule()" class="w-full bg-teal-50/40 border border-teal-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900"><option value="GLOBAL">Todos los meses (Global)</option><option value="ALL">Todos los meses</option><option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option><option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option><option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select>
               </div>
               <div>
-                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-teal-700 mb-1">Tipo de Producto (Colchón, Box, etc.)</label>
-                <select id="pivotTypeFilter" onchange="renderPivotModule()" class="w-full bg-teal-50/40 border border-teal-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900"><option value="ALL">Todos los tipos (Colchón, Box, Blancos...)</option></select>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1">
               <div>
                 <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Filas (Agrupar por)</label>
                 <select id="pivotRowDim" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900"><option value="model" selected>Modelo</option><option value="agent">Agente</option><option value="client">Cliente</option><option value="zone">Zona</option><option value="storeLabel">Sucursal</option><option value="monthName">Mes</option><option value="year">Año</option></select>
@@ -710,6 +707,10 @@
               <div>
                 <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Valor / Métrica</label>
                 <select id="pivotMetric" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900"><option value="amount" selected>Importe Neto ($ MXN)</option><option value="gross">Importe Bruto ($ MXN Col P)</option><option value="units">Volumen (Piezas)</option><option value="both">Importe ($) & Piezas (Ambos)</option></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Orden de Filas</label>
+                <select id="pivotSortOrder" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900"><option value="TOTAL_DESC" selected>Total: Mayor a menor</option><option value="TOTAL_ASC">Total: Menor a mayor</option><option value="ALPHA_ASC">Alfabético (A → Z)</option></select>
               </div>
             </div>
           </div>
@@ -1550,6 +1551,7 @@
     function renderPivotModule() {
       const rDim = document.getElementById('pivotRowDim').value, cDim = document.getElementById('pivotColDim').value;
       const flow = document.getElementById('pivotFlowFilter').value, met = document.getElementById('pivotMetric').value;
+      const sortOrder = document.getElementById('pivotSortOrder')?.value || 'TOTAL_DESC';
       const pYr = document.getElementById('pivotYearFilter').value, pMo = document.getElementById('pivotMonthFilter').value;
       const pType = document.getElementById('pivotTypeFilter')?.value || 'ALL';
       const ov = {}; if (pYr!=='GLOBAL') ov.year=pYr; if (pMo!=='GLOBAL') ov.month=pMo;
@@ -1561,7 +1563,7 @@
         const ia = MONTH_NAMES_ES.indexOf(a), ib = MONTH_NAMES_ES.indexOf(b);
         return (ia >= 0 && ib >= 0) ? ia - ib : String(a).localeCompare(String(b));
       });
-      const rKeys = rDim === 'monthName' ? sortMonthKeys([...new Set(recs.map(r=>String(r[rDim]||'N/A')))]) : [...new Set(recs.map(r=>String(r[rDim]||'N/A')))].sort((a,b)=>a.localeCompare(b));
+      let rKeys = rDim === 'monthName' ? sortMonthKeys([...new Set(recs.map(r=>String(r[rDim]||'N/A')))]) : [...new Set(recs.map(r=>String(r[rDim]||'N/A')))].sort((a,b)=>a.localeCompare(b));
       const rawCKeys = cDim==='NONE' ? ['TOTAL'] : [...new Set(recs.map(r=>String(r[cDim]||'N/A')))];
       const cKeys = cDim==='monthName' ? sortMonthKeys(rawCKeys) : rawCKeys.sort((a,b)=>a.localeCompare(b));
       document.getElementById('pivotDimensionsBadge').textContent = `${rKeys.length} filas × ${cKeys.length} columnas`;
@@ -1580,21 +1582,28 @@
         gAmt += amt; gU += u;
       });
 
+      if (rDim !== 'monthName') {
+        const metricVal = rk => met === 'units' ? tbl[rk]._tU : tbl[rk]._tAmt;
+        if (sortOrder === 'TOTAL_DESC') rKeys.sort((a, b) => metricVal(b) - metricVal(a) || a.localeCompare(b));
+        else if (sortOrder === 'TOTAL_ASC') rKeys.sort((a, b) => metricVal(a) - metricVal(b) || a.localeCompare(b));
+        else rKeys.sort((a, b) => a.localeCompare(b));
+      }
+
       const fmtCell = (obj) => {
         if (met === 'units') return obj.u === 0 ? '—' : fmtInt.format(obj.u);
         if (met === 'both') {
           if (obj.amt === 0 && obj.u === 0) return '—';
-          return `<div class="leading-tight"><div>${fmtMXN.format(obj.amt)}</div><div class="text-[9.5px] font-bold text-slate-400">${fmtInt.format(obj.u)} pzas</div></div>`;
+          return `<div class="leading-tight"><div>${fmtMXN.format(obj.amt)}</div><div class="text-[10px] font-bold text-slate-500">${fmtInt.format(obj.u)} pzas</div></div>`;
         }
         return obj.amt === 0 ? '—' : fmtMXN.format(obj.amt);
       };
 
-      const totalWidthPx = 180 + (cKeys.length * 102) + 118;
-      const colHeaderHtml = cKeys.map(k => `<th class="py-2.5 px-2.5 text-right border-r border-white/10 w-[102px] truncate">${String(k).toUpperCase()}</th>`).join('');
-      const bodyHtml = rKeys.map(rk => `<tr class="border-b border-slate-200/70 hover:bg-teal-50/25 transition-colors"><td class="py-2 px-3 font-extrabold text-navy-900 sticky left-0 bg-white border-r border-slate-200/80 w-[180px] truncate">${rk}</td>${cKeys.map(ck => `<td class="py-2 px-2.5 text-right border-r border-slate-200/60 w-[102px] ${tbl[rk][ck].amt===0&&tbl[rk][ck].u===0?'text-slate-300':'text-slate-700'}">${fmtCell(tbl[rk][ck])}</td>`).join('')}<td class="py-2 px-3 text-right font-black bg-slate-50/90 text-navy-900 w-[118px]">${fmtCell({amt:tbl[rk]._tAmt, u:tbl[rk]._tU})}</td></tr>`).join('');
-      const totalRowHtml = `<tr class="bg-[#0B1933] text-white font-black"><td class="py-2.5 px-3 sticky left-0 bg-[#0B1933] border-r border-slate-700/80 w-[180px]">TOTAL GENERAL</td>${cKeys.map(ck => `<td class="py-2.5 px-2.5 text-right border-r border-white/10 w-[102px]">${fmtCell(colTotals[ck])}</td>`).join('')}<td class="py-2.5 px-3 text-right bg-[#007D84] w-[118px]">${fmtCell({amt:gAmt, u:gU})}</td></tr>`;
+      const totalWidthPx = 190 + (cKeys.length * 108) + 124;
+      const colHeaderHtml = cKeys.map(k => `<th class="py-2.5 px-2.5 text-right border-r border-white/10 w-[108px] truncate">${String(k).toUpperCase()}</th>`).join('');
+      const bodyHtml = rKeys.map(rk => `<tr class="border-b border-slate-200/80 hover:bg-teal-50/35 transition-colors"><td class="py-2.5 px-3 font-extrabold text-navy-900 sticky left-0 bg-white border-r border-slate-200/80 w-[190px] truncate">${rk}</td>${cKeys.map(ck => `<td class="py-2.5 px-2.5 text-right border-r border-slate-200/70 w-[108px] ${tbl[rk][ck].amt===0&&tbl[rk][ck].u===0?'text-slate-300':'text-navy-900 font-semibold'}">${fmtCell(tbl[rk][ck])}</td>`).join('')}<td class="py-2.5 px-3 text-right font-black bg-slate-100/90 text-navy-900 w-[124px]">${fmtCell({amt:tbl[rk]._tAmt, u:tbl[rk]._tU})}</td></tr>`).join('');
+      const totalRowHtml = `<tr class="bg-[#0B1933] text-white font-black"><td class="py-3 px-3 sticky left-0 bg-[#0B1933] border-r border-slate-700/80 w-[190px]">TOTAL GENERAL</td>${cKeys.map(ck => `<td class="py-3 px-2.5 text-right border-r border-white/10 w-[108px]">${fmtCell(colTotals[ck])}</td>`).join('')}<td class="py-3 px-3 text-right bg-[#007D84] w-[124px]">${fmtCell({amt:gAmt, u:gU})}</td></tr>`;
 
-      document.getElementById('pivotTableContainer').innerHTML = `<table class="table-fixed text-[11px] border-collapse tabular-nums" style="width:${Math.max(totalWidthPx, 900)}px;min-width:100%;"><thead><tr class="bg-[#0B1933] text-white text-[10px] font-extrabold uppercase tracking-wider"><th class="py-2.5 px-3 text-left sticky left-0 bg-[#0B1933] border-r border-slate-700/80 w-[180px]">${rDim==='monthName'?'MES':rDim.toUpperCase()}</th>${colHeaderHtml}<th class="py-2.5 px-3 text-right bg-[#007D84] w-[118px]">TOTAL</th></tr></thead><tbody>${bodyHtml}${totalRowHtml}</tbody></table>`;
+      document.getElementById('pivotTableContainer').innerHTML = `<table class="table-fixed text-xs border-collapse tabular-nums" style="width:${Math.max(totalWidthPx, 920)}px;min-width:100%;"><thead><tr class="bg-[#0B1933] text-white text-[10.5px] font-extrabold uppercase tracking-wider"><th class="py-3 px-3 text-left sticky left-0 bg-[#0B1933] border-r border-slate-700/80 w-[190px]">${rDim==='monthName'?'MES':rDim.toUpperCase()}</th>${colHeaderHtml}<th class="py-3 px-3 text-right bg-[#007D84] w-[124px]">TOTAL</th></tr></thead><tbody>${bodyHtml}${totalRowHtml}</tbody></table>`;
     }
     function exportPivotToCSV() { showToast('Exportando CSV...'); }
 
@@ -1858,7 +1867,9 @@
               const yr = parseInt(String(getSmartCell(r,['Año','Ano','Year'])).match(/\d{4}/)?.[0]||'',10) || pD?.year || 2026;
               const mo = parseMonthNum(getSmartCell(r,['Mes','Month'])) || pD?.month || 1;
               const cInfo = normalizeClientInfo(rawC, getSmartCell(r,['Segmento'],['segmento']));
-              parsed.push({ folio:`SI-${seq++}`, channel:'SELL_IN', date:`${yr}-${String(mo).padStart(2,'0')}-15`, year:yr, month:mo, day:15, client:cInfo.client, segment:cInfo.segment, agent:String(raw[3]||'').trim().toUpperCase(), category:'COLCHONES', productType:'COLCHÓN', storeId:'', storeName:'', zone:'CORPORATIVO', model:normalizeModelLabel(rawM), size:'MAT', units:uIdx>=0?Math.round(parseNum(raw[uIdx])):Math.round(parseNum(raw[14])), amount:nIdx>=0?parseNum(raw[nIdx]):parseNum(raw[19]), grossAmount:parseNum(raw[15]) });
+              const pTypeRaw = String(getSmartCell(r,['Tipo','Tipo de Producto','Tipo Producto','Familia','Linea','Línea'],['tipo','familia','linea'])).trim().toUpperCase();
+              const productType = pTypeRaw || 'COLCHÓN';
+              parsed.push({ folio:`SI-${seq++}`, channel:'SELL_IN', date:`${yr}-${String(mo).padStart(2,'0')}-15`, year:yr, month:mo, day:15, client:cInfo.client, segment:cInfo.segment, agent:String(raw[3]||'').trim().toUpperCase(), category:'COLCHONES', productType, storeId:'', storeName:'', zone:'CORPORATIVO', model:normalizeModelLabel(rawM), size:'MAT', units:uIdx>=0?Math.round(parseNum(raw[uIdx])):Math.round(parseNum(raw[14])), amount:nIdx>=0?parseNum(raw[nIdx]):parseNum(raw[19]), grossAmount:parseNum(raw[15]) });
               cnt++;
             });
             diag.push(`• SELL IN [${sn}]: ${cnt} filas`);
@@ -1877,7 +1888,9 @@
               const finalZone = isValidZoneName(zColM) ? zColM : (dir&&isValidZoneName(dir.zone)?dir.zone:'SIN ZONA');
               const units = Math.round(parseNum(getSmartCell(r,['Piezas','Pzas','Unidades','Cantidad','Cant','Cant.','PCS','Qty'],['pieza','pza','unid','cant','pcs'])));
               const amount = parseNum(getSmartCell(r,['Importe','Total','Venta'],['importe','venta','total']));
-              parsed.push({ folio:`SO-${seq++}`, channel:'SELL_OUT', date:pD.dateISO, year:pD.year, month:pD.month, day:pD.day, client:OFFICIAL_GNC_CLIENT, segment:'Cuentas Corporativas', agent:'', category:'COLCHONES', productType:'COLCHÓN', storeId:dir?.storeId||sid, storeName:dir?.storeName||rawSt||`Sucursal ${sid}`, zone:finalZone, status:dir?.status||'ACTIVE', supervisor:dir?.supervisor||'SIN ASIGNAR', model:normalizeModelLabel(rawM), size:'MAT', units, amount });
+              const pTypeRaw = String(getSmartCell(r,['Tipo','Tipo de Producto','Tipo Producto','Familia','Linea','Línea'],['tipo','familia','linea'])).trim().toUpperCase();
+              const productType = pTypeRaw || 'COLCHÓN';
+              parsed.push({ folio:`SO-${seq++}`, channel:'SELL_OUT', date:pD.dateISO, year:pD.year, month:pD.month, day:pD.day, client:OFFICIAL_GNC_CLIENT, segment:'Cuentas Corporativas', agent:'', category:'COLCHONES', productType, storeId:dir?.storeId||sid, storeName:dir?.storeName||rawSt||`Sucursal ${sid}`, zone:finalZone, status:dir?.status||'ACTIVE', supervisor:dir?.supervisor||'SIN ASIGNAR', model:normalizeModelLabel(rawM), size:'MAT', units, amount });
               cnt++;
             });
             diag.push(`• SELL OUT [${sn}]: ${cnt} filas (${matched} cruzadas con Directorio)`);
