@@ -1096,7 +1096,7 @@
           if (pct >= (opts.minPct || 4)) {
             const p = arc.tooltipPosition();
             ctx.fillStyle = (opts.darkSliceIndices && opts.darkSliceIndices.includes(i)) ? '#0F172A' : '#FFFFFF';
-            ctx.font = `800 ${opts.fontSize || 11}px Inter, sans-serif`;
+            ctx.font = `900 ${opts.fontSize || 11}px Inter, sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(`${pct}%`, p.x, p.y);
@@ -1105,13 +1105,13 @@
         if (opts.centerLabel) {
           const { left, right, top, bottom } = chart.chartArea, cx = (left+right)/2, cy = (top+bottom)/2;
           if (opts.mode === 'share') {
-            ctx.fillStyle = '#0F172A'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'center';
-            ctx.fillText('TOTAL MERCADO', cx, cy - 22);
+            ctx.fillStyle = '#0F172A'; ctx.font = '800 13px Inter, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('TOTAL MERCADO', cx, cy - 28);
             const amtText = opts.centerValue || '$0';
-            ctx.fillStyle = '#0056B8'; ctx.font = `900 ${amtText.length > 10 ? 18 : 22}px Inter, sans-serif`;
-            ctx.fillText(amtText, cx, cy + 2);
-            ctx.fillStyle = '#64748B'; ctx.font = '800 12px Inter, sans-serif';
-            ctx.fillText('100%', cx, cy + 24);
+            ctx.fillStyle = '#0056B8'; ctx.font = `900 ${amtText.length > 10 ? 22 : 26}px Inter, sans-serif`;
+            ctx.fillText(amtText, cx, cy + 4);
+            ctx.fillStyle = '#64748B'; ctx.font = '800 14px Inter, sans-serif';
+            ctx.fillText('100%', cx, cy + 30);
           } else {
             ctx.fillStyle = opts.centerSubColor || '#64748B'; ctx.font = '800 10px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(opts.centerLabel, cx, cy - 10);
             ctx.fillStyle = opts.centerValColor || '#0F172A'; ctx.font = '900 14px Inter, sans-serif'; ctx.fillText(opts.centerValue || '$0', cx, cy + 10);
@@ -1414,6 +1414,7 @@
       }).filter(x => x.sales > 0).sort((a,b)=>b.sales-a.sales);
       const tot = arr.reduce((s,x)=>s+x.sales, 0);
       if (!tot) { document.getElementById('shareRankingTableBody').innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-400">Sin datos de Share cargados para este cliente/periodo</td></tr>`; return; }
+      const darkSliceIndices = arr.map((x, idx) => x.id === 'america' ? idx : -1).filter(idx => idx >= 0);
       renderChart('chartShareBrandDonut', {
         type: 'doughnut',
         data: { labels: arr.map(x => x.name), datasets: [{ data: arr.map(x => x.sales), backgroundColor: arr.map(x => x.color), borderWidth: 3, borderColor: '#FFF' }] },
@@ -1423,22 +1424,22 @@
           cutout: '50%',
           plugins: {
             legend: { display: false },
-            donutPercentPlugin: { enabled: true, mode: 'share', minPct: 4, fontSize: 13, centerLabel: 'TOTAL MERCADO', centerValue: fmtMXN.format(tot) }
+            donutPercentPlugin: { enabled: true, mode: 'share', minPct: 3, fontSize: 17, darkSliceIndices, centerLabel: 'TOTAL MERCADO', centerValue: fmtMXN.format(tot) }
           }
         }
       });
       document.getElementById('shareRankingTableBody').innerHTML = arr.map(x => {
         const f = customBrandLogosMap[x.id] || (DEFAULT_BRAND_LOGO_FILES[x.id] ? `./${encodeURI(DEFAULT_BRAND_LOGO_FILES[x.id])}` : '');
         return `<tr class="hover:bg-teal-50/30 transition-colors">
-          <td class="py-3 px-4 border-r border-slate-200/75">
+          <td class="py-3.5 px-4 border-r border-slate-200/75">
             <div class="flex items-center gap-4">
               <span class="w-4 h-4 rounded-sm shrink-0" style="background:${x.color}"></span>
               <div class="w-28 h-12 flex items-center justify-center shrink-0 overflow-hidden">${f?`<img src="${f}" class="max-w-full max-h-12 object-contain" onerror="this.style.display='none'"/>`:''}</div>
-              <span class="text-sm font-black text-navy-900 tracking-tight">${x.name}</span>
+              <span class="text-base font-black text-navy-900 tracking-tight">${x.name}</span>
             </div>
           </td>
-          <td class="py-3 px-4 text-right text-sm font-extrabold text-navy-900 border-r border-slate-200/75 bg-slate-50/40 whitespace-nowrap">${fmtMXN.format(x.sales)}</td>
-          <td class="py-3 px-4 text-right text-lg font-black whitespace-nowrap" style="color:${x.textColorOnWhite}">${Math.round((x.sales/tot)*100)}%</td>
+          <td class="py-3.5 px-4 text-right text-base font-extrabold text-navy-900 border-r border-slate-200/75 bg-slate-50/40 whitespace-nowrap">${fmtMXN.format(x.sales)}</td>
+          <td class="py-3.5 px-4 text-right text-2xl font-black whitespace-nowrap" style="color:${x.textColorOnWhite}">${Math.round((x.sales/tot)*100)}%</td>
         </tr>`;
       }).join('');
       const leaderPct = Math.round((arr[0].sales / tot) * 100);
