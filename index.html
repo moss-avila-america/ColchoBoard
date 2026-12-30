@@ -665,26 +665,59 @@
         <section id="module-matriz" class="module-section hidden space-y-4">
           <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <div><h2 class="text-base font-black text-navy-900">Tabla Dinámica Interactiva (Excel Pivot)</h2></div>
-              <div class="flex gap-2">
-                <button type="button" onclick="swapPivotAxes()" class="px-3 py-1.5 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold">⇄ Invertir Ejes</button>
-                <button id="pivotExportBtn" onclick="exportPivotToCSV()" class="export-action-btn px-3.5 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">Exportar CSV</button>
+              <div>
+                <h2 class="text-base font-black text-navy-900">Tabla Dinámica Interactiva (Estilo Excel Pivot)</h2>
+                <p class="text-[11px] text-slate-500">Ajuste automático según volumen de columnas, zoom escalable y cruce simétrico de dimensiones</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="swapPivotAxes()" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-extrabold transition">⇄ Invertir Ejes</button>
+                <div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
+                  <span class="text-[11px] font-bold text-slate-500">Zoom:</span>
+                  <select id="pivotZoomSelect" onchange="document.getElementById('pivotTableContainer').style.zoom=this.value" class="bg-transparent text-xs font-extrabold text-navy-900 focus:outline-none cursor-pointer">
+                    <option value="0.8">80%</option><option value="0.9">90%</option><option value="1" selected>100%</option><option value="1.1">110%</option>
+                  </select>
+                </div>
+                <button id="pivotExportBtn" onclick="exportPivotToCSV()" class="export-action-btn px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">Exportar Matriz CSV</button>
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2 border-t">
-              <select id="pivotYearFilter" onchange="renderPivotModule()" class="bg-teal-50/50 border border-teal-200 rounded-xl px-3 py-2 text-xs font-extrabold"><option value="GLOBAL">Año: Global</option><option value="ALL">Todos</option></select>
-              <select id="pivotMonthFilter" onchange="renderPivotModule()" class="bg-teal-50/50 border border-teal-200 rounded-xl px-3 py-2 text-xs font-extrabold"><option value="GLOBAL">Mes: Global</option><option value="ALL">Todos</option><option value="1">Ene</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Abr</option><option value="5">May</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Ago</option><option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dic</option></select>
-              <select id="pivotTypeFilter" onchange="renderPivotModule()" class="bg-teal-50/50 border border-teal-200 rounded-xl px-3 py-2 text-xs font-extrabold"><option value="ALL">Tipo: Todos</option></select>
-              <select id="pivotRowDim" onchange="renderPivotModule()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold"><option value="model" selected>Fila: Modelo</option><option value="agent">Agente</option><option value="client">Cliente</option><option value="zone">Zona</option><option value="storeLabel">Sucursal</option><option value="monthName">Mes</option><option value="year">Año</option></select>
-              <select id="pivotColDim" onchange="renderPivotModule()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold"><option value="monthName" selected>Col: Mes</option><option value="model">Modelo</option><option value="zone">Zona</option><option value="year">Año</option><option value="NONE">Solo Total</option></select>
-              <select id="pivotMetric" onchange="renderPivotModule()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold"><option value="amount" selected>Neto ($)</option><option value="gross">Bruto (Col P)</option><option value="units">Piezas</option></select>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100">
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-teal-700 mb-1">Año en Matriz</label>
+                <select id="pivotYearFilter" onchange="renderPivotModule()" class="w-full bg-teal-50/40 border border-teal-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900"><option value="GLOBAL">Seguir filtro superior</option><option value="ALL">Todos los años</option></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-teal-700 mb-1">Mes en Matriz</label>
+                <select id="pivotMonthFilter" onchange="renderPivotModule()" class="w-full bg-teal-50/40 border border-teal-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900"><option value="GLOBAL">Todos los meses (Global)</option><option value="ALL">Todos los meses</option><option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option><option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option><option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-teal-700 mb-1">Tipo de Producto (Colchón, Box, etc.)</label>
+                <select id="pivotTypeFilter" onchange="renderPivotModule()" class="w-full bg-teal-50/40 border border-teal-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900"><option value="ALL">Todos los tipos (Colchón, Box, Blancos...)</option></select>
+              </div>
             </div>
-            <div class="flex gap-2">
-              <select id="pivotFlowFilter" onchange="renderPivotModule()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold"><option value="SELL_OUT" selected>Sell Out (POS)</option><option value="SELL_IN">Sell In</option><option value="BOTH">Ambos</option></select>
-              <span id="pivotDimensionsBadge" class="px-3 py-1.5 text-xs font-bold text-slate-500">0 × 0</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Filas (Agrupar por)</label>
+                <select id="pivotRowDim" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900"><option value="model" selected>Modelo</option><option value="agent">Agente</option><option value="client">Cliente</option><option value="zone">Zona</option><option value="storeLabel">Sucursal</option><option value="monthName">Mes</option><option value="year">Año</option></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Columnas (Cruzar contra)</label>
+                <select id="pivotColDim" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900"><option value="monthName" selected>Mes</option><option value="model">Modelo</option><option value="zone">Zona</option><option value="year">Año</option><option value="NONE">Solo Total</option></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Flujo Comercial</label>
+                <select id="pivotFlowFilter" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900"><option value="SELL_OUT" selected>Sell Out (Desplazamiento POS)</option><option value="SELL_IN">Sell In (Facturación América)</option><option value="BOTH">Sell In & Sell Out (Ambos)</option></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Valor / Métrica</label>
+                <select id="pivotMetric" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900"><option value="amount" selected>Importe Neto ($ MXN)</option><option value="gross">Importe Bruto ($ MXN Col P)</option><option value="units">Volumen (Piezas)</option><option value="both">Importe ($) & Piezas (Ambos)</option></select>
+              </div>
             </div>
           </div>
           <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-[11px]">
+              <span id="pivotDimensionsBadge" class="font-extrabold text-navy-900">0 filas × 0 columnas</span>
+              <span class="text-slate-400 font-semibold hidden sm:inline">Desliza horizontalmente para ver todas las columnas →</span>
+            </div>
             <div id="pivotTableContainer" class="pivot-scroll-area max-h-[600px] w-full"></div>
           </div>
         </section>
@@ -1518,21 +1551,50 @@
       const rDim = document.getElementById('pivotRowDim').value, cDim = document.getElementById('pivotColDim').value;
       const flow = document.getElementById('pivotFlowFilter').value, met = document.getElementById('pivotMetric').value;
       const pYr = document.getElementById('pivotYearFilter').value, pMo = document.getElementById('pivotMonthFilter').value;
+      const pType = document.getElementById('pivotTypeFilter')?.value || 'ALL';
       const ov = {}; if (pYr!=='GLOBAL') ov.year=pYr; if (pMo!=='GLOBAL') ov.month=pMo;
-      const recs = getFilteredRecords(ov).filter(r=>flow==='BOTH'||r.channel===flow).map(r=>({...r, monthName:MONTH_NAMES_ES[r.month]||'Sin Mes', storeLabel:r.storeId?`${r.storeId} · ${r.storeName}`:r.zone}));
-      const rKeys = [...new Set(recs.map(r=>String(r[rDim]||'N/A')))], cKeys = cDim==='NONE'?['TOTAL']:[...new Set(recs.map(r=>String(r[cDim]||'N/A')))];
-      document.getElementById('pivotDimensionsBadge').textContent = `${rKeys.length} × ${cKeys.length}`;
-      const val = r => met==='gross'?(r.grossAmount!==undefined?r.grossAmount:r.amount):(met==='units'?r.units:r.amount);
-      const tbl = {}; rKeys.forEach(rk=>{ tbl[rk]={_t:0}; cKeys.forEach(ck=>tbl[rk][ck]=0); });
-      const colTotals = {}; cKeys.forEach(ck => colTotals[ck] = 0);
-      let grandTotal = 0;
-      recs.forEach(r=>{
-        const rk=String(r[rDim]||'N/A'), ck=cDim==='NONE'?'TOTAL':String(r[cDim]||'N/A'), v=val(r);
-        tbl[rk][ck]+=v; tbl[rk]._t+=v; colTotals[ck]+=v; grandTotal+=v;
+      const recs = getFilteredRecords(ov)
+        .filter(r => (flow==='BOTH' || r.channel===flow) && (pType==='ALL' || (r.productType||'COLCHÓN')===pType))
+        .map(r => ({...r, monthName: MONTH_NAMES_ES[r.month]||'Sin Mes', storeLabel: r.storeId ? `${r.storeId} · ${r.storeName}` : r.zone}));
+
+      const sortMonthKeys = keys => keys.sort((a,b) => {
+        const ia = MONTH_NAMES_ES.indexOf(a), ib = MONTH_NAMES_ES.indexOf(b);
+        return (ia >= 0 && ib >= 0) ? ia - ib : String(a).localeCompare(String(b));
       });
-      const fmt = v => met==='units'?fmtInt.format(v):fmtMXN.format(v);
-      const totalRowHtml = `<tr class="bg-[#0B1933] text-white font-black"><td class="p-2.5 sticky left-0 bg-[#0B1933]">TOTAL GENERAL</td>${cKeys.map(ck=>`<td class="p-2.5 text-right">${fmt(colTotals[ck])}</td>`).join('')}<td class="p-2.5 text-right bg-[#007D84]">${fmt(grandTotal)}</td></tr>`;
-      document.getElementById('pivotTableContainer').innerHTML = `<table class="min-w-full text-xs border-collapse tabular-nums"><thead><tr class="bg-[#0B1933] text-white"><th class="p-2.5 text-left sticky left-0 bg-[#0B1933]">${rDim}</th>${cKeys.map(k=>`<th class="p-2.5 text-right">${k}</th>`).join('')}<th class="p-2.5 text-right bg-[#007D84]">TOTAL</th></tr></thead><tbody>${rKeys.map(rk=>`<tr class="border-b hover:bg-teal-50/20"><td class="p-2 font-bold sticky left-0 bg-white border-r">${rk}</td>${cKeys.map(ck=>`<td class="p-2 text-right">${fmt(tbl[rk][ck])}</td>`).join('')}<td class="p-2 text-right font-black bg-slate-50">${fmt(tbl[rk]._t)}</td></tr>`).join('')}${totalRowHtml}</tbody></table>`;
+      const rKeys = rDim === 'monthName' ? sortMonthKeys([...new Set(recs.map(r=>String(r[rDim]||'N/A')))]) : [...new Set(recs.map(r=>String(r[rDim]||'N/A')))].sort((a,b)=>a.localeCompare(b));
+      const rawCKeys = cDim==='NONE' ? ['TOTAL'] : [...new Set(recs.map(r=>String(r[cDim]||'N/A')))];
+      const cKeys = cDim==='monthName' ? sortMonthKeys(rawCKeys) : rawCKeys.sort((a,b)=>a.localeCompare(b));
+      document.getElementById('pivotDimensionsBadge').textContent = `${rKeys.length} filas × ${cKeys.length} columnas`;
+
+      const tbl = {}; rKeys.forEach(rk => { tbl[rk] = { _tAmt:0, _tU:0 }; cKeys.forEach(ck => tbl[rk][ck] = { amt:0, u:0 }); });
+      const colTotals = {}; cKeys.forEach(ck => colTotals[ck] = { amt:0, u:0 });
+      let gAmt = 0, gU = 0;
+
+      recs.forEach(r => {
+        const rk = String(r[rDim]||'N/A'), ck = cDim==='NONE' ? 'TOTAL' : String(r[cDim]||'N/A');
+        const amt = met==='gross' ? (r.grossAmount!==undefined ? r.grossAmount : r.amount) : r.amount;
+        const u = r.units || 0;
+        tbl[rk][ck].amt += amt; tbl[rk][ck].u += u;
+        tbl[rk]._tAmt += amt; tbl[rk]._tU += u;
+        colTotals[ck].amt += amt; colTotals[ck].u += u;
+        gAmt += amt; gU += u;
+      });
+
+      const fmtCell = (obj) => {
+        if (met === 'units') return obj.u === 0 ? '—' : fmtInt.format(obj.u);
+        if (met === 'both') {
+          if (obj.amt === 0 && obj.u === 0) return '—';
+          return `<div class="leading-tight"><div>${fmtMXN.format(obj.amt)}</div><div class="text-[9.5px] font-bold text-slate-400">${fmtInt.format(obj.u)} pzas</div></div>`;
+        }
+        return obj.amt === 0 ? '—' : fmtMXN.format(obj.amt);
+      };
+
+      const totalWidthPx = 180 + (cKeys.length * 102) + 118;
+      const colHeaderHtml = cKeys.map(k => `<th class="py-2.5 px-2.5 text-right border-r border-white/10 w-[102px] truncate">${String(k).toUpperCase()}</th>`).join('');
+      const bodyHtml = rKeys.map(rk => `<tr class="border-b border-slate-200/70 hover:bg-teal-50/25 transition-colors"><td class="py-2 px-3 font-extrabold text-navy-900 sticky left-0 bg-white border-r border-slate-200/80 w-[180px] truncate">${rk}</td>${cKeys.map(ck => `<td class="py-2 px-2.5 text-right border-r border-slate-200/60 w-[102px] ${tbl[rk][ck].amt===0&&tbl[rk][ck].u===0?'text-slate-300':'text-slate-700'}">${fmtCell(tbl[rk][ck])}</td>`).join('')}<td class="py-2 px-3 text-right font-black bg-slate-50/90 text-navy-900 w-[118px]">${fmtCell({amt:tbl[rk]._tAmt, u:tbl[rk]._tU})}</td></tr>`).join('');
+      const totalRowHtml = `<tr class="bg-[#0B1933] text-white font-black"><td class="py-2.5 px-3 sticky left-0 bg-[#0B1933] border-r border-slate-700/80 w-[180px]">TOTAL GENERAL</td>${cKeys.map(ck => `<td class="py-2.5 px-2.5 text-right border-r border-white/10 w-[102px]">${fmtCell(colTotals[ck])}</td>`).join('')}<td class="py-2.5 px-3 text-right bg-[#007D84] w-[118px]">${fmtCell({amt:gAmt, u:gU})}</td></tr>`;
+
+      document.getElementById('pivotTableContainer').innerHTML = `<table class="table-fixed text-[11px] border-collapse tabular-nums" style="width:${Math.max(totalWidthPx, 900)}px;min-width:100%;"><thead><tr class="bg-[#0B1933] text-white text-[10px] font-extrabold uppercase tracking-wider"><th class="py-2.5 px-3 text-left sticky left-0 bg-[#0B1933] border-r border-slate-700/80 w-[180px]">${rDim==='monthName'?'MES':rDim.toUpperCase()}</th>${colHeaderHtml}<th class="py-2.5 px-3 text-right bg-[#007D84] w-[118px]">TOTAL</th></tr></thead><tbody>${bodyHtml}${totalRowHtml}</tbody></table>`;
     }
     function exportPivotToCSV() { showToast('Exportando CSV...'); }
 
