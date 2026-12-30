@@ -663,8 +663,8 @@
         </section>
 
         <!-- MÓDULO 4: MATRIZ DINÁMICA BI -->
-        <section id="module-matriz" class="module-section hidden space-y-4">
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs space-y-4">
+        <section id="module-matriz" class="module-section hidden space-y-4 w-full">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs space-y-4 w-full">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-base font-black text-navy-900">Tabla Dinámica Interactiva (Estilo Excel Pivot)</h2>
@@ -681,7 +681,7 @@
                 <button id="pivotExportBtn" onclick="exportPivotToCSV()" class="export-action-btn px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">Exportar Matriz CSV</button>
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100 w-full">
               <div>
                 <label class="block text-[10px] font-extrabold uppercase tracking-wider text-teal-700 mb-1">Año en Matriz</label>
                 <select id="pivotYearFilter" onchange="renderPivotModule()" class="w-full bg-teal-50/40 border border-teal-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900"><option value="GLOBAL">Seguir filtro superior</option><option value="ALL">Todos los años</option></select>
@@ -695,7 +695,7 @@
                 <select id="pivotTypeFilter" onchange="renderPivotModule()" class="w-full bg-teal-50/40 border border-teal-200 rounded-xl px-3 py-2 text-xs font-extrabold text-navy-900"><option value="ALL">Tipo: Todos</option></select>
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1 w-full">
               <div>
                 <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Filas (Agrupar por)</label>
                 <select id="pivotRowDim" onchange="renderPivotModule()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900"><option value="model" selected>Modelo</option><option value="agent">Agente</option><option value="client">Cliente</option><option value="zone">Zona</option><option value="storeLabel">Sucursal</option><option value="monthName">Mes</option><option value="year">Año</option></select>
@@ -718,7 +718,7 @@
               </div>
             </div>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden w-full">
             <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-[11px]">
               <span id="pivotDimensionsBadge" class="font-extrabold text-navy-900">0 filas × 0 columnas</span>
               <span class="text-slate-400 font-semibold hidden sm:inline">Desliza horizontalmente para ver todas las columnas →</span>
